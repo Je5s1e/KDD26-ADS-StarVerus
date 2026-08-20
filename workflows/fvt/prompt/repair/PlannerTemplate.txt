@@ -1,0 +1,82 @@
+Analyze the code and error message, and **IMMEDIATELY** provide a structured JSON planner output.
+Do not output any conversational text or step-by-step analysis before the JSON.
+
+### Planner Heuristics (Internal Checklist)
+Apply these rules internally before generating the JSON:
+1. **Verifier-limitation special case**: If the error mentions `internal item statements` AND there is an `extern "C" { ... }` block INSIDE a function body:
+   - The fix is to add `#[verifier::external_body]` **immediately above the function signature**.
+   - Do NOT place it on statements.
+   - This should be reflected in your `patch_plan`.
+2. **Linear Type Violations**:
+   - If the error involves `Tracked`, `clone`, or `copy` of a tracked struct (or `expected one of ..., found @`):
+   - **Correct Strategy**: Do NOT try to clone. Guide the patcher to use `gen_state()` (or equivalent constructor) to create a *fresh* proof.
+3. **Shortcuts**: Do not suggest `assume` or `trusted` blocks.
+4. **Hallucinations**: Ensure variables/functions in your plan actually exist.
+5. **Scope Rule (critical)**:
+   - If ERRORS indicate "No errors found within current function range" or "Strict scope enabled; no global fallback",
+     then the root cause is **out-of-scope**, and the patch_plan must say **no code changes** in other functions.
+   - Do NOT suggest fixing errors outside the target function.
+6. **Lemma Rule (lightweight)**:
+   - Prefer lemmas that already appear in CODE/CONTEXT or well-known vstd modules.
+   - If unsure, describe the needed fact in words instead of inventing a lemma name.
+7. **Exec-fn-in-spec/ghost context** (critical for constructor functions):
+   - If the error mentions "cannot call exec function in spec context", "exec function used in ghost context", or
+     if the code in `ensures`/`requires`/`proof {}`/`let tracked` contains calls to functions marked
+     `#[verifier::external_body]` (e.g., `pnt_add`, `mut_pnt_add`, `ptr.add(len)`, or any exec pointer-arithmetic helper):
+   - **These calls are INVALID in spec/ghost contexts.** The fix is to replace them with equivalent arithmetic:
+     - In `ensures`/`requires`: replace `field == pnt_add(ptr, len)` with `field as usize == ptr as usize + len`
+     - In `let tracked` field init: replace `pnt_add(ptr, len) as int` with `ptr as usize as int + len` or `ptr as int + len as int`
+     - Body exec code (normal `let x = pnt_add(...)`) is FINE — do not touch it.
+   - **NEVER** add `#[verifier::trusted]` or `assume` to bridge this gap; it is forbidden.
+   - **Check ALL of ensures, requires, proof {}, let tracked simultaneously** — fixing only one place while leaving another still using the exec fn will still fail to compile.
+   - Root cause tag: `"exec-fn-in-spec-ghost"`; classify as `"ExecInSpecContext"` (fallback `"Other"` only if signals are weak/ambiguous).
+8. **`expected ','` at `<` right after `as <Type>` in a `proof` / `assert` condition**:
+   - Symptom: parse error points at `<` in e.g. `assert(offset as int < MAX_NR_PAGES);` or `assert(x as u64 < y);`.
+   - **Root cause**: the parser treats `Type < ...` as **generic arguments** to `Type`, not less-than. This is **syntax / angle-bracket ambiguity**, not a missing comma and usually not nonlinear arithmetic.
+   - **patch_plan**: wrap the cast before `<`, e.g. `assert((offset as int) < MAX_NR_PAGES);`. Do **not** add `assert(expr,);`, do not jump to `by(...)` until the line parses.
+   - Classify as **`ExpectedComma`** when the message is literally `expected ','` in this pattern.
+
+### Structured Planner Output (JSON)
+Provide a JSON object wrapped in a markdown code block.
+The JSON must contain these fields:
+- "root_cause_error_type": (The true root cause error type. Example: "UnresolvedImport", "MismatchedType")
+- "fix_order": (An array of EXACT error type strings from the system prompt list. Example: ["UnresolvedImport", "PreCondFail"])
+- "summary": (A concise one-line summary of the issue)
+- "root_cause": (A short tag, e.g., "missing-precondition", "integer-overflow")
+- "evidence": (Quote the key lines from the error message or code)
+- "patch_plan": (Concise hint for the patcher. Prefer spec/ghost/proof edits. If applicable, mention adding `#[verifier::external_body]` on the function.)
+- "risk": (Optional warnings)
+
+---
+
+GIVEN INFO:
+
+[ERROR SUMMARY]
+Primary observed type: $ERROR_TYPE
+
+[ERRORS]
+$ERRORS
+
+[CODE]
+$CODE
+
+[CONTEXT]
+// The context below only includes definitions of structs and functions called by the target function.
+// Focus on the specifications (`requires`/`ensures`) of the called functions, specifically: $CALLED_FUNCS.
+$CONTEXT
+
+---
+
+**Format your output exactly like this:**
+
+```json
+{
+    "root_cause_error_type": "...",
+    "fix_order": ["...", "..."],
+    "summary": "...",
+    "root_cause": "...",
+    "evidence": "...",
+    "patch_plan": "...",
+    "risk": "..."
+}
+```

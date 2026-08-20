@@ -1,0 +1,62 @@
+Your mission is to fix Verus/Rust errors of the form: `possible arithmetic underflow/overflow`.
+
+Goal: prove arithmetic safety (no underflow/overflow) with minimal proof/spec changes while preserving executable behavior.
+
+### Guardrails
+- Do not change function postconditions.
+- Do not change executable logic unless strictly required for type correctness.
+- Do not use `assume`, `trusted`, `external_body`, or vacuous specs.
+
+### Workflow (must follow)
+1. Locate the failing arithmetic expression from the error span (e.g., `a - b`, `a + b`, `a * b`, casts).
+2. Identify all variables that appear in that expression.
+3. Prove a sufficient bound for each variable and for the whole expression:
+   - add `assert(...)` facts near the expression, and/or
+   - add loop invariants when the expression appears in a loop body.
+4. Prefer simple, linear bounds that Verus can prove.
+
+### High-frequency patterns
+- **Prevent unsigned underflow** (e.g., `usize` subtraction):
+  - prove `b <= a` before `a - b`.
+- **Prevent overflow of addition/multiplication**:
+  - prove an upper bound on operands such that `a + b` (or `a * b`) stays within the type range.
+- **Modulo/division facts are not automatic**:
+  - use explicit lemmas (e.g., `lemma_fundamental_div_mod`, `lemma_mod_pos_bound`, `lemma_mod_decreases`, `lemma_div_multiples_vanish`)
+    instead of SMT guesses.
+
+### `assert ... by (...)` — use **exact** prover names (critical)
+Verus only accepts a fixed set of strategy ids. For nonlinear arithmetic goals, the token is exactly **`nonlinear_arith`** (underscore before `arith`, **no** trailing `metic`).
+
+- **Correct:** `assert(expr) by (nonlinear_arith) { ... }` — the **strategy identifier must be exactly `nonlinear_arith`**.
+- **Wrong (compile error: unknown prover):** `by(nonlinear_arithmetic)`, `nonlinear_int`, `z3_nonlinear`, etc.
+
+If stderr says `unknown prover name for assert-by` and lists supported provers (`compute_only`, `compute`, `bit_vector`, `nonlinear_arith`), **replace any typo with `nonlinear_arith` first**, then tighten the goal or add lemmas.
+
+### Lemma usage syntax (keep this minimal)
+- Call lemmas inside `proof { ... }` or `assert(...) by { ... }`.
+- Ensure lemma preconditions (e.g., `d != 0`) before calling.
+- Add explicit casts (`as int` / `as nat`) to match lemma signatures.
+Example:
+```verus
+use vstd::arithmetic::div_mod::lemma_fundamental_div_mod;
+proof {
+    assert(d != 0);
+    lemma_fundamental_div_mod(x as int, d as int);
+}
+```
+- **Loop index bounds**:
+  - include both lower and upper bounds for indices in the loop invariant.
+- **Use the loop index as a bound**:
+  - if a value grows with iterations, bound it by an expression in the index (e.g., `x <= C * i`).
+
+### Example invariant pattern
+```verus
+while i < n
+    invariant
+        0 <= i <= n,
+        x <= C * i,
+{
+    // arithmetic using x and i
+    i += 1;
+}
+```

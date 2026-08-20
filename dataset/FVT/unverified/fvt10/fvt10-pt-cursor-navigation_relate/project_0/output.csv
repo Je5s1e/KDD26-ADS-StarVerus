@@ -1,0 +1,92 @@
+filename,implementation_name,function_name,function_struct,start_line,end_line,start_index,end_index,special_types,invoked_functions,item_type,exist_in,called_function_name,function_unique_id,weight
+src/page_table/cursor/mod.rs,,page_size,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn page_size(level: PagingLevel) -> (res: usize) 
+{
+    PAGE_SIZE() << (nr_subpage_per_huge::<PagingConsts>().ilog2() as usize * (level as usize - 1))
+}",46,51,1505,1702,"<, PagingLevel, :external_body, :<PagingConsts>, usize","PAGE_SIZE, nr_subpage_per_huge, ilog2, cfg, page_size",function,"mod.rs--page_size, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,mod.rs--page_size,2
+src/page_table/cursor/mod.rs,,align_down,"#[cfg(FALSE)]
+pub const fn align_down(x: usize, align: usize) -> (res: usize)
+{
+    let res = x & !(align - 1);
+    assert(res <= x) by { admit() };
+    assert(res % align == 0) by { admit() };
+    res
+}",53,60,1704,1907,usize,"assert, admit, cfg, align_down",function,"mod.rs--align_down, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,mod.rs--align_down,2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",virt_addr,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn virt_addr(&self, Tracked(model): Tracked<ConcreteCursor>) -> (res: Vaddr)
+    {
+        self.va
+    }",108,113,3913,4078,"Tracked<ConcreteCursor>, Vaddr","Tracked, cfg, virt_addr",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-virt_addr",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-virt_addr",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",preempt_guard,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn preempt_guard(&self) -> (res: &DisabledPreemptGuard) {
+        &self.preempt_guard
+    }",115,119,4080,4232,,"preempt_guard, cfg",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-preempt_guard",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-preempt_guard",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",push_level,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    fn push_level(&mut self, node: PageTableNode, Tracked(model): Tracked<&ConcreteCursor>)
+    {
+        self.level = self.level - 1;
+
+        self.guards.set((self.level - 1) as usize, Some(node));
+    }",122,129,4283,4541,"Tracked<, PageTableNode","Some, Tracked, cfg, push_level, set",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-push_level",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-push_level",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",pop_level,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    fn pop_level(&mut self, Tracked(model): Tracked<&ConcreteCursor>)
+    {
+
+        self.guards.set((self.level - 1) as usize, None);
+        self.level = self.level + 1;
+    }",139,146,4907,5137,Tracked<,"pop_level, cfg, Tracked, set",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-pop_level, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-pop_level",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",move_forward,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    #[verifier::external_body]
+    pub fn move_forward(&mut self, mut model: Tracked<&ConcreteCursor>)
+    {
+
+        let size = page_size(self.level);
+        let aligned = align_down(self.va, size);
+        let next_va = aligned + size;
+
+        while self.level < self.guard_level && pte_index(next_va, self.level) == 0
+        {
+
+            self.pop_level(model);
+
+        }
+
+        self.va = next_va;
+    }",152,170,5336,5802,"Tracked<, self, :external_body","pte_index, cfg, page_size, move_forward, align_down, pop_level",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward","pop_level, page_size, align_down","mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",3
+src/page_table/cursor/mod.rs,,Cursor,"    pub struct Cursor<'a, M: PageTableMode> {
+        /// The lock guards of the cursor. The level 1 page table lock guard is at
+        /// index 0, and the level N page table lock guard is at index N - 1.
+        ///
+        /// When destructing the cursor, the locks will be released in the order
+        /// from low to high, exactly the reverse order of the acquisition.
+        /// This behavior is ensured by the default drop implementation of Rust:
+        /// <https://doc.rust-lang.org/reference/destructors.html>.
+        pub guards: [Option<PageTableNode>; 4],
+        /// The level of the page table that the cursor points to.
+        pub level: PagingLevel,
+        /// From `guard_level` to `level`, the locks are held in `guards`.
+        pub guard_level: PagingLevel,
+        /// The current virtual address that the cursor points to.
+        pub va: Vaddr,
+        /// The virtual address range that is locked.
+        pub barrier_va: Range<Vaddr>,
+        pub preempt_guard: DisabledPreemptGuard,
+        pub phantom: PhantomData<&'a PageTable<M>>,
+    }",21,40,417,1490,,,struct,,,mod.rs--Cursor,0
+src/page_table/cursor/model.rs,,ConcreteCursor,"pub tracked struct ConcreteCursor {
+    pub tracked tree: PageTableTreeModel,
+    pub tracked locked_subtree: PageTableNodeModel,
+    pub tracked path: PageTableTreePathModel,
+    // Ghost fields to capture key properties for verification
+    pub ghost level: PagingLevel,                 // Current level of the cursor
+    pub ghost va: Vaddr,                          // Virtual address the cursor points to
+    pub ghost guard_level: PagingLevel,           // Level up to which locks are held
+    pub ghost barrier_va_start: Vaddr,            // Start of locked virtual address range
+    pub ghost barrier_va_end: Vaddr,              // End of locked virtual address range
+}",8,18,101,778,,,struct,,,model.rs--ConcreteCursor,0

@@ -1,0 +1,29 @@
+Your mission is to fix Verus syntax errors of the form: `forall, choose, and exists do not allow parentheses`.
+
+These errors happen when quantifiers are written with parentheses like `forall(|x: int| P(x))`, which is not valid Verus syntax.
+
+### Guardrails
+- Prefer syntax-only edits; do not change executable logic unless strictly required for type correctness.
+- Do not weaken specs or remove invariants.
+
+### Workflow (must follow)
+1. Locate each offending `forall(...)` / `exists(...)` / `choose(...)` from the error spans.
+2. Rewrite only the quantifier binder from the invalid parenthesized form to Verus' pipe form:
+   - `forall|x: int| ...`
+   - `exists|x: int| ...`
+   - `choose|x: int| ...`
+3. Keep the quantifier body unchanged.
+4. If the quantifier appears inside a closure used by `requires/ensures/invariant`, preserve the outer closure and only fix the inner quantifier syntax.
+
+### Before / after examples
+```verus
+// BAD
+forall(|i: int| 0 <= i < s@.len() ==> P(s@[i]))
+exists(|k: int| Q(k))
+choose(|x: int| R(x))
+
+// GOOD
+forall|i: int| 0 <= i < s@.len() ==> P(s@[i])
+exists|k: int| Q(k)
+choose|x: int| R(x)
+```

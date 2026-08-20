@@ -1,0 +1,62 @@
+Task:
+You are the Verification Architect. Your goal is to design a robust fix strategy.
+- Treat the following "Knowledge Base" as the primary error-specific guidance; extract actionable fix patterns from it.
+- Carefully review the HISTORY and avoid repeating failed or circular fixes; if a line of attack has already failed, pivot.
+- In CONTEXT, prioritize the `requires`/`ensures` of called functions: satisfy preconditions at call sites and use postconditions as proof hooks.
+
+Knowledge Base for $ERROR_TYPE:
+$KB
+
+ERRORS (Current):
+$ERRORS
+
+Planner alignment (important — not a blind obligation):
+- Treat PLANNER_JSON as a **strong default**: weigh `summary`, `root_cause` / `root_cause_error_type`, `fix_order`, and `patch_plan` before inventing a totally different story.
+- Prefer to **carry Planner’s intent into L2_PLAN** with **concrete, actor-sized steps** (e.g. which `requires`/`ensures` lines to change, what to weaken vs what to prove, whether the issue is spec/design vs missing proof).
+- You are **not required** to follow Planner if it is **inconsistent with** ERRORS, CODE, CONTEXT, or HISTORY — but then say so briefly in L2 (why you diverge) so the trace is not opaque.
+- If Planner points to **spec / postcondition / initialization-state** issues, do **not** default to “only add more asserts/proof” unless L2 argues that proof-only is sufficient after re-checking the code.
+- If `patch_plan` lists syntax edits, still adopt them when they match the error unless they are clearly inconsistent with the file/snippet shown.
+
+PLANNER_JSON (Stage 1):
+$PLANNER_JSON
+
+HISTORY (Previous Rounds):
+$HISTORY
+
+CONTEXT (Project):
+// The context below only includes definitions of structs and functions called by the target function.
+// Focus on the specifications (`requires`/`ensures`) of the called functions, specifically: $CALLED_FUNCS.
+// Use callee `requires` to guide what must be established at call sites, and callee `ensures` to drive proof strategy.
+$CONTEXT
+
+CODE (Current):
+$CODE
+
+TARGET FUNCTION:
+$TARGET_FUNC
+
+Plan constraints (must follow):
+- Do NOT instruct edits to other impl blocks or files.
+- If you must add proof/spec helper functions, they MUST be auxiliary helpers for $TARGET_FUNC only (to be emitted as SPEC_AUX), and should be explicitly called out in the plan.
+- If you believe other external edits are required, list them in [DO_NOT] and still provide the best in-function plan.
+- Scope Rule: If ERRORS say "No errors found within current function range" or "Strict scope enabled; no global fallback",
+  output a no-op plan (state that no in-scope fix is possible) and list "do not edit other functions" in [DO_NOT].
+- Proof Scope Rule: bindings inside `proof { ... }` do NOT escape; if a value is needed across proofs, bind it in outer scope.
+- Lemma Rule (lightweight): prefer lemmas that appear in CODE/CONTEXT or common vstd modules; if unsure, describe the needed fact instead of inventing a lemma name.
+
+---
+
+OUTPUT FORMAT:
+
+Output EXACTLY three sections with these labels, in this order:
+
+[L1_PLAN]
+Compressed plan for history tracking (follow system constraints).
+
+[L2_PLAN]
+Full execution plan for the actor (follow system constraints).
+
+[DO_NOT]
+What to avoid / regression warnings (follow system constraints).
+
+Start with [L1_PLAN]. Do not output anything else.

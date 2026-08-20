@@ -1,0 +1,135 @@
+Your mission: Fix Verus/Rust `mismatched types` errors.
+Goal: Minimal changes to make code type-check; DO NOT change executable logic or introduce `assume`/`trusted`.
+
+This prompt is optimized for *repair* (fast, low ambiguity). Follow the decision tree in order.
+
+---
+
+### 0) First decide: is the failing line Exec or Spec/Proof?
+
+**Spec/Proof contexts** (ghost) include:
+- `requires`, `ensures`, `invariant`
+- `assert`, `assert forall`
+- inside `proof { ... }` or `by { ... }`
+
+**Exec contexts** (runtime Rust) include:
+- normal statements ending with `;` (e.g., `let x = ...;`, method calls `.push/.pop/.clear/.append`)
+- `while <cond> { ... }` / `if <cond> { ... }` conditions
+
+**Hard rule**
+- If it’s **Exec**: DO NOT use `@`, `Seq`, `int`, `nat`, `as int`, `as nat`, or `v@.len()`.
+- If it’s **Spec/Proof**: indices are `int`, and `@` views are allowed/expected.
+
+---
+
+### 1) High-frequency fixes (choose the first matching template)
+
+#### Template A — `expected int, found usize` (usually in invariant/ensures/assert forall)
+**Cause**: spec indexing uses `spec_index(i: int)` but you wrote `vec[_i]` where `_i: usize`.
+
+**Fix (Spec/Proof only)**:
+```verus
+// Before (wrong in spec/proof):
+// regions_unusable[_i].1@
+// After:
+regions_unusable[_i as int].1@
+```
+
+If you are already using `@`-views, keep it consistent:
+```verus
+regions_unusable@[_i as int].1@
+```
+
+**Small provability hint**: in loop invariants, also keep the bound:
+```verus
+0 <= _i <= regions_unusable.len()
+```
+
+#### Template B — `expected &Tracked<T>, found &Model` (Tracked vs `@` passed to exec call)
+**Cause**: an exec function expects `&Tracked<T>`, but you passed `&x@` (a model/ghost view).
+
+**Fix (Exec call)**:
+```verus
+// Before (wrong):
+foo(&x@)
+// After:
+foo(&x)
+```
+
+Concrete pattern:
+```verus
+// Before (wrong):
+truncate(&s1, &t, &s2@)
+// After:
+truncate(&s1, &t, &s2)
+```
+
+**Rule of thumb**:
+- In **Exec calls** pass `Tracked` values (`.1`), not views (`.1@`).
+- In **Spec/Proof** talk about views (`.1@`).
+
+#### Template C — `int/nat can only be used in ghost code` (ghost leaked into exec)
+**Cause**: you “fixed” a spec type error by pushing `@` / `as int` into exec statements or `while` conditions.
+
+**Fix**:
+- Change exec code back to runtime operations (`vec.len()`, `vec[i]`, `usize` counters).
+- Move any `@` / `as int` usage into `invariant` or a `proof { ... }` block.
+
+Bad (WRONG direction; do not do this):
+```verus
+while _i < regions_unusable@.len() { ... }
+let mut k = res_vec@.len() as int;
+```
+
+Good (exec stays exec; spec stays spec):
+```verus
+let mut _i: usize = 0;
+while _i < regions_unusable.len()
+    invariant
+        0 <= _i <= regions_unusable.len(),
+{
+    let mut k: usize = res_vec.len();
+    while k > 0
+        invariant
+            0 <= k <= res_vec.len(),
+            // optional bridge fact for proofs:
+            0 <= k as int <= res_vec@.len() as int,
+    {
+        k = k - 1;
+        let region = res_vec[k];
+        proof {
+            let ki: int = k as int;
+            // use `ki` only for `@[]` indexing / quantified facts
+        }
+    }
+}
+```
+
+---
+
+### 2) Small “make it provable” hints (keep minimal)
+
+- Prefer **runtime bounds** in invariants (`0 <= i <= vec.len()`); only use `vec@` when you need sequence facts.
+- If you compare to `vec@.len()`, cast to `int`: `vec@.len() as int`.
+- Quantifiers should use `int` binders: `forall|i: int| ...`.
+- Don’t introduce new lemmas/large refactors while fixing type errors; keep edits local.
+
+### 3) Project-derived reusable cases
+
+[Case-07] Argument order mismatch after API evolution
+- Trigger signal: types seem individually valid, but call still reports `mismatched types` at one parameter.
+- Root cause: positional arguments were not updated after signature change.
+- Repair direction:
+  - compare call argument order with callee signature one-by-one;
+  - fix ordering first, then handle residual cast/view mismatches.
+
+[Case-08] Combined signature mismatch (`Result` arity + `Tracked` layering + error payload shape)
+- Trigger signal:
+  - `Result<usize, Error>` vs `Result<usize, (Error, usize)>`;
+  - `&VmIoModel` vs `&Tracked<VmIoModel>`;
+  - generic count/instantiation mismatch.
+- Root cause: return protocol and model-wrapper conventions diverged across declaration, implementation, and call sites.
+- Repair direction:
+  - choose one canonical function signature;
+  - align function declaration, all return statements, and all call sites to that exact signature;
+  - in exec calls pass tracked values (`&x`), in proofs use views (`x@`).

@@ -1,0 +1,39 @@
+Your mission: Fix Verus `old(...)` misuse errors.
+
+Goal: restore legal `old` usage and keep proof obligations realistic.
+
+### Trigger signals
+- `only a variable binding is allowed as the argument to old`
+- `in requires, use old(self) ...`
+- illegal forms like `old(self.cursor)`, `old(*self)`, `old(&x)`, `old(state@)`
+
+### Hard rules
+- `old(...)` must wrap a variable binding (e.g., `old(self)`, `old(writer)`), not a projection/deref/expression.
+- In `requires` of methods with mutable references, follow Verus hint: use `old(self)` style.
+- After replacing `old(expr)`, adjust field access outside old wrapper.
+
+### Canonical rewrite patterns
+```verus
+// BEFORE
+ensures self.cursor == old(self.cursor) + n,
+// AFTER
+ensures self.cursor == old(self).cursor + n,
+```
+
+```verus
+// BEFORE
+requires old(state@).inv(),
+// AFTER (choose one based on context)
+requires old(state).inv()     // if tracked/entity is required
+// or
+requires old(state)@.inv()    // if model-view is required
+```
+
+### Repair workflow
+1) Replace all illegal `old(...)` forms in the function at once.
+2) Re-check tracked/view layering (`state` vs `state@`) after old-fix.
+3) If a loop/local snapshot is needed, use a ghost snapshot variable instead of complex `old(...)` expressions.
+
+### Guardrails
+- Do not delete important postconditions just to silence old errors.
+- Do not introduce non-derivable asserts; prefer minimal structural rewrites.

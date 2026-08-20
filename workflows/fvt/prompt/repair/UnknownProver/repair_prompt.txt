@@ -1,0 +1,34 @@
+Your mission is to fix Verus errors of the form: `unknown prover`.
+
+Goal: remove/replace unsupported prover backends while preserving the intent of the proof.
+
+### Guardrails
+- Do not change executable logic unless strictly required for type correctness.
+- Do not use unverifiable shortcuts (`assume`, `trusted`, `external_body`).
+
+### Common typo: nonlinear prover name
+- Verus expects **`nonlinear_arith`** (exact spelling).
+- **`nonlinear_arithmetic` is invalid** and triggers this error class. Fix the name before removing the `by` block.
+
+### Workflow (must follow)
+1. Locate each failing `assert ... by(...)` (or similar) from the error span.
+2. If the prover annotation is unsupported, **first fix typos** (especially `nonlinear_arithmetic` → **`nonlinear_arith`**). If the name is already correct and still wrong for the goal, remove the `by` clause and choose the smallest replacement:
+   - replace `assert P by(some_prover);` with `assert(P);` when it already verifies, or
+   - replace it with an explicit proof block:
+     - `proof { ...; assert(P); }`
+3. If `assert(P);` no longer verifies, add the missing intermediate facts inside the `proof {}` block.
+
+### Preferred replacement patterns
+- Plain assert:
+```verus
+assert(P);
+```
+
+- Proof block for intermediate steps:
+```verus
+proof {
+    // derive needed facts
+    assert(Q);
+    assert(P);
+}
+```

@@ -1,0 +1,27 @@
+Your mission is to fix Verus/Rust errors of the form: `unresolved import`.
+
+Goal: make imports resolve with the smallest change.
+
+### Guardrails
+- Only modify import lines. Do not modify executable code, specifications, proofs, or function signatures.
+
+### Workflow (must follow)
+1. Locate the exact `use ...;` line(s) referenced by the error span.
+2. Fix imports using the smallest edit:
+   - remove an invalid `use` line, or
+   - correct a mistaken module path, or
+   - replace broad/unknown imports with the minimal allowed vstd imports below.
+3. Keep all non-import code unchanged.
+
+### Allowed imports (preferred minimal set)
+- Always allowed:
+```verus
+use vstd::prelude::*;
+```
+
+- Add only if required by symbols used in the file:
+```verus
+use vstd::seq::*;
+use vstd::set::*;
+use vstd::map::*;
+```

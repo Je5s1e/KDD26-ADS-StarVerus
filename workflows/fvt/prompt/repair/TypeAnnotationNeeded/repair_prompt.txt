@@ -1,0 +1,82 @@
+Your mission: Fix `type annotations needed` errors in Verus.
+Goal: Minimal changes to make code type-check; DO NOT change executable logic or introduce `assume`/`trusted`.
+
+This prompt is optimized for *repair* (fast, low ambiguity). Follow the decision tree in order.
+
+---
+
+### 0) First decide: is the failing line Exec or Spec/Proof?
+
+**Spec/Proof contexts** (ghost) include:
+- `requires`, `ensures`, `invariant`
+- `assert`, `assert forall`
+- inside `proof { ... }` or `by { ... }`
+
+**Exec contexts** (runtime Rust) include:
+- normal statements ending with `;` (e.g., `let x = ...;`, method calls)
+- `while <cond> { ... }` / `if <cond> { ... }` conditions
+
+**Hard rule**
+- If it’s **Exec**: DO NOT use `@`, `Seq`, `int`, `nat`, `as int`, `as nat`, or `v@.len()`.
+- If it’s **Spec/Proof**: ghost math is allowed, but annotate integer kinds when needed.
+
+---
+
+### 1) High-frequency fixes (choose the first matching template)
+
+#### Template A — `int/nat can only be used in ghost code` triggered by annotation attempt
+This often shows up after an LLM “fix” like:
+
+Bad (WRONG; `int/nat/@` leaked into exec):
+```verus
+let mut k = res_vec@.len() as int;
+```
+
+Good (exec counter stays `usize`; move ghost reasoning into invariant/proof):
+```verus
+let mut k: usize = res_vec.len();
+while k > 0
+    invariant
+        0 <= k <= res_vec.len(),
+        // optional bridge for proofs:
+        0 <= k as int <= res_vec@.len() as int,
+{
+    k = k - 1;
+    let region = res_vec[k];
+    proof {
+        let ki: int = k as int;
+        // use `ki` only for `@[]` indexing / quantified facts
+    }
+}
+```
+
+#### Template B — ambiguous integer literal/type (`0`, `1`, `-1`, etc.)
+Add the smallest local annotation:
+```verus
+0usize
+0u64
+0 as int
+```
+Prefer matching the surrounding expression:
+- loop counters / indices: `usize`
+- quantified variables: `int`
+
+#### Template C — `old(...)` ambiguity / misuse
+Rules:
+- `old(x)` refers to the value at **function entry**, not “previous loop iteration”.
+- `old(...)` is only meaningful for `&mut` parameters; for by-value `Vec`, it often causes confusion.
+
+Fix patterns:
+- If you meant function entry, add a clearer type shape: `old(vec).len()`.
+- If you meant “previous iteration”, delete `old(...)` and write an invariant about the current state, or capture a ghost snapshot:
+```verus
+proof { let v0 = vec@; }
+```
+
+---
+
+### 2) Small “make it provable” hints (keep minimal)
+
+- Keep exec loop guards in runtime form (`i < vec.len()`), and put spec facts in `invariant`/`proof`.
+- Quantifiers should use `int` binders: `forall|i: int| ...`.
+- Don’t “fix” type inference by ghostifying exec (`@.len()`, `as int`)—that causes cascading errors.

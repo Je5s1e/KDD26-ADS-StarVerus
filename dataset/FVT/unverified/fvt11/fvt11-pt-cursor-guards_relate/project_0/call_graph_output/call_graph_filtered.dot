@@ -1,0 +1,44 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+
+
+  subgraph cluster_22 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt11/fvt11-pt-cursor-guards_relate/project_0/src/page_table/cursor";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/page_size().@@def:57:7" [label="page_size", tooltip="pub fn page_size(level: PagingLevel) -> (res: usize) {     assert(level as usize > 0) by { admit() };     PAGE_SIZE() << (nr_subpage_per_huge::<PagingConsts>().ilog2() as usize * (level as usize - 1))..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#pop_level().@@def:175:7" [label="pop_level", tooltip="    fn pop_level(         &mut self,         Tracked(s): Tracked<AbstractState>,         Tracked(model): Tracked<&ConcreteCursor>,     )     {         self.guards.set((self.level - 1) as usize, None);..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#virt_addr().@@def:136:11" [label="virt_addr", tooltip="    pub fn virt_addr(         &self,         Ghost(s): Ghost<AbstractState>,         Tracked(model): Tracked<ConcreteCursor>,     ) -> (res: Vaddr)     {         self.va     }"]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/align_down().@@def:63:13" [label="align_down", tooltip="pub const fn align_down(x: usize, align: usize) -> (res: usize) {     let res = x & !(align - 1);     assert(res <= x) by { admit() };     assert(res % align == 0) by { admit() };     res }"]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#preempt_guard().@@def:147:11" [label="preempt_guard", tooltip="    pub fn preempt_guard(&self) -> (res: &DisabledPreemptGuard) {         &self.preempt_guard     }"]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#move_forward().@@def:192:11" [label="move_forward", tooltip="    pub fn move_forward(         &mut self,         Tracked(s): Tracked<AbstractState>,         mut model: Tracked<&ConcreteCursor>,     )     {         let size = page_size(self.level);         let a..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#push_level().@@def:154:7" [label="push_level", tooltip="    fn push_level(         &mut self,         node: PageTableNode,         Ghost(s): Ghost<AbstractState>,         Tracked(model): Tracked<&ConcreteCursor>,     )     {         self.level = self.level..."]
+  }
+  subgraph cluster_23 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt11/fvt11-pt-cursor-guards_relate/project_0/src/page_table/node";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/PageTableNode#read_pte().@@def:66:11" [label="read_pte", tooltip="    pub fn read_pte(&self, idx: usize, model: Tracked<&PageTableNodeModel>) -> (res: PageTableEntry)     {         let ptr = ArrayPtr::<PageTableEntry, NR_ENTRIES>::from_addr(paddr_to_vaddr(self.paddr..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/RawPageTableNode#clone_shallow().@@def:34:11" [label="clone_shallow", tooltip="    pub fn clone_shallow(&self, Tracked(model): Tracked<&mut PageTableNodeModel>) -> (res:         RawPageTableNode)     {         unimplemented!()/*        model.borrow_mut().value.nr_raws = model.bo..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/RawPageTableNode#lock().@@def:49:18" [label="lock", tooltip="    pub(super) fn lock(self) -> PageTableNode {         PageTableNode { page: Page { ptr: PPtr::from_addr(self.paddr()), _marker: PhantomData } }     }"]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_write_pte().@@def:45:7" [label="pt_node_write_pte", tooltip="pub fn pt_node_write_pte(     Tracked(node): Tracked<&mut PageTableNodeModel>,     arr_ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>,     index: usize,     entry: PageTableEntry, ) {     PageTableNodeValu..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/PageTableNode#drop().@@def:88:11" [label="drop", tooltip="    pub fn drop(&self, Tracked(model): Tracked<PageTableNodeModel>)     {         let ptr = ArrayPtr::<PageTableEntry, NR_ENTRIES>::from_addr(paddr_to_vaddr(self.paddr()));         pt_node_free(Tracke..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/PageTableNodeValue#write_pte().@@def:25:11" [label="write_pte", tooltip="    pub fn write_pte(         Tracked(value): Tracked<&mut Self>,         ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>,         index: usize,         entry: PageTableEntry,     )     {         let tracke..."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_free().@@def:56:7" [label="pt_node_free", tooltip="pub fn pt_node_free(     Tracked(node): Tracked<PageTableNodeModel>,     ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>, ) {     PageTableNodeValue::drop(Tracked(node.inner.value), ptr);     assert(!node@...."]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/PageTableNodeValue#drop().@@def:38:11" [label="drop", tooltip="    pub fn drop(Tracked(value): Tracked<Self>, ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>)     {         ptr.free(Tracked(value.perms.tracked_unwrap()));     }"]
+    "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/PageTableNode#write_pte().@@def:75:11" [label="write_pte", tooltip="    pub fn write_pte(         &self,         idx: usize,         entry: PageTableEntry,         Tracked(model): Tracked<&mut PageTableNodeModel>,     )     {         let ptr = ArrayPtr::<PageTableEntr..."]
+  }
+
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_write_pte().@@def:45:7" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/PageTableNodeValue#write_pte().@@def:25:11"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/PageTableNode#drop().@@def:88:11" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_free().@@def:56:7"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_free().@@def:56:7" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/PageTableNodeValue#drop().@@def:38:11"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 node/page_table/PageTableNode#write_pte().@@def:75:11" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 model/node/page_table/pt_node_write_pte().@@def:45:7"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#move_forward().@@def:192:11" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/align_down().@@def:63:13"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#move_forward().@@def:192:11" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#pop_level().@@def:175:7"
+  "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/Cursor#move_forward().@@def:192:11" -> "rust-analyzer cargo fvt11-pt-cursor-guards 0.1.0 cursor/page_table/page_size().@@def:57:7"
+}

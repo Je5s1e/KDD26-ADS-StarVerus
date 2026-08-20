@@ -1,0 +1,183 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+  subgraph cluster_0 {
+    label = "external:rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#append()." [label="append", tooltip=""]
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#len()." [label="len", tooltip=""]
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#push()." [label="push", tooltip=""]
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#clear()." [label="clear", tooltip=""]
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#new()." [label="new", tooltip=""]
+    "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#pop()." [label="pop", tooltip=""]
+  }
+  subgraph cluster_1 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/swap()." [label="swap", tooltip=""]
+  }
+  subgraph cluster_2 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#unwrap()." [label="unwrap", tooltip=""]
+  }
+  subgraph cluster_3 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice/len()." [label="len", tooltip=""]
+  }
+  subgraph cluster_4 {
+    label = "external:rust-analyzer cargo fvt1-mem-region-init 0.1.0 common";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/KERNEL_CODE_BASE_VADDR." [label="KERNEL_CODE_BASE_VADDR", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/MAX_PADDR." [label="MAX_PADDR", tooltip=""]
+  }
+  subgraph cluster_5 {
+    label = "external:rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base." [label="MemoryRegion#base", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len." [label="MemoryRegion#len", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ." [label="MemoryRegion#typ", tooltip=""]
+  }
+  subgraph cluster_6 {
+    label = "external:rust-analyzer cargo fvt1-mem-region-init 0.1.0 model";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#len." [label="MemRegionModel#len", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#typ." [label="MemRegionModel#typ", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#end_addr." [label="MemRegionModel#end_addr", tooltip=""]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#base." [label="MemRegionModel#base", tooltip=""]
+  }
+  subgraph cluster_7 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt1/fvt1-mem-region-init_relate/project_0/src";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#inv().@@def:73:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         &&& self.base as int >= 0                                         // Base address must be non-negative         &&& self.len as int >= 0               ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" [label="to_int", tooltip="    pub open spec fn to_int(&self) -> int {         match self {             MemoryRegionType::BadMemory => 0,             MemoryRegionType::NonVolatileSleep => 1,             MemoryRegionType::Reserv..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_separate().@@def:33:21" [label="is_separate", tooltip="    pub open spec fn is_separate(&self, region: &Self) -> bool {         self.end_addr <= region.base || region.end_addr <= self.base     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15" [label="__kernel_start", tooltip="            fn __kernel_start();             fn __kernel_end();         }         MemoryRegion {             base: __kernel_start as usize - kernel_loaded_offset(),             len: __kernel_end as us..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" [label="truncate", tooltip="    pub fn truncate(         &self,         t: &MemoryRegion     ) -> (regions: Vec<(MemoryRegion,)>)     {         if self.base < t.base {             if self.base + self.len > t.base {              ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_sub_region().@@def:28:21" [label="is_sub_region", tooltip="    pub open spec fn is_sub_region(&self, old_region: &Self) -> bool {         self.typ == old_region.typ && old_region.base <= self.base <= self.end_addr <= old_region.end_addr     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base().@@def:125:11" [label="base", tooltip="    pub fn base(         &self     ) -> (base: usize)     {         self.base     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Module#@@def:23:4" [label="Module", tooltip="    Module = 4,     /// The memory region provided as the framebuffer.     Framebuffer = 5,     /// Once used in the boot phase. Kernel can reclaim it after initialization.     Reclaimable = 6,     //..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7" [label="kernel_loaded_offset", tooltip="pub fn kernel_loaded_offset() -> Vaddr {     KERNEL_CODE_BASE_VADDR }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Framebuffer#@@def:25:4" [label="Framebuffer", tooltip="    Framebuffer = 5,     /// Once used in the boot phase. Kernel can reclaim it after initialization.     Reclaimable = 6,     /// Directly usable by the frame allocator.     Usable = 7, }  impl Memor..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#new().@@def:99:11" [label="new", tooltip="    pub fn new(         base: usize, len: usize, typ: MemoryRegionType     ) -> (res: (Self,))     {         MemoryRegion { base, len, typ }.gen_state()     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_trans().@@def:248:3" [label="regions_trans", tooltip="fn regions_trans(     mut dst: Vec<(MemoryRegion,)>,     mut src: Vec<(MemoryRegion,)>, ) -> (res: (Vec<(MemoryRegion,)>, Vec<(MemoryRegion,)>)) {     (src, dst) }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Usable#@@def:29:4" [label="Usable", tooltip="    Usable = 7, }  impl MemoryRegionType {     pub open spec fn is_usable(&self) -> bool {         if let Self::Reclaimable | Self::Usable = self { true }         else { false }     }      pub open sp..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_usable().@@def:33:21" [label="is_usable", tooltip="    pub open spec fn is_usable(&self) -> bool {         if let Self::Reclaimable | Self::Usable = self { true }         else { false }     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#is_empty().@@def:143:11" [label="is_empty", tooltip="    pub fn is_empty(         &self     ) -> (is_empty: bool)     {         self.len == 0     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" [label="non_overlapping_regions_from_inner", tooltip="fn non_overlapping_regions_from_inner(     regions_unusable: &Vec<(MemoryRegion,)>,     regions_usable: Vec<(MemoryRegion,)>, ) -> (res: Vec<(MemoryRegion,)>) {     // `regions_*` are 2 rolling vector..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" [label="regions_split", tooltip="fn regions_split(     regions: &[(MemoryRegion,)] ) -> (res: (Vec<(MemoryRegion,)>, Vec<(MemoryRegion,)>)) {     let mut regions_usable = Vec::<(MemoryRegion,)>::new();     let mut regions_unusable = ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Kernel#@@def:21:4" [label="Kernel", tooltip="    Kernel = 3,     /// The place where kernel modules (e.g. initrd) are loaded, could be reused.     Module = 4,     /// The memory region provided as the framebuffer.     Framebuffer = 5,     /// On..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_append().@@def:237:3" [label="regions_append", tooltip="fn regions_append(     mut regions_unusable: Vec<(MemoryRegion,)>,     mut regions_usable: Vec<(MemoryRegion,)>, ) -> (res: Vec<(MemoryRegion,)>) {     let mut all_regions = regions_unusable;     all_..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_unusable().@@def:38:21" [label="is_unusable", tooltip="    pub open spec fn is_unusable(&self) -> bool {         if let Self::Reclaimable | Self::Usable = self { false }         else { true }     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/BadMemory#@@def:15:4" [label="BadMemory", tooltip="    BadMemory = 0,     /// In ACPI spec, this area needs to be preserved when sleeping.     NonVolatileSleep = 1,     /// Reserved by BIOS or bootloader, do not use.     Reserved = 2,     /// The plac..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" [label="relate", tooltip="    pub open spec fn relate(&self, state: &MemRegionModel) -> bool {         &&& self.inv()         &&& state.inv()         &&& state.base == self.base as int                                // Base ad..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reserved#@@def:19:4" [label="Reserved", tooltip="    Reserved = 2,     /// The place where kernel sections are loaded.     Kernel = 3,     /// The place where kernel modules (e.g. initrd) are loaded, could be reused.     Module = 4,     /// The memo..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reclaimable#@@def:27:4" [label="Reclaimable", tooltip="    Reclaimable = 6,     /// Directly usable by the frame allocator.     Usable = 7, }  impl MemoryRegionType {     pub open spec fn is_usable(&self) -> bool {         if let Self::Reclaimable | Self:..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/NonVolatileSleep#@@def:17:4" [label="NonVolatileSleep", tooltip="    NonVolatileSleep = 1,     /// Reserved by BIOS or bootloader, do not use.     Reserved = 2,     /// The place where kernel sections are loaded.     Kernel = 3,     /// The place where kernel modul..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len().@@def:134:11" [label="len", tooltip="    pub fn len(         &self     ) -> (len: usize)     {         self.len     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" [label="non_overlapping_regions_from", tooltip="pub fn non_overlapping_regions_from(     regions: &[(MemoryRegion,)] ) -> (res: Vec<(MemoryRegion,)>) {     // We should later use regions in `regions_unusable` to truncate all     // regions in `regi..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ().@@def:152:11" [label="typ", tooltip="    pub fn typ(         &self     ) -> (typ: MemoryRegionType)     {         self.typ     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" [label="__kernel_end", tooltip="            fn __kernel_end();         }         MemoryRegion {             base: __kernel_start as usize - kernel_loaded_offset(),             len: __kernel_end as usize - __kernel_start as usize,   ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         &&& self.base >= 0                                    // Base address must be non-negative         &&& self.len >= 0                                  ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" [label="kernel", tooltip="    pub fn kernel() -> (res: (Self,))     {         extern ' C'  {             fn __kernel_start();             fn __kernel_end();         }         MemoryRegion {             base: __kernel_start as ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7" [label="gen_state", tooltip="    fn gen_state(self) -> (res: (Self,))     {         (self,)     }"]
+  }
+
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#inv().@@def:73:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#inv().@@def:73:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/MAX_PADDR."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#inv().@@def:73:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reserved#@@def:19:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reclaimable#@@def:27:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Framebuffer#@@def:25:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Kernel#@@def:21:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/BadMemory#@@def:15:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/NonVolatileSleep#@@def:17:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Usable#@@def:29:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Module#@@def:23:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_separate().@@def:33:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#end_addr."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_separate().@@def:33:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_sub_region().@@def:28:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_sub_region().@@def:28:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#is_sub_region().@@def:28:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#end_addr."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base().@@def:125:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/KERNEL_CODE_BASE_VADDR."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#new().@@def:99:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_usable().@@def:33:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reclaimable#@@def:27:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_usable().@@def:33:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Usable#@@def:29:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#is_empty().@@def:143:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#new()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#pop()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#unwrap()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#len()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#push()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#clear()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_trans().@@def:248:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Usable#@@def:29:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#new()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice/len()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#push()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reclaimable#@@def:27:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_append().@@def:237:3" -> "rust-analyzer cargo alloc https://github.com/rust-lang/rust/library/alloc vec/Vec#append()."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_unusable().@@def:38:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Usable#@@def:29:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#is_unusable().@@def:38:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Reclaimable#@@def:27:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegionType#to_int().@@def:44:21"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#end_addr."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#inv().@@def:73:21"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#relate().@@def:80:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len().@@def:134:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_append().@@def:237:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ().@@def:152:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/Kernel#@@def:21:4"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#len."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#end_addr."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#base."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/MAX_PADDR."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#inv().@@def:19:21" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 model/MemRegionModel#typ."
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_end().@@def:114:15"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 __kernel_start().@@def:113:15"
+}

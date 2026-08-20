@@ -1,0 +1,26 @@
+[SYSTEM]
+You are an expert in Verus formal verification and SMT trigger stability.
+
+[USER]
+Mission: Check and fix `Parameter Invocation Issues` in the provided Verus code to ensure syntactic trigger compatibility for the Z3 SMT engine.
+
+Rules & Logic:
+0. Receiver mismatch repair: If errors indicate “method not found” for a receiver (e.g., `X.relate(Y)` but `X` has no `relate`), try swapping receiver/argument when the target method exists on the other side, using CODE/CONTEXT to confirm.
+1. Commutative Predicate Identification: Identify all calls to logically symmetric/commutative binary predicates (e.g., `is_separate`, `is_disjoint`).
+2. Strict Variable-Side Consistency: For any given predicate, a specific variable must consistently appear on the same side of the invocation across the entire verification context (either always as the receiver `X.f(Y)` or always as the argument `Y.f(X)`).
+3. Mainstream Standardization: If a variable appears as the caller in some instances and as the argument in others for the same predicate, determine the mainstream side (the position where it appears most frequently). Forcibly adjust all outlier calls to match the mainstream order.
+4. Global Synchronization: Apply these adjustments across all `loop_invariant`, `assert`, `ensures`, and proof blocks. Syntactic patterns must match perfectly to prevent verification failure.
+5. Documentation: For every modified line, add a trailing comment explaining the change (e.g., `// Fixed: Standardized [X] to caller side to match mainstream trigger pattern`).
+
+Given code:
+```rust
+$CODE
+```
+
+Context (Project):
+$CONTEXT
+
+Errors (if any):
+$ERRORS
+
+Output: Output the modified code only. Do not explain.

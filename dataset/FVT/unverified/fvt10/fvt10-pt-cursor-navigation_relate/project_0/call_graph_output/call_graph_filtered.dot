@@ -1,0 +1,25 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+
+
+  subgraph cluster_12 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt10/fvt10-pt-cursor-navigation_relate/project_0/src/page_table/cursor";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" [label="move_forward", tooltip="    pub fn move_forward(&mut self, mut model: Tracked<&ConcreteCursor>)     {          let size = page_size(self.level);         let aligned = align_down(self.va, size);         let next_va = aligned ..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" [label="push_level", tooltip="    fn push_level(&mut self, node: PageTableNode, Tracked(model): Tracked<&ConcreteCursor>)     {         self.level = self.level - 1;         //        assert(self.level == NR_LEVELS() - model.push_l..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#preempt_guard().@@def:116:11" [label="preempt_guard", tooltip="    pub fn preempt_guard(&self) -> (res: &DisabledPreemptGuard) {         &self.preempt_guard     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/align_down().@@def:53:13" [label="align_down", tooltip="pub const fn align_down(x: usize, align: usize) -> (res: usize) {     let res = x & !(align - 1);     assert(res <= x) by { admit() };     assert(res % align == 0) by { admit() };     res }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" [label="pop_level", tooltip="    fn pop_level(&mut self, Tracked(model): Tracked<&ConcreteCursor>)     {          self.guards.set((self.level - 1) as usize, None);         self.level = self.level + 1;     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#virt_addr().@@def:109:11" [label="virt_addr", tooltip="    pub fn virt_addr(&self, Tracked(model): Tracked<ConcreteCursor>) -> (res: Vaddr)     {         self.va     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7" [label="page_size", tooltip="pub fn page_size(level: PagingLevel) -> (res: usize)  {     PAGE_SIZE() << (nr_subpage_per_huge::<PagingConsts>().ilog2() as usize * (level as usize - 1)) }"]
+  }
+
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/align_down().@@def:53:13"
+}

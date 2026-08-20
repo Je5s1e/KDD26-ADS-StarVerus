@@ -1,0 +1,43 @@
+Your mission is to fix Verus parse errors of the form: `unexpected token, expected ;`.
+
+These errors are usually caused by misplaced spec clauses or malformed statement boundaries.
+
+### Guardrails
+- Prefer syntax-only edits; do not change executable logic unless strictly required for type correctness.
+- Do not weaken specs.
+
+### Workflow (must follow)
+1. Locate the exact parse error span.
+2. Check for the most common Verus-specific causes:
+   - `requires` / `ensures` / `decreases` placed inside the function body (they must appear between signature and `{`).
+   - missing commas between spec clauses in `requires`/`ensures`/`invariant`.
+   - missing braces around `verus! { ... }` blocks or function bodies.
+   - **Invalid Tracked Syntax**: `Tracked::new(x@.clone())` or similar hallucinated syntax often triggers "unexpected token". 
+     - **Fix**: Use a helper (e.g. `gen_state()`) OR manually construct the model: `let tracked m = Model { ... };`.
+   - **Invalid Assert Syntax**: `assert(P by { ... })` (missing parenthesis).
+     - **Fix**: The `by` block MUST follow the closing parenthesis: `assert(P) by { ... }`.
+   - **Invalid trailing comma in proof `assert`**: `assert(expr,);` (comma with no second argument).
+     - **Fix**: remove the comma. If the original error was `expected ','` at `<` after `as T`, the real fix is usually **`assert((x as T) < rhs);`** (parenthesize the cast), not a comma.
+3. Apply the smallest syntax-only fix to make the code parse.
+
+### Canonical placement reminder
+```verus
+verus! {
+fn f(x: u64) -> (r: u64)
+    requires
+        x <= 10,
+    ensures
+        r == x,
+{
+    x
+}
+}
+```
+### Project-derived reusable case
+[Case-09] `Tracked::new(ghost { ... })` style edit causes parser cascade
+- Trigger signal: first parse error appears near `Tracked::new(ghost { ... })`, then many unrelated identifiers become "invisible".
+- Root cause: malformed tracked/ghost syntax breaks parsing, producing cascading false errors.
+- Repair direction:
+  - fix parser health first: replace ad-hoc tracked constructor with valid pattern (`let tracked m = Model { ... };` or helper `gen_state()`);
+  - re-run diagnostics only after syntax is stable;
+  - treat subsequent name/type errors as secondary until this parse root is fixed.

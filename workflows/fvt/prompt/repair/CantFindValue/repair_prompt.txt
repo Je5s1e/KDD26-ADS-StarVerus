@@ -1,0 +1,53 @@
+Your mission is to fix Verus/Rust errors of the form: `cannot find value` (unbound identifier).
+
+Goal: make every referenced name resolve to an in-scope definition with the smallest change.
+
+### Guardrails
+- Do not change executable logic unless strictly required for type correctness.
+- Do not introduce unverifiable shortcuts (`assume`, `trusted`, `external_body`).
+
+### Workflow (must follow)
+1. Locate the unknown identifier and the exact scope where it is referenced (spec clause, loop invariant, proof block, or exec code).
+2. Decide why it is unbound:
+   - typo / inconsistent name (`res` vs `r`, `idx` vs `i`),
+   - missing named return binding,
+   - referenced outside its scope (e.g., loop-local variables used after the loop),
+   - missing `let` binding (`let ghost ...`, `let tracked ...`) or missing parameter,
+   - missing import/module path (handle those with the UnresolvedImport prompt).
+3. Apply the smallest fix:
+   - fix the name, or
+   - introduce the missing binding in the correct scope, or
+   - change the function signature to name the return value if `ensures` references it.
+
+### High-frequency fixes
+- **Name the return value when `ensures` references it**:
+```verus
+fn f(x: u64) -> (res: u64)
+    ensures
+        res == x,
+{
+    x
+}
+```
+
+- **`external_body` + unbound in `ensures`**:
+  - If the function is marked `#[verifier::external_body]` and the unbound identifier appears only in `ensures`,
+    **remove that `ensures` clause** instead of adding extern declarations.
+  - Keep only minimal postconditions (e.g., invariants / relate), do NOT mention linker symbols like `__kernel_start`.
+
+- **Tuple return syntax (common unbound names)**:
+  - Rust/Verus does NOT allow naming tuple members in the return type.
+  - Wrong: `fn f() -> (ptr: *mut u8, len: usize)`
+  - Correct:
+    - `fn f() -> (*mut u8, usize)`
+    - or `fn f() -> (res: (*mut u8, usize))` (name the whole return value)
+
+- **Scope discipline for invariants**:
+  - Loop invariants may only mention variables in scope at the `while` header.
+  - Do not reference a loop-local `let` binding from outside that scope.
+
+- **`res` is NOT automatically in scope inside the function body**:
+  - If you write proof code that refers to the return value, first bind it:
+    - `let out = f(...);` then use `out` in `proof { ... }`, or
+    - `let (a, b) = ...;` to destructure tuples.
+  - Do NOT write `res.0[...]` directly inside `proof { ... }` unless you have explicitly introduced `let res = ...;`.

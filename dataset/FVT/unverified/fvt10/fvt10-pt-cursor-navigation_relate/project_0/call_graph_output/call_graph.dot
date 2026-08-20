@@ -1,0 +1,215 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+  subgraph cluster_0 {
+    label = "external:rust-analyzer cargo aster_common 0.1.0 guard/preempt/task";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo aster_common 0.1.0 guard/preempt/task/disable_preempt()." [label="disable_preempt", tooltip=""]
+  }
+  subgraph cluster_1 {
+    label = "external:rust-analyzer cargo aster_common 0.1.0 mm/x86_64";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/CONST_NR_LEVELS." [label="CONST_NR_LEVELS", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/NR_LEVELS()." [label="NR_LEVELS", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/PAGE_SIZE()." [label="PAGE_SIZE", tooltip=""]
+  }
+  subgraph cluster_2 {
+    label = "external:rust-analyzer cargo aster_common 0.1.0 page_table/page_table";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo aster_common 0.1.0 page_table/page_table/nr_subpage_per_huge()." [label="nr_subpage_per_huge", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 page_table/page_table/pte_index()." [label="pte_index", tooltip=""]
+  }
+  subgraph cluster_3 {
+    label = "external:rust-analyzer cargo aster_common 0.1.0 path_model/page_table";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#len()." [label="len", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#inv()." [label="inv", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/page_size_at_level()." [label="page_size_at_level", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#from_va()." [label="from_va", tooltip=""]
+    "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#vaddr()." [label="vaddr", tooltip=""]
+  }
+  subgraph cluster_4 {
+    label = "external:rust-analyzer cargo aster_common 0.1.0 tree_model/page_table";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo aster_common 0.1.0 tree_model/page_table/PageTableTreeModel#inv()." [label="inv", tooltip=""]
+  }
+  subgraph cluster_5 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core num";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core num/ilog2()." [label="ilog2", tooltip=""]
+  }
+  subgraph cluster_6 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#" [label="None", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#" [label="Some", tooltip=""]
+  }
+  subgraph cluster_7 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#end." [label="Range#end", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start." [label="Range#start", tooltip=""]
+  }
+  subgraph cluster_8 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice/len()." [label="len", tooltip=""]
+  }
+  subgraph cluster_9 {
+    label = "external:rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#barrier_va." [label="Cursor#barrier_va", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guards." [label="Cursor#guards", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guard_level." [label="Cursor#guard_level", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#preempt_guard." [label="Cursor#preempt_guard", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level." [label="Cursor#level", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#va." [label="Cursor#va", tooltip=""]
+  }
+  subgraph cluster_10 {
+    label = "external:rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#tree." [label="ConcreteCursor#tree", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#level." [label="ConcreteCursor#level", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#guard_level." [label="ConcreteCursor#guard_level", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_start." [label="ConcreteCursor#barrier_va_start", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#va." [label="ConcreteCursor#va", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_end." [label="ConcreteCursor#barrier_va_end", tooltip=""]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#path." [label="ConcreteCursor#path", tooltip=""]
+  }
+  subgraph cluster_11 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 array";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 array/ArrayAdditionalExecFns#set()." [label="set", tooltip=""]
+  }
+  subgraph cluster_12 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt10/fvt10-pt-cursor-navigation_relate/project_0/src/page_table/cursor";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" [label="move_forward", tooltip="    pub fn move_forward(&mut self, mut model: Tracked<&ConcreteCursor>)     {          let size = page_size(self.level);         let aligned = align_down(self.va, size);         let next_va = aligned ..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" [label="is_valid_position", tooltip="    pub open spec fn is_valid_position(&self) -> bool {         &&& self.barrier_va_start <= self.va < self.barrier_va_end         &&& self.va % PAGE_SIZE() == 0         &&& self.va % page_size_at_lev..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" [label="inv", tooltip="    pub open spec fn inv(self) -> bool {         &&& 0 < self.level <= self.guard_level         &&& 0 < self.guard_level <= NR_LEVELS()         &&& self.barrier_va.start <= self.va < self.barrier_va.e..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" [label="push_level", tooltip="    fn push_level(&mut self, node: PageTableNode, Tracked(model): Tracked<&ConcreteCursor>)     {         self.level = self.level - 1;         //        assert(self.level == NR_LEVELS() - model.push_l..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#preempt_guard().@@def:116:11" [label="preempt_guard", tooltip="    pub fn preempt_guard(&self) -> (res: &DisabledPreemptGuard) {         &self.preempt_guard     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/align_down().@@def:53:13" [label="align_down", tooltip="pub const fn align_down(x: usize, align: usize) -> (res: usize) {     let res = x & !(align - 1);     assert(res <= x) by { admit() };     assert(res % align == 0) by { admit() };     res }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#can_move_forward_within_barrier().@@def:64:21" [label="can_move_forward_within_barrier", tooltip="    pub open spec fn can_move_forward_within_barrier(&self) -> bool {         let next_va = self.va + self.current_page_size();         next_va <= self.barrier_va_end     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" [label="pop_level", tooltip="    fn pop_level(&mut self, Tracked(model): Tracked<&ConcreteCursor>)     {          self.guards.set((self.level - 1) as usize, None);         self.level = self.level + 1;     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" [label="relate_locked_region", tooltip="    pub open spec fn relate_locked_region(self, model: ConcreteCursor) -> bool     {         let barrier_lv = NR_LEVELS() - self.guard_level;         let locked_path = model.tree@.get_path(model.locke..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#current_page_size().@@def:59:21" [label="current_page_size", tooltip="    pub open spec fn current_page_size(&self) -> nat {         page_size_at_level::<CONST_NR_LEVELS>(self.level as int) as nat     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#virt_addr().@@def:109:11" [label="virt_addr", tooltip="    pub fn virt_addr(&self, Tracked(model): Tracked<ConcreteCursor>) -> (res: Vaddr)     {         self.va     }"]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" [label="relate", tooltip="    pub open spec fn relate(self, model: ConcreteCursor) -> bool     {         &&& self.level == NR_LEVELS() - model.path.len()         &&& self.va == model.path.vaddr()         &&& self.relate_locked..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" [label="inv", tooltip="    pub open spec fn inv(self) -> bool {         &&& self.tree.inv()         &&& self.path.inv()         &&& self.tree@.on_tree(self.locked_subtree@)         // Specifications for the ghost fields bas..."]
+    "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7" [label="page_size", tooltip="pub fn page_size(level: PagingLevel) -> (res: usize)  {     PAGE_SIZE() << (nr_subpage_per_huge::<PagingConsts>().ilog2() as usize * (level as usize - 1)) }"]
+  }
+
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo aster_common 0.1.0 page_table/page_table/pte_index()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/align_down().@@def:53:13"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#move_forward().@@def:155:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/CONST_NR_LEVELS."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/PAGE_SIZE()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#is_valid_position().@@def:52:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/page_size_at_level()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/page_size_at_level()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/CONST_NR_LEVELS."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core slice/len()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/PAGE_SIZE()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guards."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/NR_LEVELS()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#barrier_va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 array/ArrayAdditionalExecFns#set()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#push_level().@@def:123:7" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guards."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#preempt_guard().@@def:116:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#preempt_guard."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#can_move_forward_within_barrier().@@def:64:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#current_page_size().@@def:59:21"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#can_move_forward_within_barrier().@@def:64:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#can_move_forward_within_barrier().@@def:64:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guards."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 array/ArrayAdditionalExecFns#set()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#pop_level().@@def:141:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#barrier_va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/NR_LEVELS()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#from_va()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#current_page_size().@@def:59:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/CONST_NR_LEVELS."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#current_page_size().@@def:59:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#current_page_size().@@def:59:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/page_size_at_level()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#virt_addr().@@def:109:11" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate_locked_region().@@def:63:21"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#len()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/NR_LEVELS()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#barrier_va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#inv().@@def:95:21"
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#vaddr()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/Cursor#relate().@@def:80:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#path."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#inv()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_end."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/NR_LEVELS()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#barrier_va_start."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#vaddr()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#guard_level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 tree_model/page_table/PageTableTreeModel#inv()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#tree."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/CONST_NR_LEVELS."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/PageTableTreePathModel#from_va()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#level."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#path."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/PAGE_SIZE()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#va."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 model/cursor/page_table/ConcreteCursor#inv().@@def:21:21" -> "rust-analyzer cargo aster_common 0.1.0 path_model/page_table/page_size_at_level()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7" -> "rust-analyzer cargo aster_common 0.1.0 mm/x86_64/PAGE_SIZE()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7" -> "rust-analyzer cargo aster_common 0.1.0 page_table/page_table/nr_subpage_per_huge()."
+  "rust-analyzer cargo fvt10-pt-cursor-navigation 0.1.0 cursor/page_table/page_size().@@def:47:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core num/ilog2()."
+}

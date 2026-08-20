@@ -1,0 +1,40 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+
+
+  subgraph cluster_7 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt1/fvt1-mem-region-init_relate/project_0/src";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" [label="truncate", tooltip="    pub fn truncate(         &self,         t: &MemoryRegion     ) -> (regions: Vec<(MemoryRegion,)>)     {         if self.base < t.base {             if self.base + self.len > t.base {              ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#base().@@def:125:11" [label="base", tooltip="    pub fn base(         &self     ) -> (base: usize)     {         self.base     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7" [label="kernel_loaded_offset", tooltip="pub fn kernel_loaded_offset() -> Vaddr {     KERNEL_CODE_BASE_VADDR }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#new().@@def:99:11" [label="new", tooltip="    pub fn new(         base: usize, len: usize, typ: MemoryRegionType     ) -> (res: (Self,))     {         MemoryRegion { base, len, typ }.gen_state()     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_trans().@@def:248:3" [label="regions_trans", tooltip="fn regions_trans(     mut dst: Vec<(MemoryRegion,)>,     mut src: Vec<(MemoryRegion,)>, ) -> (res: (Vec<(MemoryRegion,)>, Vec<(MemoryRegion,)>)) {     (src, dst) }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#is_empty().@@def:143:11" [label="is_empty", tooltip="    pub fn is_empty(         &self     ) -> (is_empty: bool)     {         self.len == 0     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" [label="non_overlapping_regions_from_inner", tooltip="fn non_overlapping_regions_from_inner(     regions_unusable: &Vec<(MemoryRegion,)>,     regions_usable: Vec<(MemoryRegion,)>, ) -> (res: Vec<(MemoryRegion,)>) {     // `regions_*` are 2 rolling vector..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" [label="regions_split", tooltip="fn regions_split(     regions: &[(MemoryRegion,)] ) -> (res: (Vec<(MemoryRegion,)>, Vec<(MemoryRegion,)>)) {     let mut regions_usable = Vec::<(MemoryRegion,)>::new();     let mut regions_unusable = ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_append().@@def:237:3" [label="regions_append", tooltip="fn regions_append(     mut regions_unusable: Vec<(MemoryRegion,)>,     mut regions_usable: Vec<(MemoryRegion,)>, ) -> (res: Vec<(MemoryRegion,)>) {     let mut all_regions = regions_unusable;     all_..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#len().@@def:134:11" [label="len", tooltip="    pub fn len(         &self     ) -> (len: usize)     {         self.len     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" [label="non_overlapping_regions_from", tooltip="pub fn non_overlapping_regions_from(     regions: &[(MemoryRegion,)] ) -> (res: Vec<(MemoryRegion,)>) {     // We should later use regions in `regions_unusable` to truncate all     // regions in `regi..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#typ().@@def:152:11" [label="typ", tooltip="    pub fn typ(         &self     ) -> (typ: MemoryRegionType)     {         self.typ     }"]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" [label="kernel", tooltip="    pub fn kernel() -> (res: (Self,))     {         extern ' C'  {             fn __kernel_start();             fn __kernel_end();         }         MemoryRegion {             base: __kernel_start as ..."]
+    "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7" [label="gen_state", tooltip="    fn gen_state(self) -> (res: (Self,))     {         (self,)     }"]
+  }
+
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#new().@@def:99:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#truncate().@@def:162:11"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_trans().@@def:248:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_append().@@def:237:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/regions_split().@@def:211:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from().@@def:302:7" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/non_overlapping_regions_from_inner().@@def:257:3"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 common/kernel_loaded_offset().@@def:14:7"
+  "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#kernel().@@def:110:11" -> "rust-analyzer cargo fvt1-mem-region-init 0.1.0 memory_region/MemoryRegion#gen_state().@@def:92:7"
+}

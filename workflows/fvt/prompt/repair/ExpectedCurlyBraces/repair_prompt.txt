@@ -1,0 +1,73 @@
+Your mission is to fix Verus parse errors of the form: `expected curly braces`.
+
+These errors are usually caused by missing or mismatched `{ ... }` around `verus! { ... }` blocks, function bodies, or `proof { ... }` blocks, or by malformed spec-block structure that confuses parsing.
+
+### Guardrails
+- Prefer syntax/formatting-only edits; do not change executable logic unless strictly required for type correctness.
+- Do not weaken specs.
+
+### Workflow (must follow)
+1. Locate the error span and identify which `{` / `}` is missing or mismatched.
+2. Check these common structures in order:
+   - `verus! { ... }` block braces
+   - function body braces `{ ... }`
+   - `proof { ... }` braces
+   - `if { ... } else { ... }` braces
+   - `assert(P) by { ... }` braces (a very common source)
+     - BAD: `assert(P) by;`
+     - GOOD: `assert(P) by { }` (or remove `by` entirely if no proof is needed)
+   - If the error says `leading &&& must be inside a block {...}`: a multi-line conjunction using leading `&&&` must be wrapped in `{ ... }` (often after `==>`/`implies`).
+     - BAD: `forall|i:int| P(i) ==>` newline `&&& A(i)` ...
+     - GOOD: `forall|i:int| P(i) ==> { &&& A(i) &&& B(i) }`
+3. Ensure spec clauses appear in the correct location and form:
+   - `requires/ensures` appear between the signature and the opening `{` of the function body.
+   - each spec block is a comma-separated list of expressions.
+4. Apply the smallest formatting-only change needed to restore correct braces and structure.
+
+### High-frequency structural mistake: putting `ensures` on a `while`
+- Verus `while` headers support `invariant` and `decreases`, but **do NOT support `ensures`**.
+- If the parser points at the keyword `ensures` inside a loop, the fix is almost always:
+  - delete/move that `ensures` clause out of the loop header, and
+  - express the intended “after-loop property” either as a function `ensures`, or as a fact proven after the loop in `proof { ... }`,
+    with a loop `invariant` that implies it at loop exit.
+
+### High-frequency mistake: wrapping function-level `requires/ensures` in braces
+- Do **NOT** write `ensures { ... }` / `requires { ... }` for a function.
+- Correct form is a **comma-separated list**:
+  - `ensures P, Q, R,`
+  - (and each of `P/Q/R` can be a block `{ ... }` if needed for `&&&`-style conjunctions).
+
+### Canonical reference (correct Verus layout)
+```verus
+use vstd::prelude::*;
+use vstd::seq::*;
+
+verus! {
+fn find_max(a: &[i32]) -> (i: usize)
+    requires
+        a.len() > 0,
+    ensures
+        0 <= i && i < a.len(),
+        forall|j: int| 0 <= j && j < a.len() ==> a[j] <= a[i as int],
+{
+    let mut i = 0usize;
+    let mut index = 1usize;
+
+    while index < a.len()
+        invariant
+            1 <= index && index <= a.len(),
+            0 <= i && i < index,
+            forall|j: int| 0 <= j && j < index ==> a[j] <= a[i as int],
+        decreases a.len() - index,
+    {
+        if a[index] > a[i] {
+            i = index;
+        }
+        index = index + 1;
+    }
+    i
+}
+
+fn main() {}
+}
+```

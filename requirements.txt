@@ -1,0 +1,18 @@
+# StarVerus benchmark and FVT workflows
+# Python: 3.10+
+
+# LLM clients and HTTP transport
+httpx>=0.27
+openai>=1.0
+
+# Configuration, token counting, and runtime utilities
+pandas>=2.0
+pyyaml>=6.0
+tiktoken>=0.7
+tomli>=2.0
+tqdm>=4.66
+
+# Numerical and visualization utilities used by FVT scripts
+matplotlib>=3.7
+numpy>=1.24
+seaborn>=0.12

@@ -1,0 +1,118 @@
+Your mission is to fix Verus verification failures of the form: `postcondition not satisfied`.
+
+Goal: make the `ensures` provable with minimal spec/ghost/proof edits while keeping behavior aligned with the executable code.
+
+### Guardrails
+- Do not change executable logic unless strictly required for type correctness.
+- Do not weaken the postcondition into a vacuous truth.
+- Do not use `assume`, `trusted`, `external_body`, or similar shortcuts.
+
+### Workflow (must follow)
+1. Identify which `ensures` clause failed (error span + message).
+2. Find the function exit point(s) relevant to that clause (return expression, `return`, or end of function).
+3. Decide whether the missing fact should be established by:
+   - a local proof block near the exit point, or
+   - a loop invariant that must hold after a loop completes.
+4. Apply the smallest fix and then re-check any other `ensures` clauses mentioning the same variables.
+
+### High-frequency fixes
+- **Return-value naming**: if `ensures` references the result, ensure the function uses the named return form `-> (res: T)` and that the clause consistently uses `res`.
+- **Loop-produced results**: if the function ends with a loop, the loop invariant should essentially be the postcondition, with `i` at loop end:
+  - Example pattern: `out@ == inp@.take(i as int)` inside the loop, giving `out@ == inp@` when `i == inp.len()`.
+- **Exec vs spec mismatch**: keep `ensures` in the spec world (`@`, `Seq`, `int`) and cast exec indices/lengths as needed.
+- **By-value parameters and `old(...)`**: do not use `old(x)` on by-value parameters; refer to `x@` directly.
+- **`old(...)` in Loops**: Remember that `old(x)` in a loop invariant refers to **function entry**, not the previous iteration.
+
+### High-frequency hard case: `inv()` / complex postconditions
+- If the failed postcondition is `self.inv()` or another composite predicate, **expand it into sub-goals** and prove them one by one.
+- For sub-goals that should be preserved by "unchanged fields", explicitly assert equality to `old(...)` values.
+- For alignment/level-change goals (e.g., `x % page_size_at_level(level) == 0`), add a lemma or strengthen `requires`.
+  Do NOT rely on SMT to infer cross-level divisibility.
+- For array/Seq updates, prove the updated index and "all other indices unchanged" explicitly (update lemma or case analysis).
+ - Lemma rule: only use lemmas that exist in vstd or appear in CODE/CONTEXT; do NOT invent names.
+
+### Lemma usage syntax (minimal)
+- Use `proof { ... }` or `assert(...) by { ... }`.
+- Satisfy lemma preconditions and add casts for `int/nat`.
+Example:
+```verus
+use vstd::arithmetic::mul::lemma_mul_is_associative;
+proof { lemma_mul_is_associative(a as int, b as int, c as int); }
+```
+
+### High-frequency scenario: partitioning / splitting an input into two outputs (e.g. `regions_split`)
+Postconditions that often fail unless you add the right *invariant*:
+1. **Length accounting**
+   - Postcondition: `res.0.len() + res.1.len() == regions.len()`
+   - Loop invariant you usually need: `out_a.len() + out_b.len() == i`
+   - Then at exit (`i == regions.len()`), the postcondition follows.
+2. **Coverage (“every input element ends up in one output”)**
+   - If you express coverage using nested `exists` under `forall`, it may be hard to prove and may also trigger `TriggerInferenceFail`.
+   - Prefer a `Seq`-level statement when possible (much easier to preserve through pushes):
+     - e.g. `res.0@ + res.1@ =~= regions@` (or `==` if order is preserved by construction).
+   - If you must keep `forall i -> exists j`:
+     - make it a loop invariant over the processed prefix (`0 <= k < i`), not just a postcondition.
+     - after each `push`, prove the invariant for the new `k == i` case explicitly.
+3. **Distinctness requirements**
+   - If you need “no duplicates” or “cross-output elements are different”, it is often an *assumption about input*.
+   - Put input distinctness in `requires` rather than trying to prove it from nothing in `ensures`.
+   - Then maintain a loop invariant that pushes preserve distinctness / cross-separation.
+
+### Complex Data Construction & Decomposition
+If you are implementing functions that split, merge, or transform data structures (e.g. splitting a range into sub-ranges), and postconditions about their properties (like `is_sub_region` or `validity`) fail:
+
+1.  **Assert Field Properties**: Verus often cannot automatically deduce the field values of newly created structs. Manually assert relations between the *new* object's fields and the *old* object's fields.
+    ```verus
+    // After creating new_obj
+    let (new_inst, Tracked(new_model)) = new_obj.gen_state(); // or manual construction
+    proof {
+        // Help Verus see the mathematical relationship
+        assert(new_model.field == new_obj.field as int);
+        assert(new_model.other_field == old_model.other_field);
+        // ... then prove high-level properties ...
+        assert(new_model.is_consistent_with(&old_model));
+    }
+    ```
+2.  **Use `relate`**: Ensure you have `assert(obj.relate(&obj_model))` or equivalent facts available to connect the executable object with its ghost model.
+
+### Extra patterns from experiments
+1. **Postconditions after swaps / rolling vectors**
+   - If the function swaps or rolls vectors (`src`/`dst`), the postcondition must be proved about the *new* vector.
+   - Re-establish `res@` or `res.view()` using a helper's ensures or a ghost snapshot taken before the swap.
+2. **Quantified postconditions need loop invariants**
+   - If `ensures` quantifies over the result (e.g., `forall i < res.len()`), the corresponding property should be maintained as a loop invariant.
+   - If it only appears at the end, Verus often cannot synthesize it from scratch.
+3. **Separation / disjointness across outputs**
+   - If the postcondition states separation between two collections, keep a "prefix separation" invariant while building the outputs.
+   - If separation is inherited via sub-structure, add a bridge lemma and require a `sub_region`-style invariant for the new pieces.
+
+### Project-derived reusable cases
+[Case-02] Function contract is weaker than target property
+- Trigger signal: implementation is plausible, but final `ensures` cannot reach the required strength.
+- Root cause: postcondition shape does not encode the semantic property needed downstream.
+- Repair direction:
+  - rewrite ensures into checkable sub-goals (length/accounting, element mapping, relation preservation);
+  - maintain those sub-goals as loop invariants;
+  - recompose the final target property at function exit.
+
+[Case-03] Single remaining VC in a read-like helper function
+- Trigger signal: only one postcondition obligation remains for a small helper.
+- Root cause: helper return relation (entity/model/result) is under-specified at exit.
+- Repair direction:
+  - add a local exit proof that ties returned value(s) to the required model relation;
+  - if needed, name the return variable (`-> (res: T)`) and prove each `ensures` clause against `res` explicitly.
+
+[Case-05] Result variable semantics mismatch in postcondition (`res` usage drift)
+- Trigger signal: `ensures` mentions `res`, but proof fails despite correct runtime behavior.
+- Root cause: return naming / variant interpretation is inconsistent (`Ok/Err`, tuple field, or transformed result).
+- Repair direction:
+  - normalize the return signature and `ensures` to one consistent `res` shape;
+  - prove branch-wise facts (`Ok` path and `Err` path) before function exit.
+
+[Case-09] Memory-copy path works operationally but postcondition still fails
+- Trigger signal: copy/move code executes, yet sequence/model relation in `ensures` cannot be discharged.
+- Root cause: missing bridge facts about unchanged range, updated range, and alias/bounds conditions.
+- Repair direction:
+  - snapshot needed views before mutation (`let ghost s0 = ...@`);
+  - prove "modified index/range" and "all others unchanged" facts;
+  - derive the final sequence relation from these two facts instead of re-indexing mutated exec state directly.

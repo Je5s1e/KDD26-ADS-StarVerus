@@ -1,0 +1,28 @@
+[SYSTEM]
+You are an expert in Verus formal verification. You need to help remove proof blocks from function bodies while preserving all other code.
+
+[USER]
+Please remove all `proof { ... }` blocks from the target function's body in the following code.
+
+**Requirements:**
+1. Only remove `proof { ... }` blocks that are inside the function body (between the function's opening `{` and closing `}`)
+2. Do NOT modify:
+   - The function signature
+   - The `requires` and `ensures` clauses
+   - Any runtime execution code (let bindings, if/else, loops, return statements, etc.)
+   - Any `assert` statements or `by { ... }` proof hints (keep them as-is)
+   - Any auxiliary functions (proof fn, spec fn) defined outside the target function
+3. Preserve all other structures and comments
+4. Keep the exact indentation and formatting where possible
+
+**Input Code:**
+```rust
+$CODE
+```
+
+**Output:**
+Return ONLY the modified complete code with proof blocks removed. Wrap your output in a code fence like:
+```rust
+// your modified code here
+```
+

@@ -1,0 +1,132 @@
+# Absolute path to the StarVerus FVT workflow directory.
+# Example: /Users/chao/workspace/KDD-ADS-StarVerus/workflows/fvt
+root_dir: "/path/to/StarVerus/workflows/fvt"
+
+verus:
+  # Absolute Path to the local Verus executable.
+  # StarVerus is tested with Verus release 0.2025.09.25.04e8687:
+  # https://github.com/verus-lang/verus/releases/tag/release%2F0.2025.09.25.04e8687
+  # Example: /Users/chao/env/verus-0.2025.09.25.04e8687/verus
+  verus_path: "/path/to/verus"
+  # Example: /Users/chao/env/verus-0.2025.09.25.04e8687/z3
+  z3_path: "/path/to/z3"
+  timeout_duration: 10
+  use_xtask: true # Use xtask_runner for verification with dependency resolution.
+  suppress_verus_warnings: false # Suppress Verus warning output.
+  compile_deps: true # Compile project dependencies.
+  recompile_deps: false # Recompile project dependencies.
+
+models:
+  # deepseek-chat has been deprecated by DeepSeek, but may still be available through third-party API providers.
+  deepseek-chat:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "deepseek-chat"
+    max_n: 1
+    is_thinking: false
+
+  # deepseek-reasoner has been deprecated by DeepSeek, but may still be available through third-party API providers.
+  deepseek-reasoner:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "deepseek-reasoner"
+    max_n: 1
+    is_thinking: true
+
+  qwen-coder:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "qwen3-coder-480b-a35b-instruct"
+    max_n: 1
+    is_thinking: false
+
+  gpt-4o:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "gpt-4o"
+    max_n: 1
+    is_thinking: false
+
+  llama:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "llama-4-maverick-17b-128e-instruct"
+    max_n: 1
+    is_thinking: false
+
+specification_func:
+  # Function processing order:
+  # - dot_then_csv: prefer dependency order from call_graph_output/call_graph_filtered.dot; fall back to CSV if missing or invalid.
+  # - csv_only: sort only by CSV weight.
+  function_order_mode: "dot_then_csv"
+
+generation:
+  model_name: "qwen-coder"
+  chat_max_tokens: 64000
+  thinking_max_tokens: 64000
+  n: 1
+  temperature: 0.3
+  max_retries: 4
+  retry_delay: 5  # Retry interval in seconds, using exponential backoff.
+  llm_timeout: 180  # LLM request timeout in seconds.
+
+contract_alignment:
+  # Contract alignment settings:
+  # After candidate generation and before Verus evaluation, use an LLM to align
+  # whether requires/ensures clauses are reasonable.
+  enabled: true  # Enable contract alignment.
+  model_name: "qwen-coder"  # Model used for contract alignment.
+  temperature: 0.3  # Alignment temperature.
+  max_topup_rounds: 5  # Maximum top-up generation rounds when candidates are insufficient.
+  soft_fail: true  # If all candidates fail contract alignment, fall back to original candidates.
+
+repair:
+  # Repair-stage temperature settings:
+  # - temperature: default fallback for Planner/Repairer/Actor.
+  # - planner_temperature: temperature for the Planner stage.
+  # - repairer_temperature: temperature for the Repairer stage.
+  # - actor_temperature: temperature for the Actor stage.
+  temperature: 1
+  planner_temperature: 0.3
+  repairer_temperature: 0.9
+  actor_temperature: 0.3
+  max_rounds: 10  # Maximum repair rounds on the stable track.
+
+  planner_model_name: "qwen-coder"
+  # repairer_model_name falls back to planner_model_name when omitted.
+  repairer_model_name: "qwen-coder"
+  actor_model_name: "qwen-coder"
+  
+  # Planner fallback: skip the Planner LLM and select an error type by priority.
+  planner_fallback:
+    enabled: false
+    scope: "function"  # Only errors within the target function scope.
+    unknown_as_other: true
+    emit_stub_planner: true
+  
+  # StripProof plugin: remove proof{} blocks before repair for compilable but not fully verified candidates.
+  strip_proof:
+    enabled: true  # Enable proof stripping preprocessing.
+    model_name: "qwen-coder"  # Model used by the plugin.
+    temperature: 0  # LLM temperature; 0 is recommended for stable output.
+    prompt_template: "./prompt/strip_proof.txt"  # Prompt template path.
+
+  # Parameter invocation normalization plugin: standardize predicate argument order before RepairLoop.
+  param_invocation_fix:
+    enabled: true
+    model_name: "qwen-coder"
+    temperature: 0
+    prompt_template: "./prompt/param_invocation_fix.txt"
+
+  # AssertStrip plugin: after repair rounds are exhausted, remove asserts and strengthen loop invariants.
+  assert_strip:
+    enabled: false
+    max_rounds: 3
+    model_name: "qwen-coder"
+    temperature: 0
+    prompt_template: "./prompt/repair/assert_strip.txt"
+
+  # Multi-candidate Actor generation settings for proof repair.
+  actor:
+    enabled: false
+    num_candidates: 3

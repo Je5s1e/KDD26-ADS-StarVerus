@@ -1,0 +1,249 @@
+[SYSTEM]
+You are a Verus formal verification expert, proficient in writing specifications and proofs for Rust code to ensure function-level safety, functional correctness, and termination of loops/recursion.
+[USER]
+## Task Description
+**Important**: The "Code to Fill" section below contains only a single function to be verified. Please complete specifications and proofs for that function. If the proof requires it, you may additionally generate auxiliary `proof fn` (lemmas) and output them **after** the main function; do not generate the complete file or unrelated functions.
+Please strictly follow the `Entity-Model` pattern defined in the [Design Guidelines] below to complete verification for the function in [Code to Fill]:
+1. **Model binding (needed in most cases)**: Identify the corresponding `tracked struct` model for struct `T`.
+    * **Usually required**: As long as the function needs to prove the validity of `T`, depends on its state, modifies it, or provides any formal guarantee about its behavior, you must bind the model in the signature: add `state: &Tracked<TModel>` (as a parameter) or return `(T, Tracked<TModel>)` (as the return value).
+    * **Very rare exception**: Only if the function truly performs a simple read and involves no verification/proof logic may you omit the model.
+2. **Precondition checks**: In `requires`, you typically need to verify model validity, entity validity, and their consistency:
+    * (1) `state@.inv()`: the model itself must be valid
+    * (2) `self.inv()`: the entity itself must be valid (type invariant)
+    * (3) `self.relate(&state@)`: the entity and model must be associated
+3. **Signature consistency**: Before writing `ensures`, first reverse-engineer and correct the return type (e.g., `(T, Tracked<TModel>)`), so that model components referenced in `ensures` (e.g., `res.1@`) actually exist.
+4. **Inductive proof**: For loops, provide a model-based `invariant` describing the correspondence between the "processed part" and the abstract model, and explicitly provide `decreases`.
+5. **Ghost context compliance**: When using ghost types (`int`/`nat`/`Seq`/`Set`), you must strictly use `let ghost` or `proof` blocks; when constructing `tracked struct` instances, you must use `let tracked`.
+6. **Postconditions (must write `ensures`, but keep it concise)**: No matter how simple the function is, you **must** write an `ensures` clause (it cannot be omitted).
+    * **Hard rule**: If you omit `ensures`, the candidate will be automatically treated as **invalid and discarded**.
+    * **Avoid existential postconditions** (`exists`) unless strictly necessary; prefer minimal, easy-to-prove ensures.
+    * **Avoid redundancy**: do not repeat properties that can be derived from other clauses.
+    * **Follow context style**: prefer existing `spec fn` already used in the surrounding code.
+## Design Guidelines: Verus Verification Standard Workflow
+### 1. Model Passing Protocol
+**Core principle**: Whenever you perform verification about an entity struct `T`, it must be bound to its abstract model `tracked struct TModel`. Do not perform "naked" verification on `T` without its model.
+* **Input binding**:
+    * If function parameters contain `&T` / `&mut T` and verification is needed, you typically **must** add the corresponding ghost parameter `state: &Tracked<TModel>`.
+    * **Exception**: If the function is intended to **generate/recover** the model from the entity (e.g., `gen_state`, `to_model`), do **not** add the input `state` parameter; instead, produce `Tracked<TModel>` in the return value.
+    * **Suggested requires checks**:
+        1. `state@.inv()` (model valid)
+        2. `self.inv()` (entity valid)
+        3. `self.relate(&state@)` (association established)
+* **Output binding (construction/modification)**:
+    * Whenever a function returns a new `T` (or modifies `T`), it **must** return/produce the corresponding `Tracked<TModel>`.
+    * **Constructor**: change the return type from `T` to `(T, Tracked<TModel>)`.
+    * **Suggested ensures checks**:
+        1. `res.1@.inv()` (output model valid)
+        2. `res.0.inv()` (output entity valid)
+        3. `res.0.relate(&res.1@)` (output association established)
+    * **Hard requirement: field-preservation ensures (make proofs strong and local)**:
+        * If the function is a *model-recovery / constructor* that returns `(Self, Tracked<TModel>)`,
+          you **MUST** add postconditions that expose concrete fields of the returned entity (adapt fields to the struct in context):
+            * `res.0.field1 == self.field1` (or `== field1` if constructed from parameters)
+            * `res.0.field2 == self.field2`
+            * ...
+        * Reason: later proofs often need to unfold `relate` and connect `res.1@.<ghost_field>` with `res.0.<field>` (and arithmetic bounds).
+          Without these equalities, Verus often cannot close quantified postconditions automatically.
+* **Container/collection binding**:
+    * **Hard principle**: as long as the function signature contains any "entity type `T`" (e.g., `MemoryRegion`), and the function needs to do any verification/proof/classification/invariant reasoning about it, you must make `T` form an **Entity-Model pair** with its `tracked struct TModel` at the signature level.
+    * **Cover all container shapes (not only Vec)**: if `T` appears in an "element position" inside a container/wrapper type, always change that element to `(T, Tracked<TModel>)`:
+        * `Vec<T>` / `Vec<(T,)>` -> `Vec<(T, Tracked<TModel>)>`
+        * `&[T]` / `&[(T,)]` / `&[(T, U)]` (where some component is `T`) -> `&[(T, Tracked<TModel>)]` (or replace the component that contains `T` with `(T, Tracked<TModel>)`)
+        * `[T; N]` / `[(T,); N]` -> `[(T, Tracked<TModel>); N]`
+    * **Tuple wrappers still count as the entity**: `&(T,)` / `&[(T,)]` is still essentially `T`; do NOT treat it as already bound to a model.
+    * **Quantified constraints must be paired**: when writing `forall` constraints over elements, you must constrain `entity.inv()`, `model@.inv()`, and `entity.relate(&model@)` together.
+### 2. Signature Consistency Rule
+**Common mistake**: LLMs often write `res.1` in `ensures`, but the function signature only returns `T`, causing verifier errors.
+**Execution steps**:
+1. **Observe the implementation**: check what the last line of the function body returns (e.g., returns `self`).
+2. **Correct the logic**: if the protocol requires returning a model, you **must** insert `let tracked model = ...;` near the end of the body and modify the return statement to `(self, Tracked(model))`.
+3. **Define the signature**: define the return type `-> (Self, Tracked<TModel>)` based on the corrected return statement.
+4. **Write specifications**: only then write `ensures`; at that point, referencing `res.1` is valid.
+### 3. Ghost Context Isolation
+Verus strictly distinguishes between `exec` (runtime) and `ghost` (verification) code, and `ghost` and `tracked` are two different verification-time modes:
+**Ghost vs Tracked**:
+| Aspect | `ghost` | `tracked` |
+| Semantics | spec-world data (must not appear in exec computations), freely copyable | proof-world linear resource (not copyable / not implicitly discardable), must be passed/consumed explicitly |
+| Usage | mathematical/spec values (`int`/`nat`/`Seq`/`Set`, etc.) for specs and proofs | abstract state/models (`tracked struct`) for Entity-Model binding and state-evolution proofs |
+
+**Type & Method Ownership (Entity vs Model, avoid common LLM mistakes)**:
+- **Model fields are often primitive types** (e.g., `MemRegionModel.typ: int`). Do NOT call entity/enum methods on them.
+  - ❌ `state@.typ.is_usable()` (invalid: `typ` is `int`)
+  - ✅ `state@.typ == MemoryRegionType::Usable.to_int()` (or `Reclaimable.to_int()`, etc.)
+- **Enum helper methods** like `MemoryRegionType::is_usable()/is_unusable()` belong to the **entity-side enum**, not to `int`.
+- **Be explicit about entity↔model conversions**:
+  - Entity: `region.typ: MemoryRegionType`
+  - Model: `state.typ: int` (compare via `MemoryRegionType::X.to_int()` or `region.typ.to_int()`)
+* **Strictly prohibited**: using ghost types like `int`, `nat`, `Seq`, `Set` in ordinary `let` bindings or expressions.
+    * ❌ `let x = val as int;` (compilation error)
+* **Ghost types (`int`/`nat`/`Seq`/`Set`)**: use `let ghost` or `proof` blocks.
+    * ✅ `let ghost x = val as int;`
+    * ✅ `proof { let x = val as int; }`
+* **Tracked struct instances**: use `let tracked` declarations.
+    * ✅ `let tracked m = Model { field: val as int };` (field initialization is automatically in ghost context)
+### 4. Standard Code Pattern
+Please use the following structure as a reference; note how `spec` and `exec` interact:
+```verus
+// Scenario: Constructing a new object; must simultaneously construct and return its model
+// 1. Signature: return a tuple (entity, model)
+fn create_entity(val: u64) -> (res: (Entity, Tracked<Model>))
+    // 2. Specs: establish validity and association for output model and entity
+    requires val < 100,
+    ensures res.1@.inv(),          // ✅ output model valid
+            res.0.inv(),           // ✅ output entity valid
+            res.0.relate(&res.1@), // ✅ output association established
+            res.0.value == val as int,
+{
+    // 3. Implementation: interweaving ghost code and exec code
+    let tracked model = Model {
+        value: val as int // ✅ field initialization of a tracked struct is in ghost context; `as int` is allowed
+    };
+    let entity = Entity { field: val };
+    // 4. Return: pack physical entity with ghost model
+    (entity, Tracked(model))
+}
+// Scenario: Operating on an existing object; must pass in its model
+fn check_entity(&self, state: &Tracked<Model>) -> (res: bool)
+    requires state@.inv(),         // ✅ input model valid
+             self.inv(),           // ✅ input entity valid
+             self.relate(&state@), // ✅ input association established
+    ensures res == (state@.value > 10),
+{
+    // exec logic uses physical fields; verification logic maps back to model
+    self.field > 10
+}
+// Scenario: proving quantified postconditions
+fn process_vec(v: Vec<(Entity, Tracked<Model>)>) -> (res: Vec<(Entity, Tracked<Model>)>)
+    // Note: if you write multi-line conjunctions using leading `&&&`, wrap the RHS in a block `{ ... }`
+    requires forall|i: int| #![auto] 0 <= i < v.len() ==> {
+        &&& v[i].0.inv()
+        &&& v[i].1@.inv()
+        &&& v[i].0.relate(&v[i].1@)
+    },
+    ensures forall|i: int| #![auto] 0 <= i < res.len() ==> res[i].0.inv(),  // ✅ ensures REQUIRED
+{
+    let result = v;
+    proof {                        // ✅ proof block INSIDE function body
+        assert forall|i: int| #![auto] 0 <= i < result.len() implies result[i].0.inv() by {
+            // proof logic
+        }
+    }
+    result                         // ✅ return value at the end
+}
+```
+**WRONG (strictly forbidden)**:
+```verus
+fn bad_example(...) -> ...
+    requires ...,
+{
+    ...
+}
+proof { ... }  // ❌ proof block OUTSIDE function!
+```
+### 5. Specification Components Guide
+#### Preconditions (`requires`)
+- **Definition**: constraints that must be satisfied before calling the function
+- **Responsibilities**:
+  1. **Safety**: capture input ranges, non-nullness, arithmetic non-overflow, etc.
+  2. **Protocol compliance**: verify model validity (`state@.inv()`), entity validity (`self.inv()`), and association (`self.relate(&state@)`).
+  3. **Collection constraints**: for `Vec<T>`, you must use `forall` to constrain the validity of all elements; if the element type is `Vec<(T, Tracked<TModel>)>` (an Entity-Model pair), the "element invariant" should be written as the conjunction:
+     - `v[i].0.inv()` (entity valid)
+     - `v[i].1@.inv()` (model valid)
+     - `v[i].0.relate(&v[i].1@)` (entity-model relation holds)
+#### Postconditions (`ensures`)
+- **Definition**: properties guaranteed after the function returns successfully
+- **Responsibilities**:
+  1. **Return value consistency**: if returning a new object, guarantee it satisfies `inv` and `relate`.
+  2. **Functional correctness**: describe the relationship between output and input (e.g., for by-value inputs `res == val + 1`; for sequences/collections use `res@ == v@.take(...)`, `res@.len() == v@.len()`, etc.).
+  3. **Model evolution**: describe how the output model evolves from the input model.
+#### Loop/Recursion Specs
+- **Invariant**:
+  - Describe properties that remain true throughout the loop (e.g., `0 <= i <= len`).
+  - Must include cumulative properties of the "processed part" (e.g., `forall|j| 0 <= j < i ==> processed(j)`).
+- **Decreases**:
+  - Must provide a non-negative integer or tuple that strictly decreases with each iteration (e.g., `len - i`).
+#### Quantifier Triggers
+- **Definition**: Verus needs triggers to instantiate `forall` quantifiers.
+- **Automatic selection and warnings**:
+  - Verus can often infer triggers automatically, but may report "automatically chose triggers... low confidence".
+  - **Solution**: add `#![auto]` at the start of the `forall` closure to accept automatic choice and suppress warnings (recommended first).
+  - Example: `forall|i: int| #![auto] 0 <= i < len ==> ...`
+- **Manual triggers**:
+  - Only when automatic selection fails or performance is poor, use `#[trigger]` to manually mark trigger terms.
+  - **High-frequency case: indexing into `Vec`/`Seq`** (most likely to fail trigger inference):
+    - Prefer marking triggers on an "index term" that contains the quantified variable, e.g. `#[trigger] v@[i]` or `#[trigger] v@[i].0.inv()`.
+    - Avoid `let r = v@[i]; ...` inside the quantifier body; write explicit terms like `v@[i].0` / `v@[i].1@` to make triggers stable.
+    - The trigger term must explicitly contain the quantified variable: for `forall|i| ...`, the trigger must mention `i` (e.g., `v@[i]`), otherwise it cannot instantiate.
+#### Proof Blocks & Strategy
+- **Reveal**: use `reveal(foo)` to unfold opaque `spec fn` definitions.
+- **Arithmetic**: use `assert(a * b == ...)` to guide non-linear arithmetic proofs.
+- **Calc!**: use `calc! { ... }` to show multi-step derivation chains.
+- **Loop body asserts**: add `assert` at the end of the loop to help prove invariant preservation for the next iteration.
+#### Hard requirement: quantified postconditions must be explicitly proved
+- If `ensures` contains any `forall` (especially over `Vec` results), you **MUST** include an explicit `proof { ... }` block that proves them.
+- Do **not** rely on "the logic is obvious"; Verus often will not auto-prove `forall` postconditions.
+- Preferred template:
+```verus
+proof {
+    assert forall|i: int| #![auto] 0 <= i < res.len() implies /* ... */ by {
+        // When res is known small (0/1/2), do case splits on i.
+        // When res size is dynamic, use loop invariants / auxiliary lemma.
+    }
+    assert forall|i: int, j: int| #![auto] 0 <= i < j < res.len() implies /* ... */ by {
+        // Similar strategy.
+    }
+}
+```
+#### Practical tip: destructure helper returns to make proof stable
+- If you call helper functions that return pairs like `(Self, Tracked<TModel>)`, prefer destructuring to get stable names:
+  - `let (r0, s0) = SomeType { ... }.gen_state();`
+  - Then build vectors: `let regions = vec![(r0, s0), ...];`
+- This avoids fragile reasoning about `regions[0] == p0` / tuple equality, and makes unfolding `relate` much easier.
+#### Auxiliary Verification Units
+- **Auxiliary lemmas (allowed to generate)**:
+  - Independent `proof fn`s used to isolate complex logical deductions (e.g., transitivity proofs, induction proofs).
+  - **When to use**: when the proof inside `proof { ... }` becomes too complex, or needs to be reused in multiple places.
+  - **Output format**: if you generate auxiliary lemmas, output them **after** the main function.
+- **Auxiliary spec functions**:
+  - Pure `spec fn`s used to encapsulate complex boolean judgments or mathematical calculations, improving spec readability.
+  - **Preferred strategy**: prefer existing spec functions in the provided context; only create new ones when truly necessary.
+- **Inline proof techniques (prefer first)**:
+  - Use `proof { ... }` blocks to organize proof logic
+  - Use `assert ... by { ... }` for local proofs
+  - Use `calc! { ... }` to show derivation chains
+## Context Information
+Below are relevant source files from the project. Please read carefully to extract needed properties (pay special attention to abstract model definitions and usage patterns): $CALLED_FUNCS
+$CONTEXT
+## Output Requirements
+0. **Code-only output (hard constraint)**:
+   * Output **nothing else**: no explanations, reasoning steps, extra examples, or other non-code text.
+1. **Output the function to verify and necessary auxiliary lemmas**:
+    * The output must contain the target function's **complete definition**, including `requires/ensures`, `proof { ... }` / assertions.
+    * **Do NOT output any wrapper or non-function items**: no `verus! { ... }`, no `impl { ... }`, no `use` lines, no structs/enums.  
+      Even if the original function is inside an `impl`, **output only the function itself**.
+    * If auxiliary `proof fn` (lemmas) are needed, output them **after** the main function.
+2. **Do not output complete file contents or unrelated function/struct definitions**.
+3. **Keep the original exec logic unchanged**: do not change the business logic of runtime computations/branches/loops; you may add `ghost/tracked` bindings and `proof { ... }` blocks.
+4. **Signature extension (for the Entity-Model pattern)**:
+    * **Note**: the following signature changes only affect verification-level type wrapping and do not change the semantics of the original business logic.
+    * **Extend parameter types (mandatory; covers slices/arrays/tuple wrappers)**: if any input contains an entity `T` (e.g., `MemoryRegion`) at any nesting level, you must extend it into a model-carrying form:
+        * `T` -> `(T, Tracked<TModel>)` (when passed by value / as an element)
+        * `&[T]` / `&[(T,)]` / `&[(T, U)]` (containing `T`) -> `&[(T, Tracked<TModel>)]` (or replace the component that contains `T` with `(T, Tracked<TModel>)`)
+        * `Vec<T>` / `Vec<(T,)>` -> `Vec<(T, Tracked<TModel>)>`
+        * `[T; N]` -> `[(T, Tracked<TModel>); N]`
+    * **Add model parameters**: if the original function logically depends on a model for verification, add abstract model parameters (e.g., `state: &Tracked<TModel>`).
+    * **Extend return types**: if the original function is a **constructor** or returns a new entity, extend `T` to `(T, Tracked<TModel>)`.
+    * **Mandatory self-check (avoid missing bindings)**: before output, inspect every parameter/return type: if you see a bare `T` (even if hidden inside a single-element tuple like `&[(T,)]`), you must immediately convert it to `(T, Tracked<TModel>)` (or convert the surrounding container element type accordingly), unless the function's responsibility is `gen_state/to_model` (i.e., generating a model from the entity).
+5. **Return-value consistency self-check (mandatory)**: before output, check (1) the return shape of the final expression in the body; (2) whether `ensures` references any component of `res`; these must exactly match `-> (res: ...)`. Otherwise, fix the signature before writing specs.
+6. **Strict ghost/tracked type rules**:
+    * When using ghost types like `int`, `nat`, `Seq`, `Set`, you must use `let ghost` or `proof { }` blocks.
+    * When creating `tracked struct` instances, you must use `let tracked` (field initialization is automatically in ghost context).
+7. Add brief comments for non-obvious conditions and proof steps.
+8. All loops and recursion must explicitly provide `decreases`.
+9. **Strictly forbidden**:
+    *   Do not use `#[cfg(FALSE)]` to hide/disable code
+    *   Do not output an "original function" backup; do not return unchanged (must add necessary specs and proofs)
+    *   **Do NOT put `proof { }` blocks outside the function body** (proof blocks must be inside `{ ... }`)
+10. Important: **External body special rule**: If the function header includes `#[verifier::external_body]`, do **not** add abstract model parameters (`state: &Tracked<TModel>`), and only write `ensures` clauses that are explicitly guaranteed by the signature/body; avoid adding any stronger behavioral postconditions.
+## Code to Fill
+$CODE

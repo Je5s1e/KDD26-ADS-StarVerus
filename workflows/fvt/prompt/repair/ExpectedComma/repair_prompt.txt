@@ -1,0 +1,69 @@
+Your mission is to fix Verus parse errors of the form: `expected ','`.
+
+These errors usually come from malformed comma-separated lists in `requires/ensures/invariant/decreases` blocks, or from a malformed quantifier binder that confuses the parser.
+
+**Important:** Many real-world `expected ','` reports are **not** missing commas at all—they come from **`<` being parsed as the start of generic arguments** right after an `as <Type>` cast (especially inside `proof { ... }` and `assert(...)`).
+
+### Angle-bracket ambiguity: `as Type` followed by `<` (HIGH PRIORITY)
+
+- **Symptom**: Diagnostic points at `<` in something like:
+  - `assert(offset as int < MAX_NR_PAGES);`
+  - `assert(x as u64 < y);`
+  Verus/Rust may parse `int < MAX_NR_PAGES` as “`int` with generic args”, so the compiler expects `,` inside a generic list.
+- **This is a parser precedence / angle-bracket issue**, not a weak SMT proof and not a “missing comma in assert”.
+- **Wrong “fixes” that make things worse**:
+  - Adding a trailing comma: `assert(expr,);` → invalid / new parse errors.
+  - Jumping to `by { ... }` / `by(nonlinear_arithmetic)` (invalid name — use `nonlinear_arith`) before the expression even parses.
+  - Randomly rewriting compares as unrelated macro commas.
+- **Correct fix (minimal)** — parenthesize the **entire** cast expression before `<`:
+  - `assert((offset as int) < MAX_NR_PAGES);`
+  - `assert((x as u64) < y);`
+  - If both sides use `as`, parenthesize each side: `assert((a as int) < (b as int));`
+- **Why it shows up in repairs**: Lines like `assert((vaddr - base) / 16 < MAX_NR_PAGES);` often parse fine because `/` breaks the `... as int <` pattern; the bug clusters on **cast-then-compare** without parentheses.
+- **Prevention when generating proof**: Any time you write `E as T` and the next punctuation is `<` (less-than), **always** write `(E as T) < ...` inside `proof` blocks and in executable-proof `assert` statements.
+
+### Guardrails
+- Prefer syntax-only edits; do not change executable logic unless strictly required for type correctness.
+- Keep comments intact.
+
+### Workflow (must follow)
+1. Locate the exact parse error span.
+2. Check whether the error is inside a comma-separated spec list:
+   - `requires` list items must be separated by commas.
+   - `ensures` list items must be separated by commas.
+   - `invariant` list items must be separated by commas.
+   - `decreases` items must be separated by commas.
+3. Add/move commas with the smallest possible change.
+4. If the error involves a quantifier binder, ensure the binder uses the correct pipe syntax (no stray tokens):
+   - `forall|i: int| ...`
+
+### High-frequency root causes beyond "missing comma" (seen in real repairs)
+- **Unbound identifier inside a quantifier body** can confuse parsing and surface as `expected ','`.
+  - Example pitfall: writing something like `(r: MemoryRegionType::is_usable() || ...)` where `r` is not bound,
+    or using `name:` inside a boolean expression. Verus expects an expression, not a “named field”.
+  - Fix: rewrite the body to reference a bound term, e.g. `regions[k].0.typ.is_usable() || regions[k].0.typ.is_unusable()`.
+- **Mixing `implies` chains without parentheses** can also derail the parser.
+  - Prefer `==>` in Verus specs, and when you have multi-line conjunctions with leading `&&&`, wrap the RHS in `{ ... }`.
+
+### Common correct patterns
+```verus
+fn f(x: u64) -> (r: u64)
+    requires
+        x <= 10,
+        x % 2 == 0,
+    ensures
+        r == x,
+{
+    x
+}
+```
+
+```verus
+while i < n
+    invariant
+        0 <= i <= n,
+        forall|j: int| 0 <= j < i ==> P(j),
+{
+    i += 1;
+}
+```

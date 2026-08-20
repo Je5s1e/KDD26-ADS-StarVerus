@@ -1,0 +1,551 @@
+filename,implementation_name,function_name,function_struct,start_line,end_line,start_index,end_index,special_types,invoked_functions,item_type,exist_in,called_function_name,function_unique_id,weight
+src/pod.rs,,new_zeroed,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn new_zeroed() -> Self {
+        // SAFETY. An all-zero value of `T: Pod` is always valid.
+        unsafe { core::mem::zeroed() }
+    }",10,15,196,385,":external_body, :mem::zeroed, Pod","cfg, core::mem::zeroed, new_zeroed",function,pod.rs--new_zeroed,,pod.rs--new_zeroed,2
+src/pod.rs,,new_uninit,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn new_uninit() -> Self {
+        // SAFETY. A value of `T: Pod` can have arbitrary bits.
+        #[allow(clippy::uninit_assumed_init)]
+        unsafe { MaybeUninit::uninit().assume_init() }
+    }",18,24,458,707,":external_body, Pod, :uninit_assumed_init, :uninit","cfg, assume_init, allow, MaybeUninit::uninit, new_uninit",function,pod.rs--new_uninit,,pod.rs--new_uninit,2
+src/pod.rs,,as_bytes,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn as_bytes(&self) -> (slice: &[u8])
+    {
+        let ptr = self as *const Self as *const u8;
+        let len = core::mem::size_of::<Self>();
+        unsafe { core::slice::from_raw_parts(ptr, len) }
+    }",27,34,738,996,", :external_body, :mem::size_of::<Self>, :slice::from_raw_parts","cfg, core::mem::size_of, as_bytes, core::slice::from_raw_parts",function,"pod.rs--as_bytes, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_val, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val",,pod.rs--as_bytes,2
+src/pod.rs,,as_bytes_mut,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn as_bytes_mut(&mut self) -> (*mut u8, usize) {
+        let ptr = self as *mut Self as *mut u8;
+        let len = core::mem::size_of::<Self>();
+        // unsafe { core::slice::from_raw_parts_mut(ptr, len) }
+        (ptr, len)
+    }",37,44,1035,1321,":external_body, :mem::size_of::<Self>, :slice::from_raw_parts_mut","cfg, as_bytes_mut, core::mem::size_of, core::slice::from_raw_parts_mut",function,"pod.rs--as_bytes_mut, vmrw.rs--from_pod",,pod.rs--as_bytes_mut,2
+src/pod.rs,,as_bytes_mut_ex,"#[cfg(FALSE)]
+#[verifier::external]
+pub fn as_bytes_mut_ex<T: Pod>(val: &mut T) -> &mut [u8] {
+    let ptr = val as *mut T as *mut u8;
+    let len = core::mem::size_of::<T>();
+    unsafe { core::slice::from_raw_parts_mut(ptr, len) }
+}",47,53,1325,1559,", :mem::size_of::<T>, :external, T:, :slice::from_raw_parts_mut","cfg, core::mem::size_of, core::slice::from_raw_parts_mut",function,,,pod.rs--as_bytes_mut_ex,1
+src/common.rs,,pnt_add,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn pnt_add(pnt: *const u8, len: usize) -> (new_pnt: *const u8)
+{
+    (pnt as usize + len) as *const u8
+}",25,30,465,614,", :external_body, usize","cfg, pnt_add",function,"common.rs--pnt_add, fallible.rs--rw_fallible, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmReader<'a, Infallible>-from_kernel_space, vmrw.rs-<'a> VmReader<'a, Fallible>-from_user_space, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-limit, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-skip",,common.rs--pnt_add,2
+src/common.rs,,pnt_sub,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn pnt_sub(pnt: *const u8, len: usize) -> (new_pnt: *const u8)
+{
+    (pnt as usize - len) as *const u8
+}",32,37,616,765,", :external_body, usize","cfg, pnt_sub",function,"common.rs--pnt_sub, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_sub",,common.rs--pnt_sub,2
+src/common.rs,,mut_pnt_add,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn mut_pnt_add(pnt: *mut u8, len: usize) -> (new_pnt: *mut u8)
+{
+    (pnt as usize + len) as *mut u8
+}",39,44,767,914,", :external_body, usize","cfg, mut_pnt_add",function,"common.rs--mut_pnt_add, fallible.rs--rw_fallible, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmWriter<'a, Infallible>-from_kernel_space, vmrw.rs-<'a> VmWriter<'a, Fallible>-from_user_space, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-limit, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-skip",,common.rs--mut_pnt_add,2
+src/common.rs,,mut_pnt_sub,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn mut_pnt_sub(pnt: *mut u8, len: usize) -> (new_pnt: *mut u8)
+{
+    (pnt as usize - len) as *mut u8
+}",46,51,916,1063,", :external_body, usize","cfg, mut_pnt_sub",function,"common.rs--mut_pnt_sub, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_sub",,common.rs--mut_pnt_sub,2
+src/common.rs,,vec_to_ptr,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn vec_to_ptr(vec: &mut Vec<u8>) -> *mut u8 {
+    unsafe{ vec as *mut Vec<u8> as *mut u8 }
+}",53,57,1065,1202,", :external_body, u8>","cfg, vec_to_ptr",function,"common.rs--vec_to_ptr, vmrw.rs--from_vec",,common.rs--vec_to_ptr,2
+src/common.rs,,allocate_vec_zero,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn allocate_vec_zero(len: usize) -> (vec: Vec<u8>)
+{
+    vec![0; len]
+}",59,64,1204,1320,"Vec<u8>, :external_body, usize","cfg, vec, allocate_vec_zero",function,"common.rs--allocate_vec_zero, vmrw.rs-<'a> VmReader<'a, Fallible>-collect",,common.rs--allocate_vec_zero,2
+src/common.rs,,memcpy,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub(crate) unsafe fn memcpy(dst: *mut u8, src: *const u8, len: usize) {
+    // This method is implemented by calling `volatile_copy_memory`. Note that even with the
+    // ""volatile"" keyword, data races are still considered undefined behavior (UB) in both the Rust
+    // documentation and the C/C++ standards. In general, UB makes the behavior of the entire
+    // program unpredictable, usually due to compiler optimizations that assume the absence of UB.
+    // However, in this particular case, considering that the Linux kernel uses the ""volatile""
+    // keyword to implement `READ_ONCE` and `WRITE_ONCE`, the compiler is extremely unlikely to
+    // break our code unless it also breaks the Linux kernel.
+    //
+    // For more details and future possibilities, see
+    // <https://github.com/asterinas/asterinas/pull/1001#discussion_r1667317406>.
+
+    // core::intrinsics::volatile_copy_memory(dst, src, len);
+    core::ptr::copy(src, dst, len);
+}",85,101,1966,2961,", :external_body, :ptr::copy, https:, :intrinsics::volatile_copy_memory, usize","cfg, core::intrinsics::volatile_copy_memory, pub, behavior, core::ptr::copy, memcpy",function,"common.rs--memcpy, vmrw.rs-<'a> VmReader<'a, Infallible>-read",,common.rs--memcpy,2
+src/common.rs,,memcpy_fallible,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub(crate) unsafe fn memcpy_fallible(dst: *mut u8, src: *const u8, len: usize) -> (copy_size: usize)
+{
+    let failed_bytes = __memcpy_fallible(dst, src, len);
+    len - failed_bytes
+}",119,125,3710,3935,", :external_body, usize","cfg, pub, memcpy_fallible, __memcpy_fallible",function,"common.rs--memcpy_fallible, fallible.rs--rw_fallible",,common.rs--memcpy_fallible,2
+src/common.rs,,memset_fallible,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub(crate) unsafe fn memset_fallible(dst: *mut u8, value: u8, len: usize) -> (set_size: usize)
+{
+    let failed_bytes = __memset_fallible(dst, value, len);
+    len - failed_bytes
+}",137,143,4303,4524,", :external_body, usize, u8","cfg, memset_fallible, pub, __memset_fallible",function,"common.rs--memset_fallible, vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros",,common.rs--memset_fallible,2
+src/io/fallible.rs,,rw_fallible,"#[cfg(FALSE)]
+pub fn rw_fallible<FallibilityR, FallibilityW>(
+    reader: &mut VmReader<'_, FallibilityR>,
+    writer: &mut VmWriter<'_, FallibilityW>,
+) -> (res: Result<usize, (Error, usize)>)
+{
+    let copy_len = if reader.remain() < writer.avail() {
+        reader.remain()
+    } else {
+        writer.avail()
+    };
+    if copy_len == 0 {
+        return Ok(0);
+    }
+    // SAFETY: The source and destination are subsets of memory ranges specified by
+    // the reader and writer, so they are either valid for reading and writing or in
+    // user space.
+
+    let copied_len = unsafe {
+        let copied_len = memcpy_fallible(writer.cursor, reader.cursor, copy_len);
+        reader.cursor = pnt_add(reader.cursor, copied_len);
+        writer.cursor = mut_pnt_add(writer.cursor, copied_len);
+        copied_len
+    };
+    if copied_len < copy_len {
+        Err((Error::PageFault, copied_len))
+    } else {
+        Ok(copied_len)
+    }
+}",9,38,169,1109,", writer, Result<usize, copy_len, FallibilityR, The, :PageFault","cfg, pnt_add, Err, mut_pnt_add, memcpy_fallible, Ok, remain, avail",function,"vmrw.rs-<'a> VmReader<'a, Fallible>-read_val, vmrw.rs-<'a> VmReader<'a, Fallible>-collect, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val","pnt_add, mut_pnt_add, memcpy_fallible, remain, avail",fallible.rs--rw_fallible,3
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",cursor_add,"    #[cfg(FALSE)]
+    pub fn cursor_add(&mut self, len: usize)
+    {
+        self.cursor = pnt_add(self.cursor, len);
+    }",43,47,1222,1345,usize,"cfg, cursor_add, pnt_add",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmReader<'a, Infallible>-read, vmrw.rs-<'a> VmReader<'a, Infallible>-read_once, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once, vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros","cursor_add, pnt_add","vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_add",4
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",cursor_sub,"    #[cfg(FALSE)]
+    pub fn cursor_sub(&mut self, len: usize)
+    {
+        self.cursor = pnt_sub(self.cursor, len);
+    }",49,53,1347,1470,usize,"cfg, pnt_sub, cursor_sub",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_sub, vmrw.rs-<'a> VmReader<'a, Fallible>-read_val, vmrw.rs-<'a> VmReader<'a, Fallible>-collect, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_sub, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val","pnt_sub, cursor_sub","vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_sub",4
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",from_kernel_space,"    #[cfg(FALSE)]
+    pub unsafe fn from_kernel_space(ptr: *const u8, len: usize) -> (reader: Self)
+    {
+        Self {
+            cursor: ptr,
+            end: pnt_add(ptr, len),
+            phantom: PhantomData,
+        }
+    }",65,73,1794,2025,", pnt_add, Self, PhantomData, ptr, usize","cfg, from_kernel_space, pnt_add",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-from_kernel_space, vmrw.rs-<'a> VmWriter<'a, Infallible>-from_kernel_space","from_kernel_space, pnt_add","vmrw.rs-<'a> VmReader<'a, Infallible>-from_kernel_space",4
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",read,"    #[cfg(FALSE)]
+    pub fn read(&mut self, writer: &mut VmWriter<'_, Infallible>) -> (copy_len: usize)
+    {
+        let mut copy_len = if self.remain() < writer.avail() {
+            self.remain()
+        } else {
+            writer.avail()
+        };
+
+        if copy_len == 0 {
+            return 0;
+        }
+        // SAFETY: The source and destination are subsets of memory ranges specified by the reader
+        // and writer, so they are valid for reading and writing.
+
+        unsafe {
+            memcpy(writer.cursor, self.cursor, copy_len);
+            self.cursor_add(copy_len);
+            writer.cursor_add(copy_len);
+        }
+
+        copy_len
+    }",80,102,2247,2916,", usize, The, writer","cfg, cursor_add, read, remain, memcpy, avail",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-read, vmrw.rs-<'a> VmReader<'a, Infallible>-read_val, vmrw.rs-<'a> VmWriter<'a, Infallible>-write","cursor_add, remain, memcpy, avail","vmrw.rs-<'a> VmReader<'a, Infallible>-read",5
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",read_val,"    #[cfg(FALSE)]
+    pub fn read_val<T: Pod>(&mut self) -> (res: Result<T>)
+    {
+        if self.remain() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        let mut val = T::new_uninit();
+        let mut writer = from_pod(val);
+
+        self.read(&mut writer);
+
+        Ok(val)
+    }",108,120,3067,3393,":new_uninit, core::mem::size_of::<T>, T:, :InvalidArgs, Result<T>","cfg, from_pod, Err, read, T::new_uninit, Ok, remain, core::mem::size_of",function,,"remain, from_pod, read","vmrw.rs-<'a> VmReader<'a, Infallible>-read_val",6
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",read_once_inner,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn read_once_inner<T: PodOnce>(&self) -> T {
+        let pnt = self.cursor.cast::<T>();
+        unsafe { pnt.read_volatile() }
+    }",123,128,3396,3581,":external_body, T:, :<T>","cfg, cast, read_volatile",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-read_once",,"vmrw.rs-<'a> VmReader<'a, Infallible>-read_once_inner",1
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",read_once,"    #[cfg(FALSE)]
+    pub fn read_once<T: PodOnce>(&mut self) -> (res: Result<T>)
+    {
+        if self.remain() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        // SAFETY: We have checked that the number of bytes remaining is at least the size of `T`
+        // and that the cursor is properly aligned with respect to the type `T`. All other safety
+        // requirements are the same as for `Self::read`.
+
+        let val = self.read_once_inner();
+
+        unsafe { self.cursor_add(core::mem::size_of::<T>()) };
+
+        Ok(val)
+    }",141,156,4106,4686,":mem::size_of::<T>, core::mem::size_of::<T>, We, T:, :InvalidArgs, :read, Result<T>","cfg, cursor_add, Err, Ok, read_once_inner, remain, core::mem::size_of",function,,"cursor_add, remain, read_once_inner","vmrw.rs-<'a> VmReader<'a, Infallible>-read_once",5
+src/io/vmrw.rs,"<'a> VmReader<'a, Infallible>",to_fallible,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn to_fallible(self) -> VmReader<'a, Fallible>
+    {
+        // SAFETY: It is safe to transmute to a fallible reader since
+        // 1. the fallibility is a zero-sized marker type,
+        // 2. an infallible reader covers the capabilities of a fallible reader.
+        unsafe { core::mem::transmute(self) }
+    }",159,167,4727,5098,":external_body, :mem::transmute, It","cfg, to_fallible, core::mem::transmute",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-to_fallible, vmrw.rs-<'a> VmWriter<'a, Infallible>-to_fallible",to_fallible,"vmrw.rs-<'a> VmReader<'a, Infallible>-to_fallible",3
+src/io/vmrw.rs,"<'a> VmReader<'a, Fallible>",from_user_space,"    #[cfg(FALSE)]
+    pub unsafe fn from_user_space(ptr: *const u8, len: usize) -> (reader: Self)
+    {
+        Self {
+            cursor: ptr,
+            end: pnt_add(ptr, len),
+            phantom: PhantomData,
+        }
+    }",177,185,5359,5588,", pnt_add, Self, PhantomData, ptr, usize","cfg, from_user_space, pnt_add",function,"vmrw.rs-<'a> VmReader<'a, Fallible>-from_user_space, vmrw.rs-<'a> VmWriter<'a, Fallible>-from_user_space","from_user_space, pnt_add","vmrw.rs-<'a> VmReader<'a, Fallible>-from_user_space",4
+src/io/vmrw.rs,"<'a> VmReader<'a, Fallible>",read_val,"    #[cfg(FALSE)]
+    pub fn read_val<T: Pod>(&mut self) -> (res: Result<T>)
+    {
+        if self.remain() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        let mut val = T::new_uninit();
+        let mut writer = from_pod(val);
+
+        let res = rw_fallible(self, &mut writer);
+        if let Err((err, copied_len)) = res {
+            // SAFETY: The `copied_len` is the number of bytes read so far.
+            // So the `cursor` can be moved back to the original position.
+            unsafe {
+                self.cursor_sub(copied_len);
+            }
+            return Err(err);
+        }
+        Ok(val)
+    }",196,215,5961,6620,":new_uninit, core::mem::size_of::<T>, T:, :InvalidArgs, The, Result<T>","cfg, from_pod, rw_fallible, Err, cursor_sub, T::new_uninit, Ok, remain, core::mem::size_of",function,,"remain, rw_fallible, from_pod, cursor_sub","vmrw.rs-<'a> VmReader<'a, Fallible>-read_val",5
+src/io/vmrw.rs,"<'a> VmReader<'a, Fallible>",collect,"    #[cfg(FALSE)]
+    pub fn collect(&mut self) -> (res: Result<Vec<u8>>)
+    {
+        let mut buf = allocate_vec_zero(self.remain());
+        let mut writer = from_vec(&mut buf);
+
+        let res = rw_fallible(self, &mut writer);
+        if let Err((err, copied_len)) = res {
+            // SAFETY: The `copied_len` is the number of bytes read so far.
+            // So the `cursor` can be moved back to the original position.
+            unsafe {
+                self.cursor_sub(copied_len);
+            }
+
+            return Err(err);
+        }
+        Ok(buf)
+    }",222,239,6854,7424,"Result<Vec<u8>>, The","cfg, from_vec, collect, rw_fallible, Err, cursor_sub, Ok, remain, allocate_vec_zero",function,"vmrw.rs-<'a> VmReader<'a, Fallible>-collect","from_vec, rw_fallible, cursor_sub, remain, allocate_vec_zero","vmrw.rs-<'a> VmReader<'a, Fallible>-collect",5
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",remain,"    #[cfg(FALSE)]
+    pub fn remain(&self) -> (rem_size: usize)
+    {
+        // SAFETY: the end is equal to or greater than the cursor.
+        unsafe { self.end as usize - self.cursor as usize }
+    }",244,249,7538,7740,"usize, the","cfg, remain",function,"fallible.rs--rw_fallible, vmrw.rs-<'a> VmReader<'a, Infallible>-read, vmrw.rs-<'a> VmReader<'a, Infallible>-read_val, vmrw.rs-<'a> VmReader<'a, Infallible>-read_once, vmrw.rs-<'a> VmReader<'a, Fallible>-read_val, vmrw.rs-<'a> VmReader<'a, Fallible>-collect, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-remain, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-has_remain, vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-limit",,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-remain",2
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",cursor,"    #[cfg(FALSE)]
+    pub const fn cursor(&self) -> (cursor: *const u8)
+    {
+        self.cursor
+    }",252,256,7832,7935,,"cfg, cursor",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor",cursor,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor",3
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",has_remain,"    #[cfg(FALSE)]
+    pub fn has_remain(&self) -> (has_rm: bool)
+    {
+        self.remain() > 0
+    }",259,263,7987,8089,bool,"cfg, remain, has_remain",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-has_remain",remain,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-has_remain",3
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",limit,"    #[cfg(FALSE)]
+    pub fn limit(self, max_remain: usize) -> (new_reader: Self)
+    {
+        if max_remain < self.remain() {
+            // SAFETY: the new end is less than the old end.
+            let new_reader = unsafe {
+                Self {
+                    cursor: self.cursor,
+                    end: pnt_add(self.cursor, max_remain),
+                    phantom: PhantomData,
+                }
+            };
+
+            return new_reader;
+        }
+        self
+    }",268,284,8225,8710,"the, pnt_add, Self, PhantomData, self, usize","cfg, remain, limit, pnt_add",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-limit, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-limit","remain, limit, pnt_add","vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-limit",4
+src/io/vmrw.rs,"<'a, Fallibility> VmReader<'a, Fallibility>",skip,"    #[cfg(FALSE)]
+    pub fn skip(self, nbytes: usize) -> (new_reader: Self)
+    {
+        // SAFETY: the new cursor is less than or equal to the end.
+        let new_reader = unsafe {
+            Self {
+                cursor: pnt_add(self.cursor, nbytes),
+                end: self.end,
+                phantom: PhantomData,
+            }
+        };
+        new_reader
+    }",292,304,8933,9309,"the, pnt_add, Self, PhantomData, self, usize","cfg, skip, pnt_add",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-skip, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-skip","skip, pnt_add","vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-skip",4
+src/io/vmrw.rs,"<'a> From<&'a [u8]> for VmReader<'a, Infallible>",from,"    #[verifier::external_body]
+    fn from(slice: &'a [u8]) -> (reader: Self)
+    {
+        // SAFETY:
+        // - The memory range points to typed memory.
+        // - The validity requirements for read accesses are met because the pointer is converted
+        //   from an immutable reference that outlives the lifetime `'a`.
+        // - The type, i.e., the `u8` slice, is plain-old-data.
+        unsafe { Self::from_kernel_space(slice.as_ptr(), slice.len()) }
+    }",309,318,9382,9852,", :external_body, Self, :from_kernel_space","Self::from_kernel_space, as_ptr, len, from",function,"vmrw.rs-<'a> From<&'a [u8]> for VmReader<'a, Infallible>-from, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_val, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val, vmrw.rs-<'a> From<&'a mut [u8]> for VmWriter<'a, Infallible>-from",from,"vmrw.rs-<'a> From<&'a [u8]> for VmReader<'a, Infallible>-from",3
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",cursor_add,"    #[cfg(FALSE)]
+    pub fn cursor_add(&mut self, len: usize)
+    {
+        self.cursor = mut_pnt_add(self.cursor, len);
+    }",359,363,10937,11064,usize,"cfg, cursor_add, mut_pnt_add",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmReader<'a, Infallible>-read, vmrw.rs-<'a> VmReader<'a, Infallible>-read_once, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_add, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once, vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros","cursor_add, mut_pnt_add","vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_add",3
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",cursor_sub,"    #[cfg(FALSE)]
+    pub fn cursor_sub(&mut self, len: usize)
+    {
+        self.cursor = mut_pnt_sub(self.cursor, len);
+    }",365,369,11066,11193,usize,"cfg, mut_pnt_sub, cursor_sub",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor_sub, vmrw.rs-<'a> VmReader<'a, Fallible>-read_val, vmrw.rs-<'a> VmReader<'a, Fallible>-collect, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_sub, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val","mut_pnt_sub, cursor_sub","vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor_sub",3
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",from_kernel_space,"    #[cfg(FALSE)]
+    pub unsafe fn from_kernel_space(ptr: *mut u8, len: usize) -> (writer: Self)
+    {
+        Self {
+            cursor: ptr,
+            end: mut_pnt_add(ptr, len),
+            phantom: PhantomData,
+        }
+    }",381,389,11518,11751,", Self, PhantomData, mut_pnt_add, ptr, usize","cfg, from_kernel_space, mut_pnt_add",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-from_kernel_space, vmrw.rs-<'a> VmWriter<'a, Infallible>-from_kernel_space, vmrw.rs--from_vec, vmrw.rs--from_pod","from_kernel_space, mut_pnt_add","vmrw.rs-<'a> VmWriter<'a, Infallible>-from_kernel_space",3
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",write,"    #[cfg(FALSE)]
+    pub fn write(&mut self, reader: &mut VmReader<'_, Infallible>) -> (copy_len: usize)
+    {
+        reader.read(self)
+    }",396,400,11977,12120,", usize","cfg, write, read",function,"vmrw.rs-<'a> VmWriter<'a, Infallible>-write, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_val",read,"vmrw.rs-<'a> VmWriter<'a, Infallible>-write",6
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",write_val,"    #[cfg(FALSE)]
+    pub fn write_val<T: Pod>(&mut self, new_val: &T) -> (res: Result<()>)
+    {
+        if self.avail() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        let mut reader = VmReader::from(new_val.as_bytes());
+        self.write(&mut reader);
+        Ok(())
+    }",406,415,12271,12591,", core::mem::size_of::<T>, :from, T:, :InvalidArgs, Result<","cfg, VmReader::from, as_bytes, Err, write, Ok, core::mem::size_of, avail",function,,"write, avail, as_bytes, from","vmrw.rs-<'a> VmWriter<'a, Infallible>-write_val",7
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",write_once_inner,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn write_once_inner<T: PodOnce>(&self, new_val: &T) {
+        let cursor = self.cursor.cast::<T>();
+        unsafe { cursor.cast::<T>().write_volatile(*new_val) };
+    }",417,422,12593,12815,", :external_body, T:, :<T>","cfg, write_volatile, cast",function,"vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once",,"vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once_inner",1
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",write_once,"    #[cfg(FALSE)]
+    pub fn write_once<T: PodOnce>(&mut self, new_val: &T) -> (res: Result<()>)
+    {
+        if self.avail() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        // SAFETY: We have checked that the number of bytes remaining is at least the size of `T`
+        // and that the cursor is properly aligned with respect to the type `T`. All other safety
+        // requirements are the same as for `Self::writer`.
+
+        self.write_once_inner(new_val);
+
+        unsafe { self.cursor_add(core::mem::size_of::<T>()) };
+
+        Ok(())
+    }",432,447,13170,13763,", :mem::size_of::<T>, core::mem::size_of::<T>, We, T:, :writer, :InvalidArgs, Result<","cfg, cursor_add, Err, write_once_inner, Ok, core::mem::size_of, avail",function,,"cursor_add, write_once_inner, avail","vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once",5
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",fill_inner,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    fn fill_inner<T: Pod>(&self, value: T, idx: usize) {
+        unsafe {
+            (self.cursor as *mut T).add(idx).write_volatile(value);
+        }
+    }",449,455,13765,13971,":external_body, T, T:","cfg, write_volatile, add",function,"vmrw.rs-<'a> VmWriter<'a, Infallible>-fill",,"vmrw.rs-<'a> VmWriter<'a, Infallible>-fill_inner",1
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",fill,"    #[cfg(FALSE)]
+    pub fn fill<T: Pod>(&mut self, value: T) -> (written_val_num: usize)
+    {
+        let avail = self.avail();
+
+        let written_num = avail / core::mem::size_of::<T>();
+
+        for i in 0..written_num {
+            // SAFETY: `written_num` is calculated by the avail size and the size of the type `T`,
+            // hence the `add` operation and `write` operation are valid and will only manipulate
+            // the memory managed by this writer.
+            self.fill_inner(value, i);
+        }
+
+        // The available space has been filled so this cursor can be moved to the end.
+        self.cursor = self.end;
+        written_num
+    }",465,482,14242,14911,", :mem::size_of::<T>, T:, usize, T","cfg, core::mem::size_of, avail, fill_inner",function,,"avail, fill_inner","vmrw.rs-<'a> VmWriter<'a, Infallible>-fill",3
+src/io/vmrw.rs,"<'a> VmWriter<'a, Infallible>",to_fallible,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn to_fallible(self) -> VmWriter<'a, Fallible>
+    {
+        // SAFETY: It is safe to transmute to a fallible writer since
+        // 1. the fallibility is a zero-sized marker type,
+        // 2. an infallible reader covers the capabilities of a fallible reader.
+        unsafe { core::mem::transmute(self) }
+    }",485,493,14952,15323,":external_body, :mem::transmute, It","cfg, to_fallible, core::mem::transmute",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-to_fallible, vmrw.rs-<'a> VmWriter<'a, Infallible>-to_fallible",to_fallible,"vmrw.rs-<'a> VmWriter<'a, Infallible>-to_fallible",2
+src/io/vmrw.rs,"<'a> VmWriter<'a, Fallible>",from_user_space,"    #[cfg(FALSE)]
+    pub unsafe fn from_user_space(ptr: *mut u8, len: usize) -> (writer: Self)
+    {
+        Self {
+            cursor: ptr,
+            end: mut_pnt_add(ptr, len),
+            phantom: PhantomData,
+        }
+    }",506,514,15759,15990,", Self, PhantomData, mut_pnt_add, ptr, usize","cfg, from_user_space, mut_pnt_add",function,"vmrw.rs-<'a> VmReader<'a, Fallible>-from_user_space, vmrw.rs-<'a> VmWriter<'a, Fallible>-from_user_space","from_user_space, mut_pnt_add","vmrw.rs-<'a> VmWriter<'a, Fallible>-from_user_space",3
+src/io/vmrw.rs,"<'a> VmWriter<'a, Fallible>",write_val,"    #[cfg(FALSE)]
+    pub fn write_val<T: Pod>(&mut self, new_val: &T) -> (res: Result<()>)
+    {
+        if self.avail() < core::mem::size_of::<T>() {
+            return Err(Error::InvalidArgs);
+        }
+        let mut reader = VmReader::from(new_val.as_bytes());
+
+        let res = rw_fallible(&mut reader, self);
+        if let Err((err, copied_len)) = res {
+            // SAFETY: The `copied_len` is the number of bytes written so far.
+            // So the `cursor` can be moved back to the original position.
+            unsafe {
+                self.cursor_sub(copied_len);
+            }
+            return Err(err);
+        };
+
+        Ok(())
+    }",525,544,16365,17024,", core::mem::size_of::<T>, :from, T:, :InvalidArgs, Result<, The","cfg, VmReader::from, as_bytes, rw_fallible, Err, cursor_sub, Ok, core::mem::size_of, avail",function,,"as_bytes, from, rw_fallible, cursor_sub, avail","vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val",5
+src/io/vmrw.rs,"<'a> VmWriter<'a, Fallible>",fill_zeros,"    #[cfg(FALSE)]
+    pub fn fill_zeros(&mut self, len: usize) -> (res: core::result::Result<usize, (Error, usize)>)
+    {
+        let len_to_set = if self.avail() < len {
+            self.avail()
+        } else {
+            len
+        };
+        if len_to_set == 0 {
+            return Ok(0);
+        }
+        // SAFETY: The destination is a subset of the memory range specified by
+        // the current writer, so it is either valid for writing or in user space.
+
+        let set_len = unsafe {
+            let set_len = memset_fallible(self.cursor, 0u8, len_to_set);
+            self.cursor_add(set_len);
+            set_len
+        };
+        if set_len < len_to_set {
+            Err((Error::PageFault, set_len))
+        } else {
+            assert(set_len == len_to_set);
+            Ok(len_to_set)
+        }
+    }",554,579,17426,18250,"len_to_set, len, usize, The, :PageFault, core::result::Result<usize","cfg, cursor_add, assert, Err, Ok, memset_fallible, fill_zeros, avail",function,"vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros","cursor_add, memset_fallible, avail","vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros",5
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",avail,"    #[cfg(FALSE)]
+    pub fn avail(&self) -> (avail_size: usize)
+    {
+        // SAFETY: the end is equal to or greater than the cursor.
+        unsafe { self.end as usize - self.cursor as usize }
+    }",584,589,18365,18568,"usize, the","cfg, avail",function,"fallible.rs--rw_fallible, vmrw.rs-<'a> VmReader<'a, Infallible>-read, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_val, vmrw.rs-<'a> VmWriter<'a, Infallible>-write_once, vmrw.rs-<'a> VmWriter<'a, Infallible>-fill, vmrw.rs-<'a> VmWriter<'a, Fallible>-write_val, vmrw.rs-<'a> VmWriter<'a, Fallible>-fill_zeros, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-avail, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-has_avail, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-limit",,"vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-avail",2
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",cursor,"    #[cfg(FALSE)]
+    pub const fn cursor(&self) -> (cursor: *mut u8)
+    {
+        self.cursor
+    }",592,596,18661,18762,,"cfg, cursor",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-cursor, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor",cursor,"vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-cursor",2
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",has_avail,"    #[cfg(FALSE)]
+    pub fn has_avail(&self) -> (has_avail: bool)
+    {
+        self.avail() > 0
+    }",599,603,18816,18919,bool,"cfg, has_avail, avail",function,"vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-has_avail",avail,"vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-has_avail",3
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",limit,"    #[cfg(FALSE)]
+    pub fn limit(self, max_avail: usize) -> (new_writer: Self)
+    {
+        if max_avail < self.avail() {
+            // SAFETY: the new end is less than the old end.
+            let new_writer = unsafe {
+                Self {
+                    cursor: self.cursor,
+                    end: mut_pnt_add(self.cursor, max_avail),
+                    phantom: PhantomData,
+                }
+            };
+
+            return new_writer;
+        }
+        self
+    }",608,624,19054,19539,"the, Self, PhantomData, mut_pnt_add, self, usize","cfg, mut_pnt_add, limit, avail",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-limit, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-limit","avail, limit, mut_pnt_add","vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-limit",3
+src/io/vmrw.rs,"<'a, Fallibility> VmWriter<'a, Fallibility>",skip,"    #[cfg(FALSE)]
+    pub fn skip(self, nbytes: usize) -> (new_writer: Self)
+    {
+        // SAFETY: the new cursor is less than or equal to the end.
+        let new_writer = unsafe {
+            Self {
+                cursor: mut_pnt_add(self.cursor, nbytes),
+                end: self.end,
+                phantom: PhantomData,
+            }
+        };
+        new_writer
+    }",632,644,19762,20142,"the, Self, PhantomData, mut_pnt_add, self, usize","cfg, skip, mut_pnt_add",function,"vmrw.rs-<'a, Fallibility> VmReader<'a, Fallibility>-skip, vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-skip","skip, mut_pnt_add","vmrw.rs-<'a, Fallibility> VmWriter<'a, Fallibility>-skip",3
+src/io/vmrw.rs,"<'a> From<&'a mut [u8]> for VmWriter<'a, Infallible>",from,"   
+    fn from(slice: &'a mut [u8]) -> (writer: Self)
+    {
+        // SAFETY:
+        // - The memory range points to typed memory.
+        // - The validity requirements for write accesses are met because the pointer is converted
+        //   from a mutable reference that outlives the lifetime `'a`.
+        // - The type, i.e., the `u8` slice, is plain-old-data.
+        unsafe { Self::from_kernel_space(slice.as_mut_ptr(), slice.len()) }
+    }",650,659,20241,20690,", Self, :from_kernel_space","Self::from_kernel_space, len, as_mut_ptr, from",function,"vmrw.rs-<'a> From<&'a [u8]> for VmReader<'a, Infallible>-from, vmrw.rs-<'a> From<&'a mut [u8]> for VmWriter<'a, Infallible>-from",from,"vmrw.rs-<'a> From<&'a mut [u8]> for VmWriter<'a, Infallible>-from",2
+src/io/vmrw.rs,,from_vec,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn from_vec<'a>(vec: &mut Vec<u8>) -> (writer: VmWriter<'a, Infallible>)
+{
+    let pnt: *mut u8 = vec_to_ptr(vec);
+    unsafe { VmWriter::from_kernel_space(pnt, vec.len()) }
+}",662,668,20694,20914,", :external_body, VmWriter<, u8>, :from_kernel_space","cfg, VmWriter::from_kernel_space, len, vec_to_ptr",function,"vmrw.rs-<'a> VmReader<'a, Fallible>-collect","from_kernel_space, vec_to_ptr",vmrw.rs--from_vec,4
+src/io/vmrw.rs,,from_pod,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn from_pod<'a, T: Pod>(mut val: T) -> (writer: VmWriter<'a, Infallible>)
+{
+    let (pnt, len) = val.as_bytes_mut();
+    unsafe { VmWriter::from_kernel_space(pnt, len) }
+}",670,676,20916,21132,":external_body, VmWriter<, Pod>, T, :from_kernel_space","cfg, as_bytes_mut, let, VmWriter::from_kernel_space",function,"vmrw.rs-<'a> VmReader<'a, Infallible>-read_val, vmrw.rs-<'a> VmReader<'a, Fallible>-read_val","from_kernel_space, as_bytes_mut",vmrw.rs--from_pod,4
+src/io/vmrw.rs,,VmReader,"pub struct VmReader<'a, Fallibility> {
+    pub cursor: *const u8,
+    pub end: *const u8,
+    pub phantom: PhantomData<(&'a [u8], Fallibility)>,
+}",9,13,164,310,,,struct,,,vmrw.rs--VmReader,0
+src/io/vmrw.rs,,VmWriter,"pub struct VmWriter<'a, Fallibility> {
+    pub cursor: *mut u8,
+    pub end: *mut u8,
+    pub phantom: PhantomData<(&'a [u8], Fallibility)>,
+}",325,329,9879,10021,,,struct,,,vmrw.rs--VmWriter,0
+src/io/model.rs,,VmIoModel,"pub tracked struct VmIoModel {
+    pub ghost start: int,
+    pub ghost end: int,
+}",6,9,59,141,,,struct,,,model.rs--VmIoModel,0

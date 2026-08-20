@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use StarVerus, please cite the associated paper."
+title: "StarVerus: LLM-Powered Multi-Agent Collaboration for Industrial Rust Code Verification Automation"
+authors:
+  - name: "StarVerus contributors"
+version: "0.1.0"
+date-released: "2026-08-20"

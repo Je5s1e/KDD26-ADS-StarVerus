@@ -1,0 +1,76 @@
+# Absolute path to the StarVerus project root.
+# Example: /Users/chao/workspace/KDD-ADS-StarVerus
+root_dir: "/path/to/StarVerus"
+
+verus:
+  # Absolute Path to the local Verus executable.
+  # StarVerus is tested with Verus release 0.2025.09.25.04e8687:
+  # https://github.com/verus-lang/verus/releases/tag/release%2F0.2025.09.25.04e8687
+  # Example: /Users/chao/env/verus-0.2025.09.25.04e8687/verus
+  verus_path: "/path/to/verus"
+
+  # Maximum time, in seconds, allowed for each Verus verification run.
+  timeout_duration: 10
+
+# LLMs available to StarVerus.
+# Each key is a model alias referenced by command-line arguments and workflow
+# configuration. Add or update an entry to use an OpenAI-compatible API.
+models:
+  # deepseek-chat has been deprecated by DeepSeek, but may still be available through third-party API providers.
+  deepseek-chat:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "deepseek-chat"
+    max_n: 1
+    is_thinking: false
+
+  # deepseek-reasoner has been deprecated by DeepSeek, but may still be available through third-party API providers.
+  deepseek-reasoner:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "deepseek-reasoner"
+    max_n: 1
+    is_thinking: true
+
+  qwen-coder:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "qwen3-coder-480b-a35b-instruct"
+    max_n: 1
+    is_thinking: false
+
+  gpt-4o:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "gpt-4o"
+    max_n: 1
+    is_thinking: false
+
+  llama:
+    api_key: "<YOUR_API_KEY>"
+    base_url: "<YOUR_API_BASE_URL>"
+    model_name: "llama-4-maverick-17b-128e-instruct"
+    max_n: 1
+    is_thinking: false
+
+# Default settings for the StarVerus pipeline.
+# Corresponding command-line arguments override these values.
+
+initial_generator:
+  temperature: 1.0
+  num_candidates: 5
+  few_shot_examples: 5
+
+contract_alignment:
+  max_iterations: 3
+
+proof_repair:
+  temperature: 0.3
+  max_epochs: 3
+
+actor:
+  num_candidates: 3
+
+rewriter:
+  max_invocations: 1
+  additional_epochs: 3

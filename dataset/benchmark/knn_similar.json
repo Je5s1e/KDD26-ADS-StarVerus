@@ -1,0 +1,5336 @@
+{
+    "VerusBench_Diffy_brs1": [
+        "VerusBench_Diffy_ms1",
+        "VerusBench_Diffy_ms2",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_brs2",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VerusBench_MBPP_task_id_733": [
+        "MBPP-verified_task_55",
+        "VeriCoding_VJ0119_vericoded",
+        "VerusBench_CloverBench_linear_search2",
+        "VerusBench_MBPP_task_id_807",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VerusBench_Diffy_s4lif": [
+        "VerusBench_Diffy_s32if",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_brs4",
+        "VerusBench_Diffy_ms4",
+        "VerusBench_Diffy_s1lif"
+    ],
+    "VerusBench_MBPP_task_id_798": [
+        "MBPP-verified_task_43",
+        "VerusBench_MBPP_task_id_170",
+        "DAFNY2VERUS-COLLECTION_26",
+        "MBPP-verified_task_60",
+        "VerusBench_CloverBench_array_sum_strong"
+    ],
+    "VerusBench_MBPP_task_id_414": [
+        "MBPP-verified_task_71",
+        "VeriCoding_VJ0084_vericoded",
+        "VerusBench_MBPP_task_id_249",
+        "VerusBench_MBPP_task_id_808",
+        "VeriCoding_VJ0131_vericoded"
+    ],
+    "VerusBench_Diffy_s3lif": [
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s22if",
+        "VerusBench_Diffy_ms3",
+        "VerusBench_Diffy_brs3"
+    ],
+    "VerusBench_Diffy_s3if": [
+        "VerusBench_Diffy_s1if",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_brs3",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_ms3"
+    ],
+    "VerusBench_Misc_trigger": [
+        "VeriCoding_VJ0133_vericoded",
+        "VerusBench_MBPP_task_id_284",
+        "VeriCoding_VV0177_vericoded",
+        "VeriCoding_VJ0080_vericoded",
+        "MBPP-verified_task_16"
+    ],
+    "VerusBench_MBPP_task_id_644": [
+        "MBPP-verified_task_50",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VD0081_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_755": [
+        "MBPP-verified_task_63",
+        "VerusBench_MBPP_task_id_62",
+        "VerusBench_MBPP_task_id_94",
+        "MBPP-verified_task_29",
+        "MBPP-verified_task_31"
+    ],
+    "VerusBench_Diffy_ms4": [
+        "VerusBench_Diffy_brs4",
+        "VerusBench_Diffy_s4lif",
+        "VerusBench_Diffy_ms3",
+        "VerusBench_Diffy_ms1",
+        "VerusBench_Diffy_ms2"
+    ],
+    "VerusBench_MBPP_task_id_557": [
+        "MBPP-verified_task_27",
+        "VeriCoding_VD0741_vericoded",
+        "VeriCoding_VJ0100_vericoded",
+        "VerusBench_MBPP_task_id_624",
+        "VerusBench_MBPP_task_id_477"
+    ],
+    "VerusBench_Misc_simple_nested": [
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VerusBench_Diffy_s5if": [
+        "VerusBench_Diffy_s5lif",
+        "VerusBench_Diffy_brs5",
+        "VerusBench_Diffy_ms5",
+        "VerusBench_Diffy_s42if",
+        "VerusBench_Diffy_s1if"
+    ],
+    "VerusBench_Misc_remove_all_greater": [
+        "VerusBench_MBPP_task_id_161",
+        "VeriCoding_VD0378_vericoded",
+        "VeriCoding_VD0676_vericoded",
+        "DAFNY2VERUS-COLLECTION_50",
+        "VerusBench_MBPP_task_id_433"
+    ],
+    "VerusBench_MBPP_task_id_775": [
+        "VeriCoding_VJ0126_vericoded",
+        "MBPP-verified_task_6",
+        "VeriCoding_VV0124_vericoded",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35"
+    ],
+    "VerusBench_Diffy_sina5": [
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina3",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina4",
+        "VerusBench_Diffy_res2"
+    ],
+    "VerusBench_Diffy_s22if": [
+        "VerusBench_Diffy_s12if",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s32if",
+        "VerusBench_Diffy_s2if"
+    ],
+    "VerusBench_CloverBench_array_copy_strong": [
+        "VeriCoding_VT0007_vericoded",
+        "VeriCoding_VS0013_vericoded",
+        "VeriCoding_VV0136_vericoded",
+        "VerusBench_MBPP_task_id_307",
+        "VeriCoding_VD0056_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_732": [
+        "MBPP-verified_task_66",
+        "VeriCoding_VJ0118_vericoded",
+        "VerusBench_MBPP_task_id_230",
+        "VerusBench_MBPP_task_id_474",
+        "VeriCoding_VJ0096_vericoded"
+    ],
+    "VerusBench_CloverBench_two_sum": [
+        "VeriCoding_VV0079_vericoded",
+        "VeriCoding_VV0078_vericoded",
+        "VerusBench_MBPP_task_id_733",
+        "MBPP-verified_task_55",
+        "VerusBench_CloverBench_linear_search2"
+    ],
+    "VerusBench_MBPP_task_id_273": [
+        "MBPP-verified_task_15",
+        "VeriCoding_VJ0079_vericoded",
+        "VerusBench_MBPP_task_id_445",
+        "VerusBench_MBPP_task_id_616",
+        "MBPP-verified_task_7"
+    ],
+    "VerusBench_MBPP_task_id_576": [
+        "MBPP-verified_task_72",
+        "VeriCoding_VJ0104_vericoded",
+        "VerusBench_MBPP_task_id_69",
+        "MBPP-verified_task_45",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VerusBench_Diffy_sina4": [
+        "VerusBench_Diffy_sina3",
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VerusBench_MBPP_task_id_741": [
+        "DAFNY2VERUS-COLLECTION_45",
+        "MBPP-verified_task_53",
+        "VeriCoding_VJ0120_vericoded",
+        "VeriCoding_VH0057_vericoded",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "VerusBench_CloverBench_array_sum_strong": [
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_MBPP_task_id_728",
+        "VerusBench_Diffy_res1",
+        "VeriCoding_VJ0117_vericoded",
+        "MBPP-verified_task_17"
+    ],
+    "VerusBench_MBPP_task_id_399": [
+        "MBPP-verified_task_48",
+        "VeriCoding_VJ0082_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0005_vericoded"
+    ],
+    "VerusBench_Diffy_s1if": [
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_brs1",
+        "VerusBench_Diffy_s12if"
+    ],
+    "VerusBench_MBPP_task_id_769": [
+        "MBPP-verified_task_67",
+        "VerusBench_MBPP_task_id_579",
+        "VerusBench_MBPP_task_id_161",
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_32"
+    ],
+    "VerusBench_Diffy_ms3": [
+        "VerusBench_Diffy_brs3",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_ms4",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Diffy_ms1"
+    ],
+    "VerusBench_MBPP_task_id_790": [
+        "MBPP-verified_task_35",
+        "VeriCoding_VD0799_vericoded",
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VJ0126_vericoded",
+        "MBPP-verified_task_6"
+    ],
+    "VerusBench_CloverBench_binary_search": [
+        "VeriCoding_VJ0001_vericoded",
+        "DAFNY2VERUS-COLLECTION_100",
+        "VeriCoding_VD0050_vericoded",
+        "VeriCoding_VD0561_vericoded",
+        "VeriCoding_VJ0142_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_161": [
+        "MBPP-verified_task_75",
+        "VeriCoding_VD0676_vericoded",
+        "VerusBench_MBPP_task_id_769",
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_67"
+    ],
+    "VerusBench_MBPP_task_id_457": [
+        "MBPP-verified_task_14",
+        "VerusBench_MBPP_task_id_95",
+        "MBPP-verified_task_28",
+        "VeriCoding_VJ0064_vericoded",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "VerusBench_MBPP_task_id_431": [
+        "MBPP-verified_task_19",
+        "DAFNY2VERUS-COLLECTION_111",
+        "VeriCoding_VV0089_vericoded",
+        "VeriCoding_VJ0087_vericoded",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "VerusBench_Misc_reverse": [
+        "VeriCoding_VD0081_vericoded",
+        "VeriCoding_VD0539_vericoded",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_809": [
+        "MBPP-verified_task_4",
+        "VeriCoding_VJ0132_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VerusBench_MBPP_task_id_567",
+        "VeriCoding_VJ0101_vericoded"
+    ],
+    "VerusBench_Diffy_brs3": [
+        "VerusBench_Diffy_ms3",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_brs1"
+    ],
+    "VerusBench_Diffy_s2if": [
+        "VerusBench_Diffy_s1if",
+        "VerusBench_Diffy_s12if",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s22if",
+        "VerusBench_Diffy_brs2"
+    ],
+    "VerusBench_Misc_tail_triangle": [
+        "HumanEval-Verus_task_71",
+        "VerusBench_Misc_sum",
+        "VerusBench_Diffy_ms3",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_s3if"
+    ],
+    "VerusBench_MBPP_task_id_249": [
+        "MBPP-verified_task_2",
+        "VerusBench_MBPP_task_id_2",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_MBPP_task_id_769",
+        "MBPP-verified_task_76"
+    ],
+    "VerusBench_Diffy_ms1": [
+        "VerusBench_Diffy_ms2",
+        "VerusBench_Diffy_brs1",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_ms4"
+    ],
+    "VerusBench_Misc_arg_free": [
+        "VerusBench_Misc_choose_odd",
+        "DAFNY2VERUS-COLLECTION_3",
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VJ0014_vericoded",
+        "VeriCoding_VV0124_vericoded"
+    ],
+    "VerusBench_Misc_map": [
+        "VeriCoding_VJ0022_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_condm"
+    ],
+    "VerusBench_Misc_havoc_inline_post": [
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_Diffy_condm",
+        "VeriCoding_VJ0054_vericoded",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VerusBench_MBPP_task_id_454": [
+        "MBPP-verified_task_3",
+        "VeriCoding_VV0094_vericoded",
+        "VeriCoding_VJ0092_vericoded",
+        "VerusBench_MBPP_task_id_461",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "VerusBench_Diffy_res1o": [
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina3",
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_sina4",
+        "VerusBench_Diffy_res2"
+    ],
+    "VerusBench_MBPP_task_id_412": [
+        "MBPP-verified_task_56",
+        "VeriCoding_VD0714_vericoded",
+        "VerusBench_MBPP_task_id_426",
+        "VerusBench_MBPP_task_id_554",
+        "VerusBench_MBPP_task_id_629"
+    ],
+    "VerusBench_MBPP_task_id_760": [
+        "MBPP-verified_task_20",
+        "VeriCoding_VJ0123_vericoded",
+        "DAFNY2VERUS-COLLECTION_19",
+        "VeriCoding_VD0790_vericoded",
+        "VerusBench_MBPP_task_id_284"
+    ],
+    "VerusBench_MBPP_task_id_586": [
+        "MBPP-verified_task_65",
+        "VeriCoding_VJ0107_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VerusBench_MBPP_task_id_262",
+        "MBPP-verified_task_41"
+    ],
+    "VerusBench_CloverBench_is_prime": [
+        "VerusBench_MBPP_task_id_605",
+        "VerusBench_MBPP_task_id_3",
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded",
+        "HumanEval-Verus_task_51"
+    ],
+    "VerusBench_Diffy_res2": [
+        "VerusBench_Diffy_res2o",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_sina3"
+    ],
+    "VerusBench_MBPP_task_id_460": [
+        "MBPP-verified_task_51",
+        "VeriCoding_VD0732_vericoded",
+        "DAFNY2VERUS-COLLECTION_90",
+        "VerusBench_MBPP_task_id_284",
+        "VeriCoding_VV0177_vericoded"
+    ],
+    "VerusBench_CloverBench_all_digits_strong": [
+        "VerusBench_MBPP_task_id_113",
+        "MBPP-verified_task_68",
+        "VeriCoding_VJ0066_vericoded",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VJ0124_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_230": [
+        "MBPP-verified_task_74",
+        "VeriCoding_VJ0072_vericoded",
+        "VerusBench_MBPP_task_id_474",
+        "VeriCoding_VJ0096_vericoded",
+        "VeriCoding_VJ0159_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_284": [
+        "MBPP-verified_task_16",
+        "VeriCoding_VJ0080_vericoded",
+        "VeriCoding_VD0700_vericoded",
+        "VerusBench_MBPP_task_id_431",
+        "VerusBench_MBPP_task_id_760"
+    ],
+    "VerusBench_CloverBench_array_concat_strong": [
+        "VeriCoding_VD0045_vericoded",
+        "DAFNY2VERUS-COLLECTION_67",
+        "VeriCoding_VT0047_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VerusBench_CloverBench_array_sum_strong"
+    ],
+    "VerusBench_Diffy_ms5": [
+        "VerusBench_Diffy_brs5",
+        "VerusBench_Diffy_s5lif",
+        "VerusBench_Diffy_s5if",
+        "VerusBench_Diffy_ms1",
+        "VerusBench_Diffy_ms4"
+    ],
+    "VerusBench_MBPP_task_id_105": [
+        "MBPP-verified_task_70",
+        "VeriCoding_VJ0065_vericoded",
+        "VeriCoding_VD0665_vericoded",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_MBPP_task_id_433"
+    ],
+    "VerusBench_MBPP_task_id_142": [
+        "MBPP-verified_task_38",
+        "VeriCoding_VD0804_vericoded",
+        "VeriCoding_VD0587_vericoded",
+        "VerusBench_MBPP_task_id_809",
+        "VeriCoding_VS0018_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_433": [
+        "MBPP-verified_task_1",
+        "VeriCoding_VJ0088_vericoded",
+        "VeriCoding_VV0090_vericoded",
+        "VeriCoding_VD0721_vericoded",
+        "DAFNY2VERUS-COLLECTION_22"
+    ],
+    "VerusBench_Misc_cell_2_sum": [
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_brs2",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_ms2"
+    ],
+    "VerusBench_Misc_conditional_average": [
+        "VeriCoding_VJ0013_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VT0655_vericoded",
+        "VeriCoding_VT0174_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_70": [
+        "MBPP-verified_task_13",
+        "VeriCoding_VJ0062_vericoded",
+        "VerusBench_MBPP_task_id_290",
+        "VeriCoding_VS0018_vericoded",
+        "VerusBench_MBPP_task_id_95"
+    ],
+    "VerusBench_MBPP_task_id_3": [
+        "MBPP-verified_task_73",
+        "VeriCoding_VJ0057_vericoded",
+        "VerusBench_MBPP_task_id_605",
+        "VerusBench_CloverBench_is_prime",
+        "MBPP-verified_task_34"
+    ],
+    "VerusBench_Misc_filter": [
+        "VeriCoding_VJ0022_vericoded",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Misc_map",
+        "VerusBench_Diffy_ms3",
+        "VerusBench_Diffy_brs3"
+    ],
+    "VerusBench_MBPP_task_id_728": [
+        "MBPP-verified_task_17",
+        "VeriCoding_VJ0117_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VerusBench_Misc_findmax": [
+        "VeriCoding_VJ0020_vericoded",
+        "VeriCoding_VD0151_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_11"
+    ],
+    "VerusBench_MBPP_task_id_436": [
+        "MBPP-verified_task_36",
+        "VerusBench_MBPP_task_id_133",
+        "VeriCoding_VD0589_vericoded",
+        "DAFNY2VERUS-COLLECTION_186",
+        "MBPP-verified_task_40"
+    ],
+    "VerusBench_Diffy_condm": [
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_brs2",
+        "VerusBench_Diffy_ms2",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VerusBench_MBPP_task_id_605": [
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded",
+        "VerusBench_CloverBench_is_prime",
+        "VerusBench_MBPP_task_id_3",
+        "MBPP-verified_task_73"
+    ],
+    "VerusBench_Diffy_s42if": [
+        "VerusBench_Diffy_s5lif",
+        "VerusBench_Diffy_s32if",
+        "VerusBench_Diffy_s5if",
+        "VerusBench_Diffy_s4lif",
+        "VerusBench_Diffy_s4if"
+    ],
+    "VerusBench_Misc_linearsearch": [
+        "VeriCoding_VJ0021_vericoded",
+        "VeriCoding_VV0148_vericoded",
+        "VerusBench_CloverBench_linear_search2",
+        "DAFNY2VERUS-COLLECTION_9",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VerusBench_MBPP_task_id_477": [
+        "MBPP-verified_task_49",
+        "VeriCoding_VV0097_vericoded",
+        "VerusBench_MBPP_task_id_624",
+        "VeriCoding_VJ0098_vericoded",
+        "MBPP-verified_task_69"
+    ],
+    "VerusBench_MBPP_task_id_472": [
+        "MBPP-verified_task_78",
+        "VeriCoding_VV0095_vericoded",
+        "VeriCoding_VD0735_vericoded",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_MBPP_task_id_567"
+    ],
+    "VerusBench_Diffy_s1lif": [
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_condg",
+        "VerusBench_Diffy_s12if",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VerusBench_MBPP_task_id_426": [
+        "MBPP-verified_task_18",
+        "VerusBench_MBPP_task_id_554",
+        "MBPP-verified_task_37",
+        "VerusBench_MBPP_task_id_412",
+        "VeriCoding_VD0714_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_764": [
+        "MBPP-verified_task_26",
+        "VeriCoding_VJ0124_vericoded",
+        "VerusBench_MBPP_task_id_113",
+        "VerusBench_MBPP_task_id_461",
+        "MBPP-verified_task_68"
+    ],
+    "VerusBench_Diffy_brs5": [
+        "VerusBench_Diffy_ms5",
+        "VerusBench_Diffy_s5lif",
+        "VerusBench_Diffy_s5if",
+        "VerusBench_Diffy_ms1",
+        "VerusBench_Diffy_brs1"
+    ],
+    "VerusBench_Misc_bubble": [
+        "VerusBench_Diffy_condn",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VD0081_vericoded",
+        "MBPP-verified_task_58",
+        "VerusBench_MBPP_task_id_567"
+    ],
+    "VerusBench_MBPP_task_id_588": [
+        "MBPP-verified_task_9",
+        "VerusBench_MBPP_task_id_145",
+        "MBPP-verified_task_22",
+        "DAFNY2VERUS-COLLECTION_10",
+        "VerusBench_MBPP_task_id_476"
+    ],
+    "VerusBench_MBPP_task_id_8": [
+        "VeriCoding_VJ0058_vericoded",
+        "MBPP-verified_task_12",
+        "DAFNY2VERUS-COLLECTION_16",
+        "VerusBench_MBPP_task_id_447",
+        "MBPP-verified_task_39"
+    ],
+    "VerusBench_MBPP_task_id_62": [
+        "MBPP-verified_task_29",
+        "VeriCoding_VJ0060_vericoded",
+        "DAFNY2VERUS-COLLECTION_41",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VV0082_vericoded"
+    ],
+    "VerusBench_Diffy_sina3": [
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina4",
+        "VerusBench_Diffy_res2"
+    ],
+    "VerusBench_Diffy_sina2": [
+        "VerusBench_Diffy_sina4",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_sina3",
+        "VerusBench_Diffy_res1"
+    ],
+    "VerusBench_Diffy_s52if": [
+        "VerusBench_Diffy_s5lif",
+        "VerusBench_Diffy_s42if",
+        "VerusBench_Diffy_s5if",
+        "VerusBench_Diffy_s12if",
+        "VerusBench_Diffy_ms5"
+    ],
+    "VerusBench_MBPP_task_id_113": [
+        "MBPP-verified_task_68",
+        "VeriCoding_VJ0066_vericoded",
+        "VerusBench_CloverBench_all_digits_strong",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VJ0124_vericoded"
+    ],
+    "VerusBench_Misc_deduplicate": [
+        "VeriCoding_VV0062_vericoded",
+        "VerusBench_MBPP_task_id_572",
+        "MBPP-verified_task_54",
+        "HumanEval-Verus_task_44",
+        "VeriCoding_VD0378_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_445": [
+        "MBPP-verified_task_25",
+        "VeriCoding_VJ0090_vericoded",
+        "VerusBench_MBPP_task_id_616",
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_MBPP_task_id_273"
+    ],
+    "VerusBench_MBPP_task_id_461": [
+        "MBPP-verified_task_44",
+        "VeriCoding_VJ0094_vericoded",
+        "VerusBench_MBPP_task_id_624",
+        "VerusBench_MBPP_task_id_764",
+        "MBPP-verified_task_69"
+    ],
+    "VerusBench_MBPP_task_id_307": [
+        "MBPP-verified_task_11",
+        "VeriCoding_VJ0081_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VT0007_vericoded",
+        "VeriCoding_VV0136_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_95": [
+        "MBPP-verified_task_28",
+        "VeriCoding_VJ0064_vericoded",
+        "VerusBench_MBPP_task_id_290",
+        "VerusBench_MBPP_task_id_457",
+        "MBPP-verified_task_10"
+    ],
+    "VerusBench_Diffy_s2lif": [
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_s12if",
+        "VerusBench_Diffy_condg",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VerusBench_CloverBench_array_append_strong": [
+        "VeriCoding_VD0044_vericoded",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0580_vericoded",
+        "VerusBench_CloverBench_array_concat_strong",
+        "VeriCoding_VV0152_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_808": [
+        "MBPP-verified_task_8",
+        "VeriCoding_VJ0131_vericoded",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_CloverBench_linear_search2",
+        "VerusBench_MBPP_task_id_249"
+    ],
+    "VerusBench_MBPP_task_id_572": [
+        "MBPP-verified_task_54",
+        "HumanEval-Verus_task_44",
+        "VerusBench_Misc_deduplicate",
+        "VeriCoding_VV0062_vericoded",
+        "VerusBench_MBPP_task_id_161"
+    ],
+    "VerusBench_MBPP_task_id_616": [
+        "MBPP-verified_task_7",
+        "VeriCoding_VJ0112_vericoded",
+        "DAFNY2VERUS-COLLECTION_23",
+        "VerusBench_MBPP_task_id_618",
+        "VerusBench_MBPP_task_id_261"
+    ],
+    "VerusBench_MBPP_task_id_145": [
+        "MBPP-verified_task_22",
+        "VerusBench_MBPP_task_id_588",
+        "MBPP-verified_task_9",
+        "DAFNY2VERUS-COLLECTION_10",
+        "VerusBench_MBPP_task_id_476"
+    ],
+    "VerusBench_Diffy_brs2": [
+        "VerusBench_Diffy_ms2",
+        "VerusBench_Diffy_brs1",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VerusBench_Diffy_s5lif": [
+        "VerusBench_Diffy_ms5",
+        "VerusBench_Diffy_s5if",
+        "VerusBench_Diffy_brs5",
+        "VerusBench_Diffy_s42if",
+        "VerusBench_Diffy_s1lif"
+    ],
+    "VerusBench_MBPP_task_id_447": [
+        "MBPP-verified_task_39",
+        "DAFNY2VERUS-COLLECTION_8",
+        "VerusBench_MBPP_task_id_8",
+        "VeriCoding_VJ0058_vericoded",
+        "MBPP-verified_task_12"
+    ],
+    "VerusBench_Misc_sum": [
+        "HumanEval-Verus_task_71",
+        "VerusBench_MBPP_task_id_798",
+        "MBPP-verified_task_43",
+        "DAFNY2VERUS-COLLECTION_3",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VerusBench_MBPP_task_id_290": [
+        "MBPP-verified_task_10",
+        "VerusBench_MBPP_task_id_95",
+        "VeriCoding_VV0038_vericoded",
+        "VeriCoding_VV0039_vericoded",
+        "MBPP-verified_task_28"
+    ],
+    "VerusBench_MBPP_task_id_170": [
+        "MBPP-verified_task_60",
+        "VerusBench_MBPP_task_id_798",
+        "MBPP-verified_task_43",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VerusBench_MBPP_task_id_728"
+    ],
+    "VerusBench_MBPP_task_id_610": [
+        "MBPP-verified_task_33",
+        "VeriCoding_VJ0111_vericoded",
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VD0378_vericoded",
+        "DAFNY2VERUS-COLLECTION_50"
+    ],
+    "VerusBench_MBPP_task_id_424": [
+        "MBPP-verified_task_5",
+        "VeriCoding_VJ0085_vericoded",
+        "VeriCoding_VD0716_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VerusBench_MBPP_task_id_18"
+    ],
+    "VerusBench_Diffy_brs4": [
+        "VerusBench_Diffy_ms4",
+        "VerusBench_Diffy_s4lif",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_res1o"
+    ],
+    "VerusBench_MBPP_task_id_578": [
+        "MBPP-verified_task_24",
+        "VeriCoding_VJ0105_vericoded",
+        "VerusBench_CloverBench_array_concat_strong",
+        "DAFNY2VERUS-COLLECTION_67",
+        "VeriCoding_VD0045_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_94": [
+        "MBPP-verified_task_31",
+        "VeriCoding_VD0662_vericoded",
+        "VerusBench_MBPP_task_id_755",
+        "MBPP-verified_task_63",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "VerusBench_MBPP_task_id_262": [
+        "MBPP-verified_task_41",
+        "VeriCoding_VJ0077_vericoded",
+        "VeriCoding_VD0149_vericoded",
+        "VerusBench_MBPP_task_id_586",
+        "VeriCoding_VJ0107_vericoded"
+    ],
+    "VerusBench_Diffy_condn": [
+        "VerusBench_Diffy_condm",
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Misc_map",
+        "VeriCoding_VJ0051_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_602": [
+        "MBPP-verified_task_21",
+        "VeriCoding_VH0057_vericoded",
+        "DAFNY2VERUS-COLLECTION_79",
+        "VerusBench_MBPP_task_id_741",
+        "DAFNY2VERUS-COLLECTION_45"
+    ],
+    "VerusBench_MBPP_task_id_807": [
+        "MBPP-verified_task_59",
+        "VeriCoding_VV0129_vericoded",
+        "VeriCoding_VD0807_vericoded",
+        "VerusBench_MBPP_task_id_554",
+        "MBPP-verified_task_37"
+    ],
+    "VerusBench_Diffy_s32if": [
+        "VerusBench_Diffy_s4lif",
+        "VerusBench_Diffy_s22if",
+        "VerusBench_Diffy_s3lif",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_s42if"
+    ],
+    "VerusBench_MBPP_task_id_69": [
+        "MBPP-verified_task_45",
+        "VerusBench_MBPP_task_id_576",
+        "MBPP-verified_task_72",
+        "VeriCoding_VJ0104_vericoded",
+        "VerusBench_MBPP_task_id_431"
+    ],
+    "VerusBench_MBPP_task_id_618": [
+        "VerusBench_MBPP_task_id_261",
+        "MBPP-verified_task_62",
+        "VeriCoding_VJ0113_vericoded",
+        "MBPP-verified_task_30",
+        "VerusBench_MBPP_task_id_616"
+    ],
+    "VerusBench_Diffy_res2o": [
+        "VerusBench_Diffy_res2",
+        "VerusBench_Diffy_res1",
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina3"
+    ],
+    "VerusBench_MBPP_task_id_261": [
+        "VerusBench_MBPP_task_id_618",
+        "MBPP-verified_task_30",
+        "MBPP-verified_task_62",
+        "VeriCoding_VJ0113_vericoded",
+        "VerusBench_MBPP_task_id_616"
+    ],
+    "VerusBench_MBPP_task_id_743": [
+        "MBPP-verified_task_57",
+        "VeriCoding_VJ0121_vericoded",
+        "DAFNY2VERUS-COLLECTION_104",
+        "VeriCoding_VD0082_vericoded",
+        "VerusBench_MBPP_task_id_644"
+    ],
+    "VerusBench_MBPP_task_id_554": [
+        "MBPP-verified_task_37",
+        "VerusBench_MBPP_task_id_807",
+        "VerusBench_MBPP_task_id_426",
+        "MBPP-verified_task_59",
+        "VerusBench_MBPP_task_id_629"
+    ],
+    "VerusBench_CloverBench_array_product_strong": [
+        "VerusBench_MBPP_task_id_445",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VJ0090_vericoded",
+        "MBPP-verified_task_25",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_476": [
+        "MBPP-verified_task_47",
+        "VerusBench_MBPP_task_id_588",
+        "VeriCoding_VV0155_vericoded",
+        "MBPP-verified_task_9",
+        "VeriCoding_VD0072_vericoded"
+    ],
+    "VerusBench_Diffy_condg": [
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_s3lif"
+    ],
+    "VerusBench_Diffy_s12if": [
+        "VerusBench_Diffy_s22if",
+        "VerusBench_Diffy_s2lif",
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_s1if"
+    ],
+    "VerusBench_CloverBench_cal_div": [
+        "VeriCoding_VH0036_vericoded",
+        "VeriCoding_VV0083_vericoded",
+        "VeriCoding_VD0431_vericoded",
+        "HumanEval-Verus_task_32",
+        "DAFNY2VERUS-COLLECTION_202"
+    ],
+    "VerusBench_MBPP_task_id_251": [
+        "MBPP-verified_task_64",
+        "VeriCoding_VJ0075_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0044_vericoded",
+        "DAFNY2VERUS-COLLECTION_70"
+    ],
+    "VerusBench_MBPP_task_id_629": [
+        "MBPP-verified_task_23",
+        "VerusBench_MBPP_task_id_554",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_37",
+        "MBPP-verified_task_35"
+    ],
+    "VerusBench_MBPP_task_id_624": [
+        "MBPP-verified_task_69",
+        "VeriCoding_VJ0114_vericoded",
+        "VerusBench_MBPP_task_id_477",
+        "MBPP-verified_task_49",
+        "VerusBench_MBPP_task_id_557"
+    ],
+    "VerusBench_Misc_choose_odd": [
+        "VerusBench_Misc_arg_free",
+        "VerusBench_MBPP_task_id_807",
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VV0129_vericoded",
+        "VeriCoding_VV0124_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_133": [
+        "MBPP-verified_task_40",
+        "VerusBench_MBPP_task_id_798",
+        "VerusBench_MBPP_task_id_436",
+        "MBPP-verified_task_43",
+        "MBPP-verified_task_36"
+    ],
+    "VerusBench_Misc_fib": [
+        "VeriCoding_VJ0016_vericoded",
+        "HumanEval-Verus_task_63",
+        "HumanEval-Verus_task_65",
+        "HumanEval-Verus_task_76",
+        "VeriCoding_VT0029_vericoded"
+    ],
+    "VerusBench_Misc_max_index": [
+        "VeriCoding_VJ0023_vericoded",
+        "VeriCoding_VD0151_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_6"
+    ],
+    "VerusBench_Diffy_ms2": [
+        "VerusBench_Diffy_ms1",
+        "VerusBench_Diffy_brs1",
+        "VerusBench_Diffy_brs2",
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VerusBench_MBPP_task_id_474": [
+        "VeriCoding_VJ0096_vericoded",
+        "MBPP-verified_task_61",
+        "VeriCoding_VJ0159_vericoded",
+        "VerusBench_MBPP_task_id_230",
+        "VerusBench_MBPP_task_id_18"
+    ],
+    "VerusBench_CloverBench_linear_search2": [
+        "VeriCoding_VV0148_vericoded",
+        "DAFNY2VERUS-COLLECTION_9",
+        "VeriCoding_VJ0021_vericoded",
+        "VerusBench_Misc_linearsearch",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VerusBench_MBPP_task_id_804": [
+        "MBPP-verified_task_46",
+        "VeriCoding_VJ0129_vericoded",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35",
+        "VerusBench_MBPP_task_id_629"
+    ],
+    "VerusBench_MBPP_task_id_2": [
+        "MBPP-verified_task_76",
+        "VeriCoding_VJ0087_vericoded",
+        "VerusBench_MBPP_task_id_431",
+        "MBPP-verified_task_19",
+        "VerusBench_MBPP_task_id_249"
+    ],
+    "VerusBench_Diffy_sina1": [
+        "VerusBench_Diffy_sina2",
+        "VerusBench_Diffy_s1lif",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_condg",
+        "VerusBench_Diffy_sina4"
+    ],
+    "VerusBench_Diffy_res1": [
+        "VerusBench_Diffy_sina5",
+        "VerusBench_Diffy_sina3",
+        "VerusBench_Diffy_res1o",
+        "VerusBench_Diffy_sina4",
+        "VerusBench_Diffy_res2"
+    ],
+    "VerusBench_MBPP_task_id_567": [
+        "MBPP-verified_task_58",
+        "VeriCoding_VJ0101_vericoded",
+        "VeriCoding_VD0744_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VerusBench_MBPP_task_id_18": [
+        "MBPP-verified_task_52",
+        "VerusBench_MBPP_task_id_474",
+        "VeriCoding_VH0057_vericoded",
+        "MBPP-verified_task_61",
+        "VeriCoding_VJ0096_vericoded"
+    ],
+    "VerusBench_MBPP_task_id_579": [
+        "MBPP-verified_task_32",
+        "VerusBench_MBPP_task_id_769",
+        "MBPP-verified_task_67",
+        "VerusBench_MBPP_task_id_249",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "VerusBench_Diffy_s4if": [
+        "VerusBench_Diffy_s4lif",
+        "VerusBench_Diffy_brs4",
+        "VerusBench_Diffy_s1if",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Diffy_s32if"
+    ],
+    "VerusBench_MBPP_task_id_240": [
+        "MBPP-verified_task_77",
+        "VeriCoding_VJ0073_vericoded",
+        "VeriCoding_VD0684_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded"
+    ],
+    "HumanEval-Verus_task_20": [
+        "VeriCoding_VJ0161_vericoded",
+        "VeriCoding_VH0092_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VJ0020_vericoded"
+    ],
+    "HumanEval-Verus_task_60": [
+        "VeriCoding_VD0578_vericoded",
+        "VeriCoding_VA0612_vericoded",
+        "MBPP-verified_task_52",
+        "VerusBench_MBPP_task_id_18",
+        "HumanEval-Verus_task_78"
+    ],
+    "HumanEval-Verus_task_74": [
+        "HumanEval-Verus_task_67",
+        "HumanEval-Verus_task_2",
+        "VeriCoding_VH0134_vericoded",
+        "VerusBench_MBPP_task_id_113",
+        "VeriCoding_VV0064_vericoded"
+    ],
+    "HumanEval-Verus_task_6": [
+        "HumanEval-Verus_task_4",
+        "HumanEval-Verus_task_8",
+        "VerusBench_MBPP_task_id_133",
+        "VeriCoding_VS0049_vericoded",
+        "VeriCoding_VJ0134_vericoded"
+    ],
+    "HumanEval-Verus_task_50": [
+        "VerusBench_MBPP_task_id_436",
+        "MBPP-verified_task_36",
+        "VeriCoding_VS0049_vericoded",
+        "DAFNY2VERUS-COLLECTION_186",
+        "VeriCoding_VD0589_vericoded"
+    ],
+    "HumanEval-Verus_task_54": [
+        "MBPP-verified_task_58",
+        "VerusBench_Misc_bubble",
+        "VeriCoding_VD0257_vericoded",
+        "VeriCoding_VJ0101_vericoded",
+        "VerusBench_MBPP_task_id_567"
+    ],
+    "HumanEval-Verus_task_15": [
+        "VeriCoding_VJ0148_vericoded",
+        "VeriCoding_VH0005_vericoded",
+        "VerusBench_MBPP_task_id_578",
+        "MBPP-verified_task_24",
+        "VeriCoding_VJ0105_vericoded"
+    ],
+    "HumanEval-Verus_task_44": [
+        "MBPP-verified_task_54",
+        "VerusBench_MBPP_task_id_572",
+        "VerusBench_Misc_deduplicate",
+        "VeriCoding_VV0062_vericoded",
+        "VeriCoding_VD0378_vericoded"
+    ],
+    "HumanEval-Verus_task_8": [
+        "HumanEval-Verus_task_4",
+        "HumanEval-Verus_task_6",
+        "VerusBench_MBPP_task_id_133",
+        "MBPP-verified_task_40",
+        "HumanEval-Verus_task_62"
+    ],
+    "HumanEval-Verus_task_75": [
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_MBPP_task_id_798",
+        "VerusBench_Diffy_s3if"
+    ],
+    "HumanEval-Verus_task_80": [
+        "VerusBench_CloverBench_is_prime",
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "HumanEval-Verus_task_76": [
+        "HumanEval-Verus_task_65",
+        "HumanEval-Verus_task_63",
+        "VeriCoding_VJ0016_vericoded",
+        "VerusBench_Misc_fib",
+        "HumanEval-Verus_task_71"
+    ],
+    "HumanEval-Verus_task_47": [
+        "VeriCoding_VD0045_vericoded",
+        "DAFNY2VERUS-COLLECTION_67",
+        "VerusBench_CloverBench_array_concat_strong",
+        "VeriCoding_VT0047_vericoded",
+        "VeriCoding_VT0190_vericoded"
+    ],
+    "HumanEval-Verus_task_4": [
+        "HumanEval-Verus_task_8",
+        "HumanEval-Verus_task_6",
+        "VerusBench_MBPP_task_id_133",
+        "MBPP-verified_task_40",
+        "VerusBench_Diffy_s3lif"
+    ],
+    "HumanEval-Verus_task_68": [
+        "VeriCoding_VJ0101_vericoded",
+        "VerusBench_MBPP_task_id_567",
+        "VeriCoding_VD0744_vericoded",
+        "MBPP-verified_task_58",
+        "VeriCoding_VV0090_vericoded"
+    ],
+    "HumanEval-Verus_task_58": [
+        "VeriCoding_VV0178_vericoded",
+        "VerusBench_Misc_tail_triangle",
+        "VeriCoding_VJ0134_vericoded",
+        "DAFNY2VERUS-COLLECTION_143",
+        "VeriCoding_VD0669_vericoded"
+    ],
+    "HumanEval-Verus_task_57": [
+        "VeriCoding_VJ0052_vericoded",
+        "VerusBench_MBPP_task_id_728",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VJ0022_vericoded",
+        "VeriCoding_VJ0053_vericoded"
+    ],
+    "HumanEval-Verus_task_21": [
+        "VeriCoding_VH0011_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VerusBench_MBPP_task_id_399",
+        "MBPP-verified_task_48",
+        "VeriCoding_VJ0082_vericoded"
+    ],
+    "HumanEval-Verus_task_71": [
+        "VerusBench_Misc_sum",
+        "HumanEval-Verus_task_63",
+        "VerusBench_MBPP_task_id_798",
+        "MBPP-verified_task_43",
+        "DAFNY2VERUS-COLLECTION_3"
+    ],
+    "HumanEval-Verus_task_22": [
+        "VeriCoding_VB0061_vericoded",
+        "VeriCoding_VA0590_vericoded",
+        "VerusBench_CloverBench_all_digits_strong",
+        "MBPP-verified_task_68",
+        "VeriCoding_VJ0124_vericoded"
+    ],
+    "HumanEval-Verus_task_2": [
+        "HumanEval-Verus_task_74",
+        "HumanEval-Verus_task_67",
+        "VeriCoding_VH0134_vericoded",
+        "VeriCoding_VT0639_vericoded",
+        "VeriCoding_VT0642_vericoded"
+    ],
+    "HumanEval-Verus_task_27": [
+        "VeriCoding_VV0151_vericoded",
+        "VeriCoding_VH0014_vericoded",
+        "VeriCoding_VH0057_vericoded",
+        "VeriCoding_VD0167_vericoded",
+        "VeriCoding_VJ0104_vericoded"
+    ],
+    "HumanEval-Verus_task_51": [
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded",
+        "VerusBench_CloverBench_is_prime",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "HumanEval-Verus_task_63": [
+        "HumanEval-Verus_task_65",
+        "HumanEval-Verus_task_76",
+        "VeriCoding_VJ0016_vericoded",
+        "VerusBench_Misc_fib",
+        "HumanEval-Verus_task_71"
+    ],
+    "HumanEval-Verus_task_65": [
+        "HumanEval-Verus_task_63",
+        "HumanEval-Verus_task_76",
+        "VeriCoding_VJ0016_vericoded",
+        "VerusBench_Misc_fib",
+        "HumanEval-Verus_task_71"
+    ],
+    "HumanEval-Verus_task_79": [
+        "MBPP-verified_task_26",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VJ0124_vericoded",
+        "MBPP-verified_task_68",
+        "VerusBench_MBPP_task_id_461"
+    ],
+    "HumanEval-Verus_task_62": [
+        "VeriCoding_VH0055_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VD0721_vericoded",
+        "HumanEval-Verus_task_8",
+        "VeriCoding_VV0090_vericoded"
+    ],
+    "HumanEval-Verus_task_9": [
+        "HumanEval-Verus_task_32",
+        "VeriCoding_VD0768_vericoded",
+        "HumanEval-Verus_task_6",
+        "VerusBench_CloverBench_cal_div",
+        "VeriCoding_VJ0134_vericoded"
+    ],
+    "HumanEval-Verus_task_81": [
+        "VeriCoding_VD0749_vericoded",
+        "HumanEval-Verus_task_71",
+        "HumanEval-Verus_task_36",
+        "HumanEval-Verus_task_63",
+        "HumanEval-Verus_task_65"
+    ],
+    "HumanEval-Verus_task_78": [
+        "VerusBench_MBPP_task_id_461",
+        "MBPP-verified_task_44",
+        "VeriCoding_VV0094_vericoded",
+        "HumanEval-Verus_task_60",
+        "VerusBench_MBPP_task_id_764"
+    ],
+    "HumanEval-Verus_task_36": [
+        "VerusBench_CloverBench_is_prime",
+        "HumanEval-Verus_task_69",
+        "HumanEval-Verus_task_32",
+        "HumanEval-Verus_task_51",
+        "VeriCoding_VH0021_vericoded"
+    ],
+    "HumanEval-Verus_task_59": [
+        "VeriCoding_VH0050_vericoded",
+        "VeriCoding_VH0136_vericoded",
+        "VerusBench_CloverBench_all_digits_strong",
+        "MBPP-verified_task_3",
+        "VerusBench_MBPP_task_id_113"
+    ],
+    "HumanEval-Verus_task_1": [
+        "VeriCoding_VD0719_vericoded",
+        "VeriCoding_VD0735_vericoded",
+        "VerusBench_MBPP_task_id_472",
+        "VeriCoding_VS0028_vericoded",
+        "VeriCoding_VH0055_vericoded"
+    ],
+    "HumanEval-Verus_task_69": [
+        "VerusBench_CloverBench_is_prime",
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "HumanEval-Verus_task_18": [
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_Diffy_s3if",
+        "VerusBench_Diffy_s2if",
+        "VerusBench_Diffy_s1if",
+        "VerusBench_MBPP_task_id_798"
+    ],
+    "HumanEval-Verus_task_67": [
+        "HumanEval-Verus_task_74",
+        "HumanEval-Verus_task_2",
+        "VerusBench_MBPP_task_id_113",
+        "VerusBench_MBPP_task_id_454",
+        "VeriCoding_VH0134_vericoded"
+    ],
+    "HumanEval-Verus_task_46": [
+        "VeriCoding_VH0025_vericoded",
+        "MBPP-verified_task_27",
+        "VerusBench_MBPP_task_id_557",
+        "VeriCoding_VJ0100_vericoded",
+        "VeriCoding_VD0741_vericoded"
+    ],
+    "HumanEval-Verus_task_32": [
+        "VeriCoding_VH0021_vericoded",
+        "VeriCoding_VD0431_vericoded",
+        "HumanEval-Verus_task_69",
+        "VeriCoding_VD0265_vericoded",
+        "HumanEval-Verus_task_36"
+    ],
+    "DAFNY2VERUS-COLLECTION_22": [
+        "VeriCoding_VV0090_vericoded",
+        "VeriCoding_VD0721_vericoded",
+        "MBPP-verified_task_1",
+        "VeriCoding_VJ0088_vericoded",
+        "VerusBench_MBPP_task_id_433"
+    ],
+    "DAFNY2VERUS-COLLECTION_91": [
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_44",
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VJ0020_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_13": [
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VJ0117_vericoded",
+        "VerusBench_MBPP_task_id_728",
+        "DAFNY2VERUS-COLLECTION_26",
+        "MBPP-verified_task_17"
+    ],
+    "DAFNY2VERUS-COLLECTION_90": [
+        "VeriCoding_VD0732_vericoded",
+        "MBPP-verified_task_51",
+        "VerusBench_MBPP_task_id_460",
+        "VerusBench_MBPP_task_id_431",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_36": [
+        "DAFNY2VERUS-COLLECTION_76",
+        "DAFNY2VERUS-COLLECTION_41",
+        "DAFNY2VERUS-COLLECTION_82",
+        "DAFNY2VERUS-COLLECTION_66",
+        "VeriCoding_VV0155_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_35": [
+        "DAFNY2VERUS-COLLECTION_38",
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VD0071_vericoded",
+        "DAFNY2VERUS-COLLECTION_14",
+        "DAFNY2VERUS-COLLECTION_91"
+    ],
+    "DAFNY2VERUS-COLLECTION_104": [
+        "VeriCoding_VD0082_vericoded",
+        "MBPP-verified_task_57",
+        "VeriCoding_VJ0121_vericoded",
+        "VerusBench_MBPP_task_id_743",
+        "VeriCoding_VD0539_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_111": [
+        "VeriCoding_VV0089_vericoded",
+        "MBPP-verified_task_19",
+        "VerusBench_MBPP_task_id_431",
+        "VeriCoding_VJ0087_vericoded",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "DAFNY2VERUS-COLLECTION_100": [
+        "VeriCoding_VD0050_vericoded",
+        "VeriCoding_VD0561_vericoded",
+        "VerusBench_CloverBench_binary_search",
+        "VeriCoding_VJ0142_vericoded",
+        "VeriCoding_VJ0001_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_67": [
+        "VeriCoding_VD0045_vericoded",
+        "VerusBench_CloverBench_array_concat_strong",
+        "VeriCoding_VT0047_vericoded",
+        "DAFNY2VERUS-COLLECTION_70",
+        "HumanEval-Verus_task_47"
+    ],
+    "DAFNY2VERUS-COLLECTION_21": [
+        "VeriCoding_VD0754_vericoded",
+        "DAFNY2VERUS-COLLECTION_18",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VeriCoding_VT0029_vericoded",
+        "VeriCoding_VD0012_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_18": [
+        "VeriCoding_VD0580_vericoded",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0044_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0754_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_82": [
+        "VeriCoding_VD0454_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "DAFNY2VERUS-COLLECTION_36",
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VV0155_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_26": [
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VJ0117_vericoded",
+        "VerusBench_MBPP_task_id_728",
+        "MBPP-verified_task_17",
+        "MBPP-verified_task_43"
+    ],
+    "DAFNY2VERUS-COLLECTION_41": [
+        "VeriCoding_VV0082_vericoded",
+        "VerusBench_MBPP_task_id_62",
+        "MBPP-verified_task_29",
+        "DAFNY2VERUS-COLLECTION_36",
+        "VeriCoding_VJ0060_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_202": [
+        "DAFNY2VERUS-COLLECTION_3",
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_Misc_sum",
+        "VerusBench_Diffy_condm"
+    ],
+    "DAFNY2VERUS-COLLECTION_11": [
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_44",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_91"
+    ],
+    "DAFNY2VERUS-COLLECTION_50": [
+        "VeriCoding_VV0162_vericoded",
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VJ0111_vericoded",
+        "MBPP-verified_task_33",
+        "VerusBench_MBPP_task_id_610"
+    ],
+    "DAFNY2VERUS-COLLECTION_186": [
+        "VeriCoding_VD0589_vericoded",
+        "VerusBench_MBPP_task_id_436",
+        "DAFNY2VERUS-COLLECTION_87",
+        "DAFNY2VERUS-COLLECTION_89",
+        "MBPP-verified_task_36"
+    ],
+    "DAFNY2VERUS-COLLECTION_58": [
+        "VeriCoding_VD0287_vericoded",
+        "VeriCoding_VD0588_vericoded",
+        "DAFNY2VERUS-COLLECTION_53",
+        "DAFNY2VERUS-COLLECTION_42",
+        "VeriCoding_VV0064_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_14": [
+        "DAFNY2VERUS-COLLECTION_117",
+        "DAFNY2VERUS-COLLECTION_91",
+        "DAFNY2VERUS-COLLECTION_38",
+        "DAFNY2VERUS-COLLECTION_11",
+        "VeriCoding_VS0033_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_10": [
+        "MBPP-verified_task_22",
+        "VerusBench_MBPP_task_id_145",
+        "VerusBench_MBPP_task_id_588",
+        "MBPP-verified_task_9",
+        "DAFNY2VERUS-COLLECTION_14"
+    ],
+    "DAFNY2VERUS-COLLECTION_44": [
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_11",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_91"
+    ],
+    "DAFNY2VERUS-COLLECTION_38": [
+        "VeriCoding_VD0071_vericoded",
+        "VeriCoding_VV0154_vericoded",
+        "DAFNY2VERUS-COLLECTION_35",
+        "DAFNY2VERUS-COLLECTION_14",
+        "DAFNY2VERUS-COLLECTION_117"
+    ],
+    "DAFNY2VERUS-COLLECTION_6": [
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_44",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_91"
+    ],
+    "DAFNY2VERUS-COLLECTION_222": [
+        "VeriCoding_VD0081_vericoded",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_19": [
+        "MBPP-verified_task_20",
+        "VerusBench_MBPP_task_id_760",
+        "VeriCoding_VD0790_vericoded",
+        "VeriCoding_VJ0123_vericoded",
+        "VeriCoding_VD0700_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_117": [
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VJ0020_vericoded",
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VJ0023_vericoded",
+        "VerusBench_Misc_findmax"
+    ],
+    "DAFNY2VERUS-COLLECTION_53": [
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VD0287_vericoded",
+        "DAFNY2VERUS-COLLECTION_42",
+        "VeriCoding_VD0588_vericoded",
+        "VeriCoding_VV0064_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_15": [
+        "VerusBench_MBPP_task_id_733",
+        "DAFNY2VERUS-COLLECTION_55",
+        "VerusBench_CloverBench_linear_search2",
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_36"
+    ],
+    "DAFNY2VERUS-COLLECTION_109": [
+        "VerusBench_MBPP_task_id_760",
+        "VerusBench_MBPP_task_id_809",
+        "VerusBench_MBPP_task_id_249",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_MBPP_task_id_414"
+    ],
+    "DAFNY2VERUS-COLLECTION_66": [
+        "VeriCoding_VD0072_vericoded",
+        "VeriCoding_VV0155_vericoded",
+        "DAFNY2VERUS-COLLECTION_36",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VD0432_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_23": [
+        "VeriCoding_VJ0112_vericoded",
+        "MBPP-verified_task_7",
+        "VerusBench_MBPP_task_id_616",
+        "VerusBench_MBPP_task_id_618",
+        "MBPP-verified_task_62"
+    ],
+    "DAFNY2VERUS-COLLECTION_3": [
+        "VeriCoding_VD0665_vericoded",
+        "VerusBench_Misc_sum",
+        "DAFNY2VERUS-COLLECTION_202",
+        "MBPP-verified_task_70",
+        "VerusBench_MBPP_task_id_105"
+    ],
+    "DAFNY2VERUS-COLLECTION_98": [
+        "DAFNY2VERUS-COLLECTION_55",
+        "VerusBench_MBPP_task_id_733",
+        "VeriCoding_VV0148_vericoded",
+        "VeriCoding_VJ0021_vericoded",
+        "MBPP-verified_task_55"
+    ],
+    "DAFNY2VERUS-COLLECTION_87": [
+        "DAFNY2VERUS-COLLECTION_89",
+        "DAFNY2VERUS-COLLECTION_186",
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VS0049_vericoded",
+        "VeriCoding_VD0589_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_79": [
+        "VerusBench_MBPP_task_id_454",
+        "MBPP-verified_task_3",
+        "VeriCoding_VV0094_vericoded",
+        "VerusBench_MBPP_task_id_602",
+        "VeriCoding_VJ0092_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_143": [
+        "MBPP-verified_task_12",
+        "VerusBench_MBPP_task_id_8",
+        "VeriCoding_VH0078_vericoded",
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VJ0058_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_205": [
+        "VeriCoding_VD0079_vericoded",
+        "VeriCoding_VV0164_vericoded",
+        "VeriCoding_VD0138_vericoded",
+        "DAFNY2VERUS-COLLECTION_186",
+        "VeriCoding_VD0589_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_16": [
+        "VeriCoding_VJ0058_vericoded",
+        "MBPP-verified_task_12",
+        "VerusBench_MBPP_task_id_8",
+        "DAFNY2VERUS-COLLECTION_8",
+        "VerusBench_MBPP_task_id_447"
+    ],
+    "DAFNY2VERUS-COLLECTION_55": [
+        "DAFNY2VERUS-COLLECTION_9",
+        "VeriCoding_VV0148_vericoded",
+        "VerusBench_CloverBench_linear_search2",
+        "DAFNY2VERUS-COLLECTION_98",
+        "MBPP-verified_task_55"
+    ],
+    "DAFNY2VERUS-COLLECTION_9": [
+        "VeriCoding_VV0148_vericoded",
+        "VerusBench_CloverBench_linear_search2",
+        "VeriCoding_VJ0021_vericoded",
+        "VerusBench_Misc_linearsearch",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "DAFNY2VERUS-COLLECTION_8": [
+        "MBPP-verified_task_39",
+        "VerusBench_MBPP_task_id_447",
+        "DAFNY2VERUS-COLLECTION_16",
+        "VeriCoding_VJ0058_vericoded",
+        "MBPP-verified_task_12"
+    ],
+    "DAFNY2VERUS-COLLECTION_54": [
+        "DAFNY2VERUS-COLLECTION_14",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VS0033_vericoded",
+        "DAFNY2VERUS-COLLECTION_35",
+        "DAFNY2VERUS-COLLECTION_38"
+    ],
+    "DAFNY2VERUS-COLLECTION_28": [
+        "VerusBench_MBPP_task_id_113",
+        "MBPP-verified_task_68",
+        "VeriCoding_VJ0066_vericoded",
+        "VerusBench_CloverBench_all_digits_strong",
+        "VerusBench_MBPP_task_id_764"
+    ],
+    "DAFNY2VERUS-COLLECTION_2": [
+        "DAFNY2VERUS-COLLECTION_3",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VerusBench_Misc_sum",
+        "DAFNY2VERUS-COLLECTION_202",
+        "VeriCoding_VV0039_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_45": [
+        "VerusBench_MBPP_task_id_741",
+        "MBPP-verified_task_53",
+        "VeriCoding_VJ0120_vericoded",
+        "VeriCoding_VH0057_vericoded",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "DAFNY2VERUS-COLLECTION_220": [
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VD0081_vericoded",
+        "VeriCoding_VD0267_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VD0539_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_1": [
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VV0154_vericoded",
+        "DAFNY2VERUS-COLLECTION_14"
+    ],
+    "DAFNY2VERUS-COLLECTION_70": [
+        "DAFNY2VERUS-COLLECTION_18",
+        "VeriCoding_VD0044_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0580_vericoded",
+        "DAFNY2VERUS-COLLECTION_67"
+    ],
+    "DAFNY2VERUS-COLLECTION_42": [
+        "VeriCoding_VD0287_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VD0588_vericoded",
+        "DAFNY2VERUS-COLLECTION_53",
+        "VeriCoding_VV0064_vericoded"
+    ],
+    "DAFNY2VERUS-COLLECTION_76": [
+        "VeriCoding_VV0155_vericoded",
+        "VeriCoding_VD0072_vericoded",
+        "DAFNY2VERUS-COLLECTION_36",
+        "VeriCoding_VD0454_vericoded",
+        "DAFNY2VERUS-COLLECTION_82"
+    ],
+    "DAFNY2VERUS-COLLECTION_89": [
+        "DAFNY2VERUS-COLLECTION_87",
+        "VeriCoding_VD0589_vericoded",
+        "DAFNY2VERUS-COLLECTION_186",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VV0165_vericoded"
+    ],
+    "VeriCoding_VD0045_vericoded": [
+        "DAFNY2VERUS-COLLECTION_67",
+        "VerusBench_CloverBench_array_concat_strong",
+        "VeriCoding_VT0047_vericoded",
+        "HumanEval-Verus_task_47",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VJ0020_vericoded": [
+        "VerusBench_Misc_findmax",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_117"
+    ],
+    "VeriCoding_VT0006_vericoded": [
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0235_vericoded",
+        "VeriCoding_VS0008_vericoded"
+    ],
+    "VeriCoding_VD0367_vericoded": [
+        "VeriCoding_VD0588_vericoded",
+        "VeriCoding_VD0287_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VV0064_vericoded",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "VeriCoding_VS0010_vericoded": [
+        "VeriCoding_VT0293_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0335_vericoded",
+        "VeriCoding_VS0013_vericoded"
+    ],
+    "VeriCoding_VD0676_vericoded": [
+        "VerusBench_MBPP_task_id_161",
+        "MBPP-verified_task_75",
+        "VerusBench_MBPP_task_id_769",
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_67"
+    ],
+    "VeriCoding_VA0523_vericoded": [
+        "VeriCoding_VA0532_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0475_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0070_vericoded"
+    ],
+    "VeriCoding_VD0378_vericoded": [
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VJ0111_vericoded",
+        "VerusBench_MBPP_task_id_610",
+        "MBPP-verified_task_33",
+        "VerusBench_Misc_deduplicate"
+    ],
+    "VeriCoding_VD0072_vericoded": [
+        "VeriCoding_VV0155_vericoded",
+        "DAFNY2VERUS-COLLECTION_66",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0454_vericoded"
+    ],
+    "VeriCoding_VT0541_vericoded": [
+        "VeriCoding_VT0548_vericoded",
+        "VeriCoding_VT0540_vericoded",
+        "VeriCoding_VT0546_vericoded",
+        "VeriCoding_VT0545_vericoded",
+        "VeriCoding_VJ0014_vericoded"
+    ],
+    "VeriCoding_VT0057_vericoded": [
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VD0577_vericoded",
+        "VeriCoding_VT0037_vericoded"
+    ],
+    "VeriCoding_VT0567_vericoded": [
+        "VeriCoding_VT0590_vericoded",
+        "VeriCoding_VT0165_vericoded",
+        "VeriCoding_VT0556_vericoded",
+        "VeriCoding_VT0568_vericoded",
+        "VeriCoding_VT0586_vericoded"
+    ],
+    "VeriCoding_VJ0085_vericoded": [
+        "VeriCoding_VD0716_vericoded",
+        "MBPP-verified_task_5",
+        "VerusBench_MBPP_task_id_424",
+        "VeriCoding_VD0588_vericoded",
+        "VeriCoding_VD0287_vericoded"
+    ],
+    "VeriCoding_VV0129_vericoded": [
+        "VerusBench_MBPP_task_id_807",
+        "MBPP-verified_task_59",
+        "VeriCoding_VD0807_vericoded",
+        "VeriCoding_VD0797_vericoded",
+        "VerusBench_Misc_choose_odd"
+    ],
+    "VeriCoding_VA0279_vericoded": [
+        "VeriCoding_VA0083_vericoded",
+        "VeriCoding_VA0429_vericoded",
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0350_vericoded",
+        "VerusBench_Diffy_s42if"
+    ],
+    "VeriCoding_VT0283_vericoded": [
+        "VeriCoding_VT0284_vericoded",
+        "VeriCoding_VT0287_vericoded",
+        "VeriCoding_VT0357_vericoded",
+        "VeriCoding_VA0045_vericoded",
+        "VeriCoding_VT0376_vericoded"
+    ],
+    "VeriCoding_VS0018_vericoded": [
+        "VeriCoding_VS0037_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VS0023_vericoded",
+        "VeriCoding_VS0032_vericoded",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VeriCoding_VD0561_vericoded": [
+        "VeriCoding_VD0050_vericoded",
+        "DAFNY2VERUS-COLLECTION_100",
+        "VerusBench_CloverBench_binary_search",
+        "VeriCoding_VJ0142_vericoded",
+        "VeriCoding_VJ0001_vericoded"
+    ],
+    "VeriCoding_VA0409_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0085_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0589_vericoded"
+    ],
+    "VeriCoding_VV0136_vericoded": [
+        "VeriCoding_VD0056_vericoded",
+        "VeriCoding_VT0007_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VS0013_vericoded",
+        "VeriCoding_VT0048_vericoded"
+    ],
+    "VeriCoding_VH0134_vericoded": [
+        "VeriCoding_VV0090_vericoded",
+        "VerusBench_MBPP_task_id_809",
+        "VerusBench_MBPP_task_id_808",
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_MBPP_task_id_433"
+    ],
+    "VeriCoding_VT0044_vericoded": [
+        "VeriCoding_VT0043_vericoded",
+        "VeriCoding_VS0008_vericoded",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_MBPP_task_id_445",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VJ0153_vericoded": [
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VD0071_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "VeriCoding_VD0151_vericoded",
+        "DAFNY2VERUS-COLLECTION_38"
+    ],
+    "VeriCoding_VT0535_vericoded": [
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "VerusBench_MBPP_task_id_476"
+    ],
+    "VeriCoding_VJ0073_vericoded": [
+        "MBPP-verified_task_77",
+        "VerusBench_MBPP_task_id_240",
+        "VeriCoding_VD0684_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded"
+    ],
+    "VeriCoding_VJ0126_vericoded": [
+        "MBPP-verified_task_6",
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VV0124_vericoded",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35"
+    ],
+    "VeriCoding_VA0475_vericoded": [
+        "VeriCoding_VA0523_vericoded",
+        "VeriCoding_VA0057_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0070_vericoded"
+    ],
+    "VeriCoding_VV0175_vericoded": [
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VD0257_vericoded",
+        "VeriCoding_VD0085_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded"
+    ],
+    "VeriCoding_VJ0121_vericoded": [
+        "MBPP-verified_task_57",
+        "VerusBench_MBPP_task_id_743",
+        "VeriCoding_VD0082_vericoded",
+        "DAFNY2VERUS-COLLECTION_104",
+        "VerusBench_MBPP_task_id_644"
+    ],
+    "VeriCoding_VD0256_vericoded": [
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VS0033_vericoded",
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VT0586_vericoded"
+    ],
+    "VeriCoding_VA0556_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0422_vericoded",
+        "VeriCoding_VA0625_vericoded",
+        "VeriCoding_VH0102_vericoded"
+    ],
+    "VeriCoding_VJ0159_vericoded": [
+        "VeriCoding_VJ0096_vericoded",
+        "MBPP-verified_task_61",
+        "VerusBench_MBPP_task_id_474",
+        "MBPP-verified_task_74",
+        "VerusBench_MBPP_task_id_230"
+    ],
+    "VeriCoding_VJ0112_vericoded": [
+        "MBPP-verified_task_7",
+        "VerusBench_MBPP_task_id_616",
+        "DAFNY2VERUS-COLLECTION_23",
+        "VerusBench_MBPP_task_id_618",
+        "VerusBench_MBPP_task_id_261"
+    ],
+    "VeriCoding_VJ0092_vericoded": [
+        "MBPP-verified_task_3",
+        "VeriCoding_VV0094_vericoded",
+        "VerusBench_MBPP_task_id_454",
+        "VeriCoding_VH0050_vericoded",
+        "VeriCoding_VH0136_vericoded"
+    ],
+    "VeriCoding_VT0130_vericoded": [
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0125_vericoded"
+    ],
+    "VeriCoding_VV0090_vericoded": [
+        "VeriCoding_VD0721_vericoded",
+        "DAFNY2VERUS-COLLECTION_22",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VJ0088_vericoded",
+        "MBPP-verified_task_1"
+    ],
+    "VeriCoding_VA0673_vericoded": [
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VA0230_vericoded",
+        "VeriCoding_VA0018_vericoded",
+        "VeriCoding_VD0729_vericoded",
+        "VeriCoding_VA0575_vericoded"
+    ],
+    "VeriCoding_VT0036_vericoded": [
+        "VeriCoding_VT0030_vericoded",
+        "VeriCoding_VT0010_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VB0061_vericoded",
+        "VeriCoding_VJ0014_vericoded"
+    ],
+    "VeriCoding_VJ0023_vericoded": [
+        "VerusBench_Misc_max_index",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_11"
+    ],
+    "VeriCoding_VA0569_vericoded": [
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0065_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0129_vericoded",
+        "VeriCoding_VA0620_vericoded"
+    ],
+    "VeriCoding_VV0155_vericoded": [
+        "VeriCoding_VD0072_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "DAFNY2VERUS-COLLECTION_66",
+        "VeriCoding_VD0432_vericoded",
+        "DAFNY2VERUS-COLLECTION_36"
+    ],
+    "VeriCoding_VS0032_vericoded": [
+        "VeriCoding_VS0031_vericoded",
+        "VeriCoding_VS0023_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VeriCoding_VD0079_vericoded": [
+        "DAFNY2VERUS-COLLECTION_205",
+        "VeriCoding_VV0164_vericoded",
+        "VeriCoding_VD0138_vericoded",
+        "VeriCoding_VD0589_vericoded",
+        "VerusBench_Diffy_condn"
+    ],
+    "VeriCoding_VT0593_vericoded": [
+        "VeriCoding_VT0568_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0590_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "VeriCoding_VA0570_vericoded": [
+        "VeriCoding_VA0151_vericoded",
+        "VeriCoding_VA0669_vericoded",
+        "VeriCoding_VA0361_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0186_vericoded"
+    ],
+    "VeriCoding_VT0497_vericoded": [
+        "VeriCoding_VT0522_vericoded",
+        "VeriCoding_VT0420_vericoded",
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_MBPP_task_id_445",
+        "MBPP-verified_task_25"
+    ],
+    "VeriCoding_VT0477_vericoded": [
+        "VeriCoding_VT0476_vericoded",
+        "VeriCoding_VT0469_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VeriCoding_VT0010_vericoded"
+    ],
+    "VeriCoding_VA0041_vericoded": [
+        "VeriCoding_VA0612_vericoded",
+        "VeriCoding_VA0550_vericoded",
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0306_vericoded",
+        "VeriCoding_VA0129_vericoded"
+    ],
+    "VeriCoding_VD0797_vericoded": [
+        "VeriCoding_VD0807_vericoded",
+        "VerusBench_MBPP_task_id_807",
+        "VeriCoding_VV0129_vericoded",
+        "MBPP-verified_task_59",
+        "VeriCoding_VD0799_vericoded"
+    ],
+    "VeriCoding_VD0787_vericoded": [
+        "VeriCoding_VV0090_vericoded",
+        "VerusBench_MBPP_task_id_567",
+        "VeriCoding_VD0721_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VJ0101_vericoded"
+    ],
+    "VeriCoding_VA0339_vericoded": [
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0653_vericoded",
+        "VeriCoding_VA0151_vericoded",
+        "VeriCoding_VA0569_vericoded"
+    ],
+    "VeriCoding_VT0125_vericoded": [
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0118_vericoded"
+    ],
+    "VeriCoding_VD0266_vericoded": [
+        "VeriCoding_VD0151_vericoded",
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_44",
+        "VeriCoding_VJ0020_vericoded"
+    ],
+    "VeriCoding_VH0082_vericoded": [
+        "VeriCoding_VH0057_vericoded",
+        "DAFNY2VERUS-COLLECTION_45",
+        "VeriCoding_VJ0120_vericoded",
+        "MBPP-verified_task_53",
+        "HumanEval-Verus_task_59"
+    ],
+    "VeriCoding_VD0056_vericoded": [
+        "VeriCoding_VV0136_vericoded",
+        "VeriCoding_VT0007_vericoded",
+        "VeriCoding_VS0013_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VT0048_vericoded"
+    ],
+    "VeriCoding_VA0173_vericoded": [
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VH0086_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0229_vericoded",
+        "VeriCoding_VA0211_vericoded"
+    ],
+    "VeriCoding_VJ0066_vericoded": [
+        "MBPP-verified_task_68",
+        "VerusBench_MBPP_task_id_113",
+        "VerusBench_CloverBench_all_digits_strong",
+        "VeriCoding_VJ0124_vericoded",
+        "VerusBench_MBPP_task_id_764"
+    ],
+    "VeriCoding_VA0042_vericoded": [
+        "VeriCoding_VA0620_vericoded",
+        "VeriCoding_VA0665_vericoded",
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0606_vericoded"
+    ],
+    "VeriCoding_VT0134_vericoded": [
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0125_vericoded"
+    ],
+    "VeriCoding_VD0665_vericoded": [
+        "MBPP-verified_task_70",
+        "VeriCoding_VJ0065_vericoded",
+        "VerusBench_MBPP_task_id_105",
+        "DAFNY2VERUS-COLLECTION_3",
+        "VerusBench_MBPP_task_id_808"
+    ],
+    "VeriCoding_VA0350_vericoded": [
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0523_vericoded"
+    ],
+    "VeriCoding_VH0052_vericoded": [
+        "VeriCoding_VH0053_vericoded",
+        "VeriCoding_VH0091_vericoded",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VH0040_vericoded",
+        "VeriCoding_VH0095_vericoded"
+    ],
+    "VeriCoding_VS0037_vericoded": [
+        "VeriCoding_VS0018_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VS0023_vericoded",
+        "VeriCoding_VT0280_vericoded",
+        "VeriCoding_VS0032_vericoded"
+    ],
+    "VeriCoding_VD0897_vericoded": [
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0844_vericoded",
+        "VeriCoding_VD0275_vericoded",
+        "DAFNY2VERUS-COLLECTION_41",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "VeriCoding_VT0048_vericoded": [
+        "VeriCoding_VV0136_vericoded",
+        "VeriCoding_VT0187_vericoded",
+        "VeriCoding_VT0007_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VD0056_vericoded"
+    ],
+    "VeriCoding_VD0719_vericoded": [
+        "VeriCoding_VJ0087_vericoded",
+        "DAFNY2VERUS-COLLECTION_111",
+        "VeriCoding_VV0089_vericoded",
+        "VerusBench_MBPP_task_id_431",
+        "MBPP-verified_task_19"
+    ],
+    "VeriCoding_VT0556_vericoded": [
+        "VeriCoding_VT0165_vericoded",
+        "VeriCoding_VT0567_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0575_vericoded"
+    ],
+    "VeriCoding_VJ0080_vericoded": [
+        "MBPP-verified_task_16",
+        "VerusBench_MBPP_task_id_284",
+        "VeriCoding_VD0700_vericoded",
+        "VeriCoding_VV0089_vericoded",
+        "DAFNY2VERUS-COLLECTION_111"
+    ],
+    "VeriCoding_VA0233_vericoded": [
+        "VeriCoding_VA0136_vericoded",
+        "VeriCoding_VA0399_vericoded",
+        "VeriCoding_VA0589_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0556_vericoded"
+    ],
+    "VeriCoding_VD0684_vericoded": [
+        "VeriCoding_VJ0073_vericoded",
+        "VerusBench_MBPP_task_id_240",
+        "MBPP-verified_task_77",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0044_vericoded"
+    ],
+    "VeriCoding_VA0264_vericoded": [
+        "VeriCoding_VA0534_vericoded",
+        "VeriCoding_VA0042_vericoded",
+        "VeriCoding_VA0475_vericoded",
+        "VeriCoding_VA0070_vericoded",
+        "VeriCoding_VA0057_vericoded"
+    ],
+    "VeriCoding_VA0493_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0347_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0533_vericoded"
+    ],
+    "VeriCoding_VV0144_vericoded": [
+        "VeriCoding_VD0908_vericoded",
+        "VeriCoding_VJ0159_vericoded",
+        "VeriCoding_VJ0096_vericoded",
+        "VeriCoding_VH0005_vericoded",
+        "MBPP-verified_task_61"
+    ],
+    "VeriCoding_VT0010_vericoded": [
+        "VeriCoding_VT0036_vericoded",
+        "VeriCoding_VT0029_vericoded",
+        "VeriCoding_VT0071_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VJ0052_vericoded"
+    ],
+    "VeriCoding_VT0658_vericoded": [
+        "VeriCoding_VT0278_vericoded",
+        "VeriCoding_VH0094_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VD0669_vericoded",
+        "VeriCoding_VV0178_vericoded"
+    ],
+    "VeriCoding_VS0006_vericoded": [
+        "VeriCoding_VS0005_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VeriCoding_VT0278_vericoded",
+        "VerusBench_MBPP_task_id_399"
+    ],
+    "VeriCoding_VD0807_vericoded": [
+        "VeriCoding_VV0129_vericoded",
+        "VerusBench_MBPP_task_id_807",
+        "MBPP-verified_task_59",
+        "VeriCoding_VD0797_vericoded",
+        "VerusBench_MBPP_task_id_554"
+    ],
+    "VeriCoding_VT0639_vericoded": [
+        "VeriCoding_VT0642_vericoded",
+        "VeriCoding_VJ0107_vericoded",
+        "VerusBench_MBPP_task_id_262",
+        "VeriCoding_VD0149_vericoded",
+        "VerusBench_MBPP_task_id_586"
+    ],
+    "VeriCoding_VT0278_vericoded": [
+        "VeriCoding_VS0006_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0005_vericoded",
+        "VeriCoding_VJ0065_vericoded",
+        "VeriCoding_VS0007_vericoded"
+    ],
+    "VeriCoding_VV0177_vericoded": [
+        "VeriCoding_VT0194_vericoded",
+        "VeriCoding_VJ0133_vericoded",
+        "VeriCoding_VD0754_vericoded",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_MBPP_task_id_460"
+    ],
+    "VeriCoding_VA0363_vericoded": [
+        "VeriCoding_VJ0114_vericoded",
+        "MBPP-verified_task_69",
+        "VerusBench_MBPP_task_id_624",
+        "MBPP-verified_task_49",
+        "VeriCoding_VV0097_vericoded"
+    ],
+    "VeriCoding_VD0791_vericoded": [
+        "VeriCoding_VD0729_vericoded",
+        "VeriCoding_VA0018_vericoded",
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VT0269_vericoded",
+        "VeriCoding_VA0230_vericoded"
+    ],
+    "VeriCoding_VT0022_vericoded": [
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VT0010_vericoded",
+        "VeriCoding_VS0054_vericoded",
+        "VeriCoding_VT0026_vericoded"
+    ],
+    "VeriCoding_VV0148_vericoded": [
+        "VerusBench_CloverBench_linear_search2",
+        "DAFNY2VERUS-COLLECTION_9",
+        "VeriCoding_VJ0021_vericoded",
+        "VerusBench_Misc_linearsearch",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VeriCoding_VS0028_vericoded": [
+        "VeriCoding_VT0280_vericoded",
+        "VeriCoding_VT0262_vericoded",
+        "VeriCoding_VS0037_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VeriCoding_VS0022_vericoded"
+    ],
+    "VeriCoding_VV0068_vericoded": [
+        "VeriCoding_VV0148_vericoded",
+        "VerusBench_CloverBench_linear_search2",
+        "VeriCoding_VJ0021_vericoded",
+        "DAFNY2VERUS-COLLECTION_9",
+        "DAFNY2VERUS-COLLECTION_100"
+    ],
+    "VeriCoding_VJ0060_vericoded": [
+        "MBPP-verified_task_29",
+        "VerusBench_MBPP_task_id_62",
+        "DAFNY2VERUS-COLLECTION_41",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VV0082_vericoded"
+    ],
+    "VeriCoding_VA0634_vericoded": [
+        "VeriCoding_VA0186_vericoded",
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0665_vericoded",
+        "VeriCoding_VA0516_vericoded",
+        "VeriCoding_VA0580_vericoded"
+    ],
+    "VeriCoding_VD0771_vericoded": [
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VV0112_vericoded",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0257_vericoded"
+    ],
+    "VeriCoding_VT0172_vericoded": [
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VS0008_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VT0235_vericoded"
+    ],
+    "VeriCoding_VH0074_vericoded": [
+        "VeriCoding_VD0267_vericoded",
+        "VerusBench_MBPP_task_id_145",
+        "VerusBench_Misc_bubble",
+        "DAFNY2VERUS-COLLECTION_220",
+        "MBPP-verified_task_22"
+    ],
+    "VeriCoding_VT0071_vericoded": [
+        "VeriCoding_VT0010_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VT0655_vericoded",
+        "VerusBench_CloverBench_array_concat_strong"
+    ],
+    "VeriCoding_VJ0014_vericoded": [
+        "VerusBench_Diffy_condm",
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0052_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_brs1"
+    ],
+    "VeriCoding_VT0219_vericoded": [
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0052_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0469_vericoded"
+    ],
+    "VeriCoding_VT0335_vericoded": [
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VT0590_vericoded",
+        "VeriCoding_VD0256_vericoded",
+        "VeriCoding_VS0022_vericoded"
+    ],
+    "VeriCoding_VA0533_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0299_vericoded",
+        "VeriCoding_VA0085_vericoded",
+        "VeriCoding_VA0188_vericoded"
+    ],
+    "VeriCoding_VA0049_vericoded": [
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VH0086_vericoded",
+        "VeriCoding_VA0211_vericoded",
+        "VeriCoding_VA0350_vericoded"
+    ],
+    "VeriCoding_VH0027_vericoded": [
+        "VeriCoding_VH0014_vericoded",
+        "VeriCoding_VD0578_vericoded",
+        "VeriCoding_VV0151_vericoded",
+        "VerusBench_MBPP_task_id_18",
+        "VeriCoding_VH0057_vericoded"
+    ],
+    "VeriCoding_VA0002_vericoded": [
+        "VeriCoding_VA0018_vericoded",
+        "VeriCoding_VA0575_vericoded",
+        "VeriCoding_VA0176_vericoded",
+        "VeriCoding_VA0673_vericoded",
+        "VeriCoding_VA0523_vericoded"
+    ],
+    "VeriCoding_VV0094_vericoded": [
+        "VeriCoding_VJ0092_vericoded",
+        "MBPP-verified_task_3",
+        "VerusBench_MBPP_task_id_454",
+        "VeriCoding_VH0136_vericoded",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "VeriCoding_VT0377_vericoded": [
+        "VeriCoding_VT0376_vericoded",
+        "VeriCoding_VT0403_vericoded",
+        "VeriCoding_VT0483_vericoded",
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0457_vericoded"
+    ],
+    "VeriCoding_VD0044_vericoded": [
+        "VeriCoding_VV0152_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0580_vericoded",
+        "VeriCoding_VT0190_vericoded"
+    ],
+    "VeriCoding_VA0253_vericoded": [
+        "VeriCoding_VA0151_vericoded",
+        "VeriCoding_VA0669_vericoded",
+        "VeriCoding_VA0285_vericoded",
+        "DAFNY2VERUS-COLLECTION_22",
+        "VeriCoding_VJ0088_vericoded"
+    ],
+    "VeriCoding_VT0123_vericoded": [
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0125_vericoded"
+    ],
+    "VeriCoding_VA0146_vericoded": [
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0496_vericoded",
+        "VeriCoding_VA0620_vericoded",
+        "VeriCoding_VA0129_vericoded"
+    ],
+    "VeriCoding_VT0135_vericoded": [
+        "VeriCoding_VT0124_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0119_vericoded"
+    ],
+    "VeriCoding_VT0190_vericoded": [
+        "VeriCoding_VD0044_vericoded",
+        "VeriCoding_VV0152_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0577_vericoded",
+        "VerusBench_CloverBench_array_concat_strong"
+    ],
+    "VeriCoding_VA0659_vericoded": [
+        "VeriCoding_VA0487_vericoded",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VJ0124_vericoded",
+        "VeriCoding_VA0229_vericoded",
+        "VeriCoding_VA0590_vericoded"
+    ],
+    "VeriCoding_VJ0001_vericoded": [
+        "VerusBench_CloverBench_binary_search",
+        "DAFNY2VERUS-COLLECTION_100",
+        "VeriCoding_VD0050_vericoded",
+        "VeriCoding_VD0561_vericoded",
+        "VeriCoding_VJ0142_vericoded"
+    ],
+    "VeriCoding_VA0620_vericoded": [
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0042_vericoded",
+        "VeriCoding_VA0065_vericoded"
+    ],
+    "VeriCoding_VD0589_vericoded": [
+        "DAFNY2VERUS-COLLECTION_186",
+        "VerusBench_MBPP_task_id_436",
+        "DAFNY2VERUS-COLLECTION_89",
+        "MBPP-verified_task_36",
+        "VeriCoding_VD0079_vericoded"
+    ],
+    "VeriCoding_VA0151_vericoded": [
+        "VeriCoding_VA0669_vericoded",
+        "VeriCoding_VH0082_vericoded",
+        "VeriCoding_VA0361_vericoded",
+        "VeriCoding_VA0570_vericoded",
+        "VeriCoding_VA0306_vericoded"
+    ],
+    "VeriCoding_VT0043_vericoded": [
+        "VeriCoding_VT0044_vericoded",
+        "VeriCoding_VS0008_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VD0577_vericoded",
+        "VeriCoding_VT0026_vericoded"
+    ],
+    "VeriCoding_VJ0148_vericoded": [
+        "HumanEval-Verus_task_15",
+        "VeriCoding_VH0005_vericoded",
+        "VerusBench_MBPP_task_id_578",
+        "VeriCoding_VJ0105_vericoded",
+        "MBPP-verified_task_24"
+    ],
+    "VeriCoding_VH0057_vericoded": [
+        "MBPP-verified_task_53",
+        "DAFNY2VERUS-COLLECTION_45",
+        "VeriCoding_VJ0120_vericoded",
+        "VerusBench_MBPP_task_id_741",
+        "VeriCoding_VB0002_vericoded"
+    ],
+    "VeriCoding_VA0306_vericoded": [
+        "VeriCoding_VD0367_vericoded",
+        "VeriCoding_VA0653_vericoded",
+        "VeriCoding_VD0588_vericoded",
+        "VeriCoding_VJ0085_vericoded",
+        "VeriCoding_VD0716_vericoded"
+    ],
+    "VeriCoding_VH0014_vericoded": [
+        "VeriCoding_VH0027_vericoded",
+        "VeriCoding_VV0151_vericoded",
+        "HumanEval-Verus_task_27",
+        "MBPP-verified_task_5",
+        "VerusBench_MBPP_task_id_424"
+    ],
+    "VeriCoding_VA0622_vericoded": [
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0580_vericoded",
+        "VeriCoding_VA0262_vericoded"
+    ],
+    "VeriCoding_VV0165_vericoded": [
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VD0081_vericoded",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "VeriCoding_VD0577_vericoded": [
+        "VeriCoding_VD0045_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VT0190_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VerusBench_MBPP_task_id_728"
+    ],
+    "VeriCoding_VD0071_vericoded": [
+        "DAFNY2VERUS-COLLECTION_38",
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VJ0153_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "DAFNY2VERUS-COLLECTION_35"
+    ],
+    "VeriCoding_VT0037_vericoded": [
+        "VeriCoding_VT0058_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VD0580_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0332_vericoded"
+    ],
+    "VeriCoding_VT0522_vericoded": [
+        "VeriCoding_VT0497_vericoded",
+        "VeriCoding_VT0420_vericoded",
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_MBPP_task_id_445",
+        "MBPP-verified_task_25"
+    ],
+    "VeriCoding_VT0476_vericoded": [
+        "VeriCoding_VT0477_vericoded",
+        "VeriCoding_VT0469_vericoded",
+        "VeriCoding_VT0195_vericoded",
+        "VeriCoding_VT0026_vericoded",
+        "VeriCoding_VT0020_vericoded"
+    ],
+    "VeriCoding_VJ0039_vericoded": [
+        "VeriCoding_VJ0040_vericoded",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_s4lif",
+        "VeriCoding_VJ0046_vericoded",
+        "VerusBench_Diffy_brs4"
+    ],
+    "VeriCoding_VT0195_vericoded": [
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0031_vericoded",
+        "VeriCoding_VT0476_vericoded",
+        "VeriCoding_VT0006_vericoded"
+    ],
+    "VeriCoding_VA0110_vericoded": [
+        "VeriCoding_VA0383_vericoded",
+        "VeriCoding_VA0188_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0299_vericoded",
+        "VeriCoding_VA0347_vericoded"
+    ],
+    "VeriCoding_VA0580_vericoded": [
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0306_vericoded",
+        "VeriCoding_VA0496_vericoded",
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0550_vericoded"
+    ],
+    "VeriCoding_VA0136_vericoded": [
+        "VeriCoding_VA0233_vericoded",
+        "VeriCoding_VA0589_vericoded",
+        "VeriCoding_VA0399_vericoded",
+        "VeriCoding_VA0210_vericoded",
+        "VeriCoding_VA0556_vericoded"
+    ],
+    "VeriCoding_VV0038_vericoded": [
+        "VeriCoding_VV0039_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VerusBench_MBPP_task_id_290",
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VJ0023_vericoded"
+    ],
+    "VeriCoding_VT0146_vericoded": [
+        "VeriCoding_VT0269_vericoded",
+        "DAFNY2VERUS-COLLECTION_2",
+        "DAFNY2VERUS-COLLECTION_143",
+        "VeriCoding_VT0071_vericoded",
+        "VeriCoding_VD0669_vericoded"
+    ],
+    "VeriCoding_VT0111_vericoded": [
+        "VeriCoding_VT0109_vericoded",
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VV0135_vericoded"
+    ],
+    "VeriCoding_VT0029_vericoded": [
+        "VeriCoding_VT0030_vericoded",
+        "VeriCoding_VJ0014_vericoded",
+        "DAFNY2VERUS-COLLECTION_21",
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VT0010_vericoded"
+    ],
+    "VeriCoding_VT0262_vericoded": [
+        "VeriCoding_VT0280_vericoded",
+        "VeriCoding_VS0023_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0557_vericoded"
+    ],
+    "VeriCoding_VH0050_vericoded": [
+        "HumanEval-Verus_task_59",
+        "VeriCoding_VV0097_vericoded",
+        "MBPP-verified_task_49",
+        "VerusBench_MBPP_task_id_477",
+        "VeriCoding_VJ0114_vericoded"
+    ],
+    "VeriCoding_VJ0132_vericoded": [
+        "MBPP-verified_task_4",
+        "VerusBench_MBPP_task_id_809",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VJ0101_vericoded",
+        "VeriCoding_VV0090_vericoded"
+    ],
+    "VeriCoding_VD0588_vericoded": [
+        "VeriCoding_VD0287_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VV0064_vericoded",
+        "DAFNY2VERUS-COLLECTION_42",
+        "DAFNY2VERUS-COLLECTION_53"
+    ],
+    "VeriCoding_VJ0022_vericoded": [
+        "VerusBench_Misc_map",
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0051_vericoded"
+    ],
+    "VeriCoding_VS0054_vericoded": [
+        "VeriCoding_VT0235_vericoded",
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VS0011_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VT0022_vericoded"
+    ],
+    "VeriCoding_VD0714_vericoded": [
+        "VerusBench_MBPP_task_id_412",
+        "MBPP-verified_task_56",
+        "MBPP-verified_task_18",
+        "VerusBench_MBPP_task_id_426",
+        "VerusBench_MBPP_task_id_629"
+    ],
+    "VeriCoding_VA0129_vericoded": [
+        "VeriCoding_VA0612_vericoded",
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VJ0092_vericoded",
+        "VerusBench_MBPP_task_id_454",
+        "VeriCoding_VH0050_vericoded"
+    ],
+    "VeriCoding_VD0844_vericoded": [
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0897_vericoded",
+        "VeriCoding_VD0275_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VD0072_vericoded"
+    ],
+    "VeriCoding_VD0257_vericoded": [
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded",
+        "VeriCoding_VV0112_vericoded"
+    ],
+    "VeriCoding_VA0123_vericoded": [
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VH0086_vericoded",
+        "VeriCoding_VA0211_vericoded",
+        "VeriCoding_VA0173_vericoded",
+        "VeriCoding_VA0487_vericoded"
+    ],
+    "VeriCoding_VA0045_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0399_vericoded",
+        "VeriCoding_VA0523_vericoded"
+    ],
+    "VeriCoding_VT0406_vericoded": [
+        "VeriCoding_VT0376_vericoded",
+        "VeriCoding_VT0483_vericoded",
+        "VeriCoding_VT0457_vericoded",
+        "VeriCoding_VT0418_vericoded",
+        "VeriCoding_VT0377_vericoded"
+    ],
+    "VeriCoding_VJ0081_vericoded": [
+        "MBPP-verified_task_11",
+        "VerusBench_MBPP_task_id_307",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VT0007_vericoded",
+        "VeriCoding_VV0136_vericoded"
+    ],
+    "VeriCoding_VH0029_vericoded": [
+        "HumanEval-Verus_task_51",
+        "VerusBench_MBPP_task_id_605",
+        "VeriCoding_VJ0110_vericoded",
+        "MBPP-verified_task_34",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "VeriCoding_VT0014_vericoded": [
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VS0013_vericoded",
+        "VeriCoding_VV0136_vericoded",
+        "VeriCoding_VD0056_vericoded",
+        "VeriCoding_VT0007_vericoded"
+    ],
+    "VeriCoding_VD0118_vericoded": [
+        "VeriCoding_VD0700_vericoded",
+        "VerusBench_MBPP_task_id_284",
+        "VeriCoding_VS0018_vericoded",
+        "MBPP-verified_task_16",
+        "VeriCoding_VJ0080_vericoded"
+    ],
+    "VeriCoding_VJ0036_vericoded": [
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VeriCoding_VJ0040_vericoded",
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0035_vericoded"
+    ],
+    "VeriCoding_VD0749_vericoded": [
+        "VeriCoding_VD0722_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "HumanEval-Verus_task_81",
+        "HumanEval-Verus_task_63",
+        "HumanEval-Verus_task_36"
+    ],
+    "VeriCoding_VA0018_vericoded": [
+        "VeriCoding_VA0002_vericoded",
+        "VeriCoding_VD0729_vericoded",
+        "VeriCoding_VD0791_vericoded",
+        "VeriCoding_VA0673_vericoded",
+        "VeriCoding_VA0575_vericoded"
+    ],
+    "VeriCoding_VV0064_vericoded": [
+        "VeriCoding_VD0287_vericoded",
+        "VeriCoding_VD0588_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "DAFNY2VERUS-COLLECTION_42",
+        "DAFNY2VERUS-COLLECTION_53"
+    ],
+    "VeriCoding_VJ0094_vericoded": [
+        "MBPP-verified_task_44",
+        "VerusBench_MBPP_task_id_461",
+        "VeriCoding_VJ0114_vericoded",
+        "MBPP-verified_task_69",
+        "VerusBench_MBPP_task_id_624"
+    ],
+    "VeriCoding_VT0187_vericoded": [
+        "VeriCoding_VT0189_vericoded",
+        "VeriCoding_VT0048_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0174_vericoded",
+        "VeriCoding_VT0194_vericoded"
+    ],
+    "VeriCoding_VT0020_vericoded": [
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0058_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0036_vericoded",
+        "VeriCoding_VT0280_vericoded"
+    ],
+    "VeriCoding_VJ0058_vericoded": [
+        "MBPP-verified_task_12",
+        "VerusBench_MBPP_task_id_8",
+        "DAFNY2VERUS-COLLECTION_16",
+        "VerusBench_MBPP_task_id_447",
+        "MBPP-verified_task_39"
+    ],
+    "VeriCoding_VA0230_vericoded": [
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VA0673_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VD0729_vericoded",
+        "VeriCoding_VD0791_vericoded"
+    ],
+    "VeriCoding_VJ0075_vericoded": [
+        "MBPP-verified_task_64",
+        "VerusBench_MBPP_task_id_251",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0044_vericoded",
+        "DAFNY2VERUS-COLLECTION_70"
+    ],
+    "VeriCoding_VT0598_vericoded": [
+        "VeriCoding_VT0599_vericoded",
+        "VeriCoding_VT0595_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VT0166_vericoded"
+    ],
+    "VeriCoding_VD0679_vericoded": [
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VJ0000_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VV0040_vericoded"
+    ],
+    "VeriCoding_VT0189_vericoded": [
+        "VeriCoding_VT0187_vericoded",
+        "VeriCoding_VT0048_vericoded",
+        "VeriCoding_VT0174_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0574_vericoded"
+    ],
+    "VeriCoding_VT0589_vericoded": [
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VT0568_vericoded",
+        "DAFNY2VERUS-COLLECTION_36"
+    ],
+    "VeriCoding_VV0152_vericoded": [
+        "VeriCoding_VD0044_vericoded",
+        "VeriCoding_VT0190_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VJ0131_vericoded": [
+        "MBPP-verified_task_8",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_MBPP_task_id_733",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VeriCoding_VA0412_vericoded": [
+        "VeriCoding_VA0350_vericoded",
+        "VeriCoding_VA0589_vericoded",
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0514_vericoded"
+    ],
+    "VeriCoding_VT0520_vericoded": [
+        "VeriCoding_VT0495_vericoded",
+        "VeriCoding_VT0469_vericoded",
+        "VeriCoding_VT0190_vericoded",
+        "VeriCoding_VT0418_vericoded",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VT0040_vericoded": [
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0052_vericoded",
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0057_vericoded"
+    ],
+    "VeriCoding_VV0079_vericoded": [
+        "VerusBench_CloverBench_two_sum",
+        "VeriCoding_VV0078_vericoded",
+        "VeriCoding_VJ0021_vericoded",
+        "MBPP-verified_task_55",
+        "VerusBench_MBPP_task_id_733"
+    ],
+    "VeriCoding_VH0072_vericoded": [
+        "VerusBench_Misc_bubble",
+        "HumanEval-Verus_task_54",
+        "VeriCoding_VD0744_vericoded",
+        "MBPP-verified_task_58",
+        "VerusBench_MBPP_task_id_567"
+    ],
+    "VeriCoding_VA0347_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0586_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0533_vericoded"
+    ],
+    "VeriCoding_VH0041_vericoded": [
+        "VeriCoding_VH0040_vericoded",
+        "VeriCoding_VH0053_vericoded",
+        "VeriCoding_VD0082_vericoded",
+        "VeriCoding_VJ0121_vericoded",
+        "DAFNY2VERUS-COLLECTION_104"
+    ],
+    "VeriCoding_VA0551_vericoded": [
+        "VeriCoding_VH0025_vericoded",
+        "VeriCoding_VJ0114_vericoded",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VJ0100_vericoded",
+        "VeriCoding_VA0363_vericoded"
+    ],
+    "VeriCoding_VV0039_vericoded": [
+        "VeriCoding_VV0038_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VJ0023_vericoded",
+        "VeriCoding_VJ0020_vericoded",
+        "VerusBench_Misc_findmax"
+    ],
+    "VeriCoding_VD0765_vericoded": [
+        "VerusBench_MBPP_task_id_610",
+        "VeriCoding_VJ0111_vericoded",
+        "MBPP-verified_task_33",
+        "VeriCoding_VD0378_vericoded",
+        "DAFNY2VERUS-COLLECTION_50"
+    ],
+    "VeriCoding_VD0149_vericoded": [
+        "VerusBench_MBPP_task_id_262",
+        "MBPP-verified_task_41",
+        "VeriCoding_VJ0077_vericoded",
+        "VeriCoding_VJ0107_vericoded",
+        "VerusBench_MBPP_task_id_586"
+    ],
+    "VeriCoding_VA0399_vericoded": [
+        "VeriCoding_VA0671_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0347_vericoded"
+    ],
+    "VeriCoding_VT0177_vericoded": [
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0026_vericoded",
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0178_vericoded",
+        "VeriCoding_VT0029_vericoded"
+    ],
+    "VeriCoding_VA0532_vericoded": [
+        "VeriCoding_VA0523_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0229_vericoded"
+    ],
+    "VeriCoding_VD0144_vericoded": [
+        "DAFNY2VERUS-COLLECTION_1",
+        "VeriCoding_VD0897_vericoded",
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0844_vericoded",
+        "VeriCoding_VD0256_vericoded"
+    ],
+    "VeriCoding_VJ0098_vericoded": [
+        "VeriCoding_VV0097_vericoded",
+        "VeriCoding_VJ0114_vericoded",
+        "MBPP-verified_task_49",
+        "VerusBench_MBPP_task_id_477",
+        "MBPP-verified_task_69"
+    ],
+    "VeriCoding_VT0124_vericoded": [
+        "VeriCoding_VT0135_vericoded",
+        "VeriCoding_VT0119_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0123_vericoded"
+    ],
+    "VeriCoding_VH0053_vericoded": [
+        "VeriCoding_VH0052_vericoded",
+        "VeriCoding_VH0091_vericoded",
+        "VeriCoding_VH0095_vericoded",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VH0041_vericoded"
+    ],
+    "VeriCoding_VA0453_vericoded": [
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0350_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0173_vericoded"
+    ],
+    "VeriCoding_VS0023_vericoded": [
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VS0032_vericoded",
+        "VeriCoding_VV0090_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VeriCoding_VS0031_vericoded"
+    ],
+    "VeriCoding_VA0285_vericoded": [
+        "VeriCoding_VA0323_vericoded",
+        "VeriCoding_VA0253_vericoded",
+        "VeriCoding_VH0092_vericoded",
+        "VeriCoding_VD0113_vericoded",
+        "VeriCoding_VT0575_vericoded"
+    ],
+    "VeriCoding_VS0031_vericoded": [
+        "VeriCoding_VS0032_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VeriCoding_VS0023_vericoded",
+        "VerusBench_MBPP_task_id_809",
+        "VeriCoding_VJ0132_vericoded"
+    ],
+    "VeriCoding_VJ0118_vericoded": [
+        "MBPP-verified_task_66",
+        "VerusBench_MBPP_task_id_732",
+        "VeriCoding_VA0550_vericoded",
+        "VeriCoding_VJ0072_vericoded",
+        "MBPP-verified_task_74"
+    ],
+    "VeriCoding_VJ0123_vericoded": [
+        "MBPP-verified_task_20",
+        "VerusBench_MBPP_task_id_760",
+        "DAFNY2VERUS-COLLECTION_19",
+        "VeriCoding_VD0790_vericoded",
+        "VeriCoding_VD0700_vericoded"
+    ],
+    "VeriCoding_VB0061_vericoded": [
+        "VeriCoding_VT0036_vericoded",
+        "VeriCoding_VT0029_vericoded",
+        "HumanEval-Verus_task_22",
+        "VeriCoding_VT0010_vericoded",
+        "VeriCoding_VT0030_vericoded"
+    ],
+    "VeriCoding_VA0176_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0347_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0575_vericoded"
+    ],
+    "VeriCoding_VA0383_vericoded": [
+        "VeriCoding_VA0110_vericoded",
+        "VeriCoding_VH0094_vericoded",
+        "VeriCoding_VV0040_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VV0086_vericoded"
+    ],
+    "VeriCoding_VA0429_vericoded": [
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0211_vericoded",
+        "VeriCoding_VA0514_vericoded",
+        "VeriCoding_VA0350_vericoded"
+    ],
+    "VeriCoding_VJ0129_vericoded": [
+        "MBPP-verified_task_46",
+        "VerusBench_MBPP_task_id_804",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35",
+        "VeriCoding_VD0799_vericoded"
+    ],
+    "VeriCoding_VJ0021_vericoded": [
+        "VerusBench_Misc_linearsearch",
+        "VeriCoding_VV0148_vericoded",
+        "DAFNY2VERUS-COLLECTION_9",
+        "VerusBench_CloverBench_linear_search2",
+        "DAFNY2VERUS-COLLECTION_55"
+    ],
+    "VeriCoding_VD0085_vericoded": [
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VD0257_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded"
+    ],
+    "VeriCoding_VH0036_vericoded": [
+        "VerusBench_MBPP_task_id_764",
+        "DAFNY2VERUS-COLLECTION_3",
+        "VeriCoding_VJ0124_vericoded",
+        "MBPP-verified_task_26",
+        "VeriCoding_VD0665_vericoded"
+    ],
+    "VeriCoding_VT0119_vericoded": [
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0124_vericoded"
+    ],
+    "VeriCoding_VA0530_vericoded": [
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0085_vericoded"
+    ],
+    "VeriCoding_VV0135_vericoded": [
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VJ0000_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VV0178_vericoded"
+    ],
+    "VeriCoding_VT0030_vericoded": [
+        "VeriCoding_VT0029_vericoded",
+        "VeriCoding_VT0036_vericoded",
+        "VeriCoding_VJ0014_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VerusBench_Diffy_s1if"
+    ],
+    "VeriCoding_VT0052_vericoded": [
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0040_vericoded",
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VS0008_vericoded"
+    ],
+    "VeriCoding_VD0050_vericoded": [
+        "DAFNY2VERUS-COLLECTION_100",
+        "VeriCoding_VD0561_vericoded",
+        "VerusBench_CloverBench_binary_search",
+        "VeriCoding_VJ0142_vericoded",
+        "VeriCoding_VJ0001_vericoded"
+    ],
+    "VeriCoding_VD0287_vericoded": [
+        "VeriCoding_VD0588_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VV0064_vericoded",
+        "DAFNY2VERUS-COLLECTION_42",
+        "DAFNY2VERUS-COLLECTION_53"
+    ],
+    "VeriCoding_VA0644_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0347_vericoded",
+        "VeriCoding_VH0102_vericoded"
+    ],
+    "VeriCoding_VA0210_vericoded": [
+        "VeriCoding_VA0316_vericoded",
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0187_vericoded"
+    ],
+    "VeriCoding_VT0548_vericoded": [
+        "VeriCoding_VT0540_vericoded",
+        "VeriCoding_VT0541_vericoded",
+        "VeriCoding_VT0546_vericoded",
+        "VeriCoding_VT0545_vericoded",
+        "VerusBench_Misc_arg_free"
+    ],
+    "VeriCoding_VH0012_vericoded": [
+        "VeriCoding_VV0151_vericoded",
+        "VerusBench_MBPP_task_id_290",
+        "MBPP-verified_task_10",
+        "VeriCoding_VH0057_vericoded",
+        "VeriCoding_VD0167_vericoded"
+    ],
+    "VeriCoding_VJ0100_vericoded": [
+        "MBPP-verified_task_27",
+        "VeriCoding_VD0741_vericoded",
+        "VerusBench_MBPP_task_id_557",
+        "VeriCoding_VH0025_vericoded",
+        "VeriCoding_VJ0114_vericoded"
+    ],
+    "VeriCoding_VA0262_vericoded": [
+        "VeriCoding_VA0316_vericoded",
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0622_vericoded"
+    ],
+    "VeriCoding_VJ0035_vericoded": [
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VJ0036_vericoded",
+        "VeriCoding_VJ0046_vericoded"
+    ],
+    "VeriCoding_VA0633_vericoded": [
+        "VeriCoding_VA0665_vericoded",
+        "VeriCoding_VA0516_vericoded",
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0569_vericoded"
+    ],
+    "VeriCoding_VT0332_vericoded": [
+        "VeriCoding_VT0334_vericoded",
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0280_vericoded"
+    ],
+    "VeriCoding_VH0078_vericoded": [
+        "VerusBench_MBPP_task_id_447",
+        "DAFNY2VERUS-COLLECTION_143",
+        "MBPP-verified_task_39",
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VJ0134_vericoded"
+    ],
+    "VeriCoding_VD0908_vericoded": [
+        "VerusBench_MBPP_task_id_18",
+        "VeriCoding_VV0144_vericoded",
+        "MBPP-verified_task_52",
+        "VeriCoding_VJ0159_vericoded",
+        "VeriCoding_VJ0096_vericoded"
+    ],
+    "VeriCoding_VA0526_vericoded": [
+        "VeriCoding_VA0186_vericoded",
+        "HumanEval-Verus_task_22",
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0590_vericoded",
+        "VeriCoding_VA0667_vericoded"
+    ],
+    "VeriCoding_VD0483_vericoded": [
+        "VeriCoding_VV0154_vericoded",
+        "VeriCoding_VD0071_vericoded",
+        "VeriCoding_VJ0153_vericoded",
+        "DAFNY2VERUS-COLLECTION_38",
+        "VeriCoding_VV0039_vericoded"
+    ],
+    "VeriCoding_VJ0052_vericoded": [
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VeriCoding_VJ0022_vericoded"
+    ],
+    "VeriCoding_VJ0117_vericoded": [
+        "MBPP-verified_task_17",
+        "VerusBench_MBPP_task_id_728",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VA0643_vericoded": [
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0316_vericoded"
+    ],
+    "VeriCoding_VJ0062_vericoded": [
+        "MBPP-verified_task_13",
+        "VerusBench_MBPP_task_id_70",
+        "VeriCoding_VS0018_vericoded",
+        "VerusBench_MBPP_task_id_290",
+        "MBPP-verified_task_10"
+    ],
+    "VeriCoding_VD0081_vericoded": [
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VerusBench_Misc_reverse"
+    ],
+    "VeriCoding_VD0431_vericoded": [
+        "VeriCoding_VD0265_vericoded",
+        "VeriCoding_VH0021_vericoded",
+        "HumanEval-Verus_task_32",
+        "DAFNY2VERUS-COLLECTION_2",
+        "VeriCoding_VD0073_vericoded"
+    ],
+    "VeriCoding_VA0080_vericoded": [
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0350_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0429_vericoded",
+        "VeriCoding_VA0123_vericoded"
+    ],
+    "VeriCoding_VD0799_vericoded": [
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35",
+        "VeriCoding_VV0124_vericoded",
+        "VerusBench_MBPP_task_id_775",
+        "MBPP-verified_task_6"
+    ],
+    "VeriCoding_VA0422_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0556_vericoded",
+        "VeriCoding_VH0102_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VH0094_vericoded"
+    ],
+    "VeriCoding_VT0199_vericoded": [
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0174_vericoded",
+        "VeriCoding_VT0187_vericoded",
+        "VerusBench_Misc_filter",
+        "VeriCoding_VJ0014_vericoded"
+    ],
+    "VeriCoding_VT0194_vericoded": [
+        "VeriCoding_VT0174_vericoded",
+        "VeriCoding_VV0177_vericoded",
+        "VeriCoding_VT0187_vericoded",
+        "VerusBench_MBPP_task_id_460",
+        "VeriCoding_VT0169_vericoded"
+    ],
+    "VeriCoding_VJ0043_vericoded": [
+        "VerusBench_Diffy_s52if",
+        "VeriCoding_VJ0051_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VeriCoding_VJ0052_vericoded",
+        "VerusBench_Diffy_sina2"
+    ],
+    "VeriCoding_VA0621_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0347_vericoded",
+        "VeriCoding_VA0514_vericoded",
+        "VeriCoding_VA0188_vericoded",
+        "VeriCoding_VA0644_vericoded"
+    ],
+    "VeriCoding_VA0063_vericoded": [
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0211_vericoded",
+        "VerusBench_Diffy_s22if"
+    ],
+    "VeriCoding_VH0136_vericoded": [
+        "VeriCoding_VV0094_vericoded",
+        "VerusBench_CloverBench_all_digits_strong",
+        "VerusBench_MBPP_task_id_454",
+        "HumanEval-Verus_task_59",
+        "MBPP-verified_task_3"
+    ],
+    "VeriCoding_VA0187_vericoded": [
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0119_vericoded",
+        "VeriCoding_VA0532_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0493_vericoded"
+    ],
+    "VeriCoding_VT0287_vericoded": [
+        "VeriCoding_VT0283_vericoded",
+        "VeriCoding_VT0284_vericoded",
+        "VeriCoding_VT0655_vericoded",
+        "VeriCoding_VS0049_vericoded",
+        "VeriCoding_VT0352_vericoded"
+    ],
+    "VeriCoding_VS0022_vericoded": [
+        "VeriCoding_VS0023_vericoded",
+        "VeriCoding_VV0090_vericoded",
+        "VeriCoding_VS0031_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VeriCoding_VS0032_vericoded"
+    ],
+    "VeriCoding_VD0700_vericoded": [
+        "VeriCoding_VJ0080_vericoded",
+        "MBPP-verified_task_16",
+        "VerusBench_MBPP_task_id_284",
+        "VerusBench_MBPP_task_id_760",
+        "VeriCoding_VD0118_vericoded"
+    ],
+    "VeriCoding_VD0741_vericoded": [
+        "MBPP-verified_task_27",
+        "VeriCoding_VJ0100_vericoded",
+        "VerusBench_MBPP_task_id_557",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VH0025_vericoded"
+    ],
+    "VeriCoding_VT0495_vericoded": [
+        "VeriCoding_VT0469_vericoded",
+        "VeriCoding_VT0520_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0010_vericoded"
+    ],
+    "VeriCoding_VT0352_vericoded": [
+        "VeriCoding_VS0028_vericoded",
+        "VeriCoding_VT0325_vericoded",
+        "VeriCoding_VT0655_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "DAFNY2VERUS-COLLECTION_186"
+    ],
+    "VeriCoding_VT0575_vericoded": [
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0556_vericoded",
+        "VeriCoding_VT0165_vericoded",
+        "VeriCoding_VT0590_vericoded"
+    ],
+    "VeriCoding_VA0606_vericoded": [
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0065_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0620_vericoded",
+        "VeriCoding_VA0129_vericoded"
+    ],
+    "VeriCoding_VJ0113_vericoded": [
+        "MBPP-verified_task_62",
+        "MBPP-verified_task_30",
+        "VerusBench_MBPP_task_id_618",
+        "VerusBench_MBPP_task_id_261",
+        "VerusBench_MBPP_task_id_616"
+    ],
+    "VeriCoding_VT0256_vericoded": [
+        "VeriCoding_VS0005_vericoded",
+        "VeriCoding_VS0006_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VerusBench_MBPP_task_id_399",
+        "MBPP-verified_task_48"
+    ],
+    "VeriCoding_VD0267_vericoded": [
+        "VeriCoding_VD0081_vericoded",
+        "DAFNY2VERUS-COLLECTION_220",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VV0175_vericoded"
+    ],
+    "VeriCoding_VH0021_vericoded": [
+        "HumanEval-Verus_task_32",
+        "VeriCoding_VD0431_vericoded",
+        "VeriCoding_VH0029_vericoded",
+        "HumanEval-Verus_task_69",
+        "VeriCoding_VD0265_vericoded"
+    ],
+    "VeriCoding_VA0671_vericoded": [
+        "VeriCoding_VD0804_vericoded",
+        "VeriCoding_VA0399_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0655_vericoded",
+        "VeriCoding_VH0094_vericoded"
+    ],
+    "VeriCoding_VT0357_vericoded": [
+        "VeriCoding_VS0049_vericoded",
+        "DAFNY2VERUS-COLLECTION_87",
+        "VerusBench_MBPP_task_id_133",
+        "HumanEval-Verus_task_8",
+        "MBPP-verified_task_40"
+    ],
+    "VeriCoding_VD0454_vericoded": [
+        "DAFNY2VERUS-COLLECTION_82",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0072_vericoded",
+        "VeriCoding_VV0155_vericoded"
+    ],
+    "VeriCoding_VJ0119_vericoded": [
+        "MBPP-verified_task_55",
+        "VerusBench_MBPP_task_id_733",
+        "VeriCoding_VJ0021_vericoded",
+        "DAFNY2VERUS-COLLECTION_55",
+        "VeriCoding_VV0148_vericoded"
+    ],
+    "VeriCoding_VT0325_vericoded": [
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0352_vericoded",
+        "VeriCoding_VT0522_vericoded",
+        "VeriCoding_VT0497_vericoded"
+    ],
+    "VeriCoding_VT0637_vericoded": [
+        "VerusBench_MBPP_task_id_230",
+        "VeriCoding_VB0061_vericoded",
+        "MBPP-verified_task_74",
+        "VerusBench_MBPP_task_id_474",
+        "VeriCoding_VJ0159_vericoded"
+    ],
+    "VeriCoding_VA0496_vericoded": [
+        "VeriCoding_VA0653_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0306_vericoded",
+        "VeriCoding_VA0612_vericoded",
+        "VeriCoding_VA0580_vericoded"
+    ],
+    "VeriCoding_VA0416_vericoded": [
+        "VeriCoding_VA0514_vericoded",
+        "VeriCoding_VA0429_vericoded",
+        "VeriCoding_VA0080_vericoded",
+        "VeriCoding_VA0671_vericoded",
+        "VeriCoding_VA0399_vericoded"
+    ],
+    "VeriCoding_VT0108_vericoded": [
+        "VeriCoding_VT0111_vericoded",
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0545_vericoded",
+        "HumanEval-Verus_task_71",
+        "VeriCoding_VT0457_vericoded"
+    ],
+    "VeriCoding_VD0735_vericoded": [
+        "VeriCoding_VV0095_vericoded",
+        "VerusBench_MBPP_task_id_472",
+        "MBPP-verified_task_78",
+        "VerusBench_MBPP_task_id_808",
+        "VeriCoding_VD0744_vericoded"
+    ],
+    "VeriCoding_VT0047_vericoded": [
+        "VeriCoding_VD0045_vericoded",
+        "VerusBench_CloverBench_array_concat_strong",
+        "DAFNY2VERUS-COLLECTION_67",
+        "VeriCoding_VD0577_vericoded",
+        "HumanEval-Verus_task_47"
+    ],
+    "VeriCoding_VA0186_vericoded": [
+        "VeriCoding_VA0590_vericoded",
+        "VeriCoding_VA0526_vericoded",
+        "HumanEval-Verus_task_22",
+        "VeriCoding_VJ0124_vericoded",
+        "MBPP-verified_task_26"
+    ],
+    "VeriCoding_VJ0046_vericoded": [
+        "VeriCoding_VJ0039_vericoded",
+        "VeriCoding_VJ0035_vericoded",
+        "VeriCoding_VJ0052_vericoded",
+        "VerusBench_Diffy_s4if",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VeriCoding_VJ0040_vericoded": [
+        "VeriCoding_VJ0039_vericoded",
+        "VeriCoding_VJ0042_vericoded",
+        "VeriCoding_VJ0036_vericoded",
+        "VerusBench_Diffy_s4if",
+        "VeriCoding_VJ0054_vericoded"
+    ],
+    "VeriCoding_VJ0088_vericoded": [
+        "MBPP-verified_task_1",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VV0090_vericoded",
+        "DAFNY2VERUS-COLLECTION_22",
+        "VeriCoding_VD0721_vericoded"
+    ],
+    "VeriCoding_VV0078_vericoded": [
+        "VerusBench_CloverBench_two_sum",
+        "VeriCoding_VV0079_vericoded",
+        "MBPP-verified_task_55",
+        "VerusBench_MBPP_task_id_733",
+        "VeriCoding_VJ0119_vericoded"
+    ],
+    "VeriCoding_VH0107_vericoded": [
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VD0287_vericoded",
+        "VeriCoding_VD0588_vericoded"
+    ],
+    "VeriCoding_VD0722_vericoded": [
+        "VeriCoding_VD0749_vericoded",
+        "VerusBench_MBPP_task_id_113",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VV0083_vericoded",
+        "VeriCoding_VH0036_vericoded"
+    ],
+    "VeriCoding_VT0469_vericoded": [
+        "VeriCoding_VT0495_vericoded",
+        "VeriCoding_VT0520_vericoded",
+        "VeriCoding_VT0477_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0047_vericoded"
+    ],
+    "VeriCoding_VT0058_vericoded": [
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VT0280_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0332_vericoded"
+    ],
+    "VeriCoding_VJ0042_vericoded": [
+        "VeriCoding_VJ0040_vericoded",
+        "VerusBench_Diffy_s5if",
+        "VeriCoding_VJ0036_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VerusBench_Diffy_s5lif"
+    ],
+    "VeriCoding_VA0229_vericoded": [
+        "VeriCoding_VH0086_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0173_vericoded",
+        "VeriCoding_VA0049_vericoded"
+    ],
+    "VeriCoding_VA0561_vericoded": [
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0316_vericoded",
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0622_vericoded"
+    ],
+    "VeriCoding_VT0209_vericoded": [
+        "VeriCoding_VT0218_vericoded",
+        "VeriCoding_VT0109_vericoded",
+        "VeriCoding_VT0135_vericoded",
+        "VeriCoding_VT0111_vericoded",
+        "VeriCoding_VS0028_vericoded"
+    ],
+    "VeriCoding_VT0178_vericoded": [
+        "VeriCoding_VT0190_vericoded",
+        "VeriCoding_VD0577_vericoded",
+        "VeriCoding_VS0013_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VerusBench_CloverBench_array_concat_strong"
+    ],
+    "VeriCoding_VD0790_vericoded": [
+        "DAFNY2VERUS-COLLECTION_19",
+        "MBPP-verified_task_20",
+        "VerusBench_MBPP_task_id_760",
+        "VeriCoding_VJ0123_vericoded",
+        "VeriCoding_VD0700_vericoded"
+    ],
+    "VeriCoding_VJ0077_vericoded": [
+        "MBPP-verified_task_41",
+        "VerusBench_MBPP_task_id_262",
+        "VeriCoding_VD0149_vericoded",
+        "VerusBench_MBPP_task_id_586",
+        "VeriCoding_VJ0107_vericoded"
+    ],
+    "VeriCoding_VT0242_vericoded": [
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VS0008_vericoded",
+        "VeriCoding_VT0420_vericoded",
+        "VeriCoding_VT0522_vericoded",
+        "VeriCoding_VT0172_vericoded"
+    ],
+    "VeriCoding_VA0625_vericoded": [
+        "VeriCoding_VA0556_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0422_vericoded",
+        "VeriCoding_VH0055_vericoded",
+        "VerusBench_MBPP_task_id_113"
+    ],
+    "VeriCoding_VA0586_vericoded": [
+        "VeriCoding_VA0347_vericoded",
+        "VeriCoding_VH0094_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VerusBench_CloverBench_cal_div"
+    ],
+    "VeriCoding_VT0109_vericoded": [
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0118_vericoded",
+        "VeriCoding_VT0134_vericoded"
+    ],
+    "VeriCoding_VA0655_vericoded": [
+        "VeriCoding_VA0671_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VD0804_vericoded",
+        "VeriCoding_VH0094_vericoded",
+        "VeriCoding_VA0644_vericoded"
+    ],
+    "VeriCoding_VD0539_vericoded": [
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "VeriCoding_VD0081_vericoded",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "VeriCoding_VD0716_vericoded": [
+        "VeriCoding_VJ0085_vericoded",
+        "MBPP-verified_task_5",
+        "VerusBench_MBPP_task_id_424",
+        "VeriCoding_VD0588_vericoded",
+        "VeriCoding_VD0287_vericoded"
+    ],
+    "VeriCoding_VA0323_vericoded": [
+        "VeriCoding_VA0285_vericoded",
+        "VeriCoding_VD0662_vericoded",
+        "VeriCoding_VJ0060_vericoded",
+        "DAFNY2VERUS-COLLECTION_82",
+        "VeriCoding_VT0568_vericoded"
+    ],
+    "VeriCoding_VT0081_vericoded": [
+        "VeriCoding_VT0057_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VeriCoding_VD0577_vericoded",
+        "VeriCoding_VT0190_vericoded",
+        "VeriCoding_VT0052_vericoded"
+    ],
+    "VeriCoding_VA0299_vericoded": [
+        "VeriCoding_VA0188_vericoded",
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0514_vericoded"
+    ],
+    "VeriCoding_VT0595_vericoded": [
+        "VeriCoding_VT0599_vericoded",
+        "VeriCoding_VT0598_vericoded",
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VT0568_vericoded",
+        "VeriCoding_VT0590_vericoded"
+    ],
+    "VeriCoding_VV0112_vericoded": [
+        "VeriCoding_VD0771_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0257_vericoded"
+    ],
+    "VeriCoding_VV0164_vericoded": [
+        "DAFNY2VERUS-COLLECTION_205",
+        "VeriCoding_VD0079_vericoded",
+        "VeriCoding_VD0138_vericoded",
+        "VeriCoding_VD0589_vericoded",
+        "VeriCoding_VD0765_vericoded"
+    ],
+    "VeriCoding_VD0138_vericoded": [
+        "VeriCoding_VD0079_vericoded",
+        "VeriCoding_VJ0073_vericoded",
+        "MBPP-verified_task_77",
+        "VerusBench_MBPP_task_id_240",
+        "DAFNY2VERUS-COLLECTION_205"
+    ],
+    "VeriCoding_VV0097_vericoded": [
+        "MBPP-verified_task_49",
+        "VeriCoding_VJ0098_vericoded",
+        "VerusBench_MBPP_task_id_477",
+        "VeriCoding_VJ0114_vericoded",
+        "MBPP-verified_task_69"
+    ],
+    "VeriCoding_VT0586_vericoded": [
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0575_vericoded",
+        "VeriCoding_VT0556_vericoded",
+        "VeriCoding_VT0590_vericoded",
+        "VeriCoding_VT0165_vericoded"
+    ],
+    "VeriCoding_VD0754_vericoded": [
+        "VeriCoding_VD0012_vericoded",
+        "DAFNY2VERUS-COLLECTION_18",
+        "DAFNY2VERUS-COLLECTION_21",
+        "VeriCoding_VD0580_vericoded",
+        "DAFNY2VERUS-COLLECTION_26"
+    ],
+    "VeriCoding_VA0057_vericoded": [
+        "VeriCoding_VA0475_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0070_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0399_vericoded"
+    ],
+    "VeriCoding_VJ0124_vericoded": [
+        "MBPP-verified_task_26",
+        "VerusBench_MBPP_task_id_764",
+        "MBPP-verified_task_68",
+        "VeriCoding_VJ0066_vericoded",
+        "VerusBench_MBPP_task_id_113"
+    ],
+    "VeriCoding_VH0094_vericoded": [
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "HumanEval-Verus_task_8"
+    ],
+    "VeriCoding_VT0053_vericoded": [
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VT0235_vericoded",
+        "VeriCoding_VD0267_vericoded",
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0020_vericoded"
+    ],
+    "VeriCoding_VT0166_vericoded": [
+        "VeriCoding_VT0568_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VV0155_vericoded"
+    ],
+    "VeriCoding_VA0667_vericoded": [
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0316_vericoded"
+    ],
+    "VeriCoding_VB0002_vericoded": [
+        "VeriCoding_VH0057_vericoded",
+        "VeriCoding_VS0022_vericoded",
+        "VerusBench_MBPP_task_id_18",
+        "VerusBench_MBPP_task_id_809",
+        "VerusBench_MBPP_task_id_741"
+    ],
+    "VeriCoding_VV0062_vericoded": [
+        "VerusBench_Misc_deduplicate",
+        "VerusBench_MBPP_task_id_572",
+        "HumanEval-Verus_task_44",
+        "MBPP-verified_task_54",
+        "VeriCoding_VD0378_vericoded"
+    ],
+    "VeriCoding_VJ0114_vericoded": [
+        "MBPP-verified_task_69",
+        "VerusBench_MBPP_task_id_624",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VV0097_vericoded",
+        "MBPP-verified_task_49"
+    ],
+    "VeriCoding_VT0540_vericoded": [
+        "VeriCoding_VT0548_vericoded",
+        "VeriCoding_VT0541_vericoded",
+        "VeriCoding_VT0545_vericoded",
+        "VeriCoding_VT0546_vericoded",
+        "VeriCoding_VT0256_vericoded"
+    ],
+    "VeriCoding_VT0487_vericoded": [
+        "VeriCoding_VT0497_vericoded",
+        "VeriCoding_VT0420_vericoded",
+        "VeriCoding_VT0332_vericoded",
+        "VeriCoding_VT0010_vericoded",
+        "VeriCoding_VT0522_vericoded"
+    ],
+    "VeriCoding_VA0665_vericoded": [
+        "VeriCoding_VA0622_vericoded",
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0633_vericoded",
+        "VeriCoding_VA0306_vericoded",
+        "VeriCoding_VA0550_vericoded"
+    ],
+    "VeriCoding_VS0013_vericoded": [
+        "VeriCoding_VT0007_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VV0136_vericoded",
+        "VeriCoding_VD0056_vericoded",
+        "MBPP-verified_task_11"
+    ],
+    "VeriCoding_VJ0051_vericoded": [
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VerusBench_Diffy_sina1",
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0036_vericoded"
+    ],
+    "VeriCoding_VD0732_vericoded": [
+        "DAFNY2VERUS-COLLECTION_90",
+        "MBPP-verified_task_51",
+        "VerusBench_MBPP_task_id_460",
+        "VerusBench_MBPP_task_id_431",
+        "VeriCoding_VV0177_vericoded"
+    ],
+    "VeriCoding_VT0031_vericoded": [
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0195_vericoded",
+        "VeriCoding_VT0477_vericoded",
+        "VerusBench_Misc_tail_triangle",
+        "DAFNY2VERUS-COLLECTION_202"
+    ],
+    "VeriCoding_VT0235_vericoded": [
+        "VeriCoding_VS0054_vericoded",
+        "VeriCoding_VT0053_vericoded",
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0055_vericoded",
+        "VeriCoding_VT0332_vericoded"
+    ],
+    "VeriCoding_VH0102_vericoded": [
+        "VeriCoding_VA0644_vericoded",
+        "VerusBench_Misc_choose_odd",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "VerusBench_Misc_arg_free"
+    ],
+    "VeriCoding_VA0514_vericoded": [
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0188_vericoded",
+        "VeriCoding_VA0299_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0533_vericoded"
+    ],
+    "VeriCoding_VJ0082_vericoded": [
+        "MBPP-verified_task_48",
+        "VerusBench_MBPP_task_id_399",
+        "VeriCoding_VS0007_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0005_vericoded"
+    ],
+    "VeriCoding_VT0118_vericoded": [
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0132_vericoded",
+        "VeriCoding_VT0125_vericoded"
+    ],
+    "VeriCoding_VT0334_vericoded": [
+        "VeriCoding_VT0332_vericoded",
+        "VeriCoding_VT0037_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0280_vericoded"
+    ],
+    "VeriCoding_VA0152_vericoded": [
+        "DAFNY2VERUS-COLLECTION_3",
+        "VeriCoding_VA0644_vericoded",
+        "VerusBench_Diffy_s5lif",
+        "DAFNY2VERUS-COLLECTION_202",
+        "VerusBench_Diffy_s42if"
+    ],
+    "VeriCoding_VT0007_vericoded": [
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VS0013_vericoded",
+        "VeriCoding_VV0136_vericoded",
+        "VeriCoding_VD0056_vericoded",
+        "VerusBench_MBPP_task_id_307"
+    ],
+    "VeriCoding_VH0011_vericoded": [
+        "HumanEval-Verus_task_21",
+        "VeriCoding_VS0007_vericoded",
+        "VerusBench_MBPP_task_id_399",
+        "MBPP-verified_task_48",
+        "VeriCoding_VJ0082_vericoded"
+    ],
+    "VeriCoding_VT0026_vericoded": [
+        "VeriCoding_VT0022_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VerusBench_CloverBench_array_product_strong",
+        "VeriCoding_VT0081_vericoded",
+        "VerusBench_MBPP_task_id_445"
+    ],
+    "VeriCoding_VD0729_vericoded": [
+        "VeriCoding_VD0791_vericoded",
+        "VeriCoding_VA0018_vericoded",
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VA0230_vericoded",
+        "VeriCoding_VA0575_vericoded"
+    ],
+    "VeriCoding_VA0534_vericoded": [
+        "VeriCoding_VA0065_vericoded",
+        "VeriCoding_VA0117_vericoded",
+        "VeriCoding_VA0638_vericoded",
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0264_vericoded"
+    ],
+    "VeriCoding_VJ0090_vericoded": [
+        "MBPP-verified_task_25",
+        "VerusBench_MBPP_task_id_445",
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_MBPP_task_id_616",
+        "MBPP-verified_task_7"
+    ],
+    "VeriCoding_VT0280_vericoded": [
+        "VeriCoding_VT0262_vericoded",
+        "VeriCoding_VS0037_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VeriCoding_VT0557_vericoded"
+    ],
+    "VeriCoding_VT0420_vericoded": [
+        "VeriCoding_VT0497_vericoded",
+        "VeriCoding_VT0522_vericoded",
+        "VeriCoding_VT0418_vericoded",
+        "VeriCoding_VT0010_vericoded",
+        "VeriCoding_VT0057_vericoded"
+    ],
+    "VeriCoding_VJ0084_vericoded": [
+        "MBPP-verified_task_71",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_MBPP_task_id_249",
+        "VeriCoding_VJ0131_vericoded",
+        "VerusBench_MBPP_task_id_808"
+    ],
+    "VeriCoding_VT0655_vericoded": [
+        "VerusBench_MBPP_task_id_798",
+        "MBPP-verified_task_43",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VT0071_vericoded"
+    ],
+    "VeriCoding_VT0599_vericoded": [
+        "VeriCoding_VT0595_vericoded",
+        "VeriCoding_VT0598_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0586_vericoded"
+    ],
+    "VeriCoding_VH0095_vericoded": [
+        "VeriCoding_VJ0100_vericoded",
+        "VeriCoding_VA0612_vericoded",
+        "VeriCoding_VH0053_vericoded",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VH0025_vericoded"
+    ],
+    "VeriCoding_VV0151_vericoded": [
+        "VeriCoding_VD0167_vericoded",
+        "VeriCoding_VH0012_vericoded",
+        "VeriCoding_VH0057_vericoded",
+        "VeriCoding_VH0014_vericoded",
+        "VeriCoding_VB0002_vericoded"
+    ],
+    "VeriCoding_VS0007_vericoded": [
+        "VerusBench_MBPP_task_id_399",
+        "MBPP-verified_task_48",
+        "VeriCoding_VS0005_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VJ0082_vericoded"
+    ],
+    "VeriCoding_VT0483_vericoded": [
+        "VeriCoding_VT0457_vericoded",
+        "VeriCoding_VT0376_vericoded",
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0418_vericoded",
+        "VeriCoding_VT0377_vericoded"
+    ],
+    "VeriCoding_VD0721_vericoded": [
+        "VeriCoding_VV0090_vericoded",
+        "DAFNY2VERUS-COLLECTION_22",
+        "VerusBench_MBPP_task_id_433",
+        "MBPP-verified_task_1",
+        "VeriCoding_VJ0088_vericoded"
+    ],
+    "VeriCoding_VT0169_vericoded": [
+        "VeriCoding_VT0194_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VT0174_vericoded",
+        "VeriCoding_VT0187_vericoded"
+    ],
+    "VeriCoding_VT0642_vericoded": [
+        "VeriCoding_VT0639_vericoded",
+        "VerusBench_MBPP_task_id_424",
+        "MBPP-verified_task_5",
+        "VerusBench_MBPP_task_id_262",
+        "VeriCoding_VD0716_vericoded"
+    ],
+    "VeriCoding_VT0418_vericoded": [
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0420_vericoded",
+        "VeriCoding_VT0469_vericoded",
+        "VeriCoding_VT0495_vericoded",
+        "VeriCoding_VT0483_vericoded"
+    ],
+    "VeriCoding_VJ0160_vericoded": [
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VD0081_vericoded",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "VeriCoding_VT0403_vericoded": [
+        "VeriCoding_VT0376_vericoded",
+        "VeriCoding_VT0377_vericoded",
+        "VeriCoding_VT0522_vericoded",
+        "VeriCoding_VT0497_vericoded",
+        "VeriCoding_VT0483_vericoded"
+    ],
+    "VeriCoding_VT0590_vericoded": [
+        "VeriCoding_VT0567_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VT0593_vericoded",
+        "DAFNY2VERUS-COLLECTION_117"
+    ],
+    "VeriCoding_VA0589_vericoded": [
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VH0074_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0176_vericoded",
+        "VeriCoding_VA0299_vericoded"
+    ],
+    "VeriCoding_VT0557_vericoded": [
+        "VeriCoding_VT0568_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VT0262_vericoded",
+        "VeriCoding_VT0280_vericoded"
+    ],
+    "VeriCoding_VH0040_vericoded": [
+        "VeriCoding_VH0041_vericoded",
+        "VeriCoding_VH0052_vericoded",
+        "VerusBench_MBPP_task_id_424",
+        "VeriCoding_VH0053_vericoded",
+        "VeriCoding_VD0082_vericoded"
+    ],
+    "VeriCoding_VD0744_vericoded": [
+        "VeriCoding_VJ0101_vericoded",
+        "MBPP-verified_task_58",
+        "VerusBench_MBPP_task_id_567",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VV0090_vericoded"
+    ],
+    "VeriCoding_VV0083_vericoded": [
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34",
+        "VerusBench_CloverBench_is_prime",
+        "VerusBench_CloverBench_cal_div",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "VeriCoding_VA0211_vericoded": [
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VH0086_vericoded",
+        "VeriCoding_VA0173_vericoded"
+    ],
+    "VeriCoding_VT0546_vericoded": [
+        "VeriCoding_VT0548_vericoded",
+        "VeriCoding_VT0541_vericoded",
+        "VeriCoding_VT0540_vericoded",
+        "VeriCoding_VT0545_vericoded",
+        "VerusBench_Diffy_s52if"
+    ],
+    "VeriCoding_VD0275_vericoded": [
+        "VeriCoding_VD0432_vericoded",
+        "VeriCoding_VD0897_vericoded",
+        "VeriCoding_VD0844_vericoded",
+        "VeriCoding_VD0454_vericoded",
+        "DAFNY2VERUS-COLLECTION_82"
+    ],
+    "VeriCoding_VT0293_vericoded": [
+        "VeriCoding_VS0010_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0335_vericoded",
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VS0033_vericoded"
+    ],
+    "VeriCoding_VH0055_vericoded": [
+        "HumanEval-Verus_task_62",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VV0090_vericoded",
+        "MBPP-verified_task_1",
+        "VeriCoding_VS0031_vericoded"
+    ],
+    "VeriCoding_VD0254_vericoded": [
+        "DAFNY2VERUS-COLLECTION_100",
+        "VeriCoding_VD0050_vericoded",
+        "VeriCoding_VD0561_vericoded",
+        "VeriCoding_VJ0142_vericoded",
+        "VerusBench_CloverBench_binary_search"
+    ],
+    "VeriCoding_VJ0104_vericoded": [
+        "MBPP-verified_task_72",
+        "VerusBench_MBPP_task_id_576",
+        "MBPP-verified_task_45",
+        "VerusBench_MBPP_task_id_69",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VeriCoding_VD0587_vericoded": [
+        "VerusBench_MBPP_task_id_142",
+        "MBPP-verified_task_38",
+        "VeriCoding_VV0095_vericoded",
+        "VerusBench_MBPP_task_id_472",
+        "VerusBench_MBPP_task_id_808"
+    ],
+    "VeriCoding_VA0669_vericoded": [
+        "VeriCoding_VA0151_vericoded",
+        "VeriCoding_VA0570_vericoded",
+        "VeriCoding_VA0361_vericoded",
+        "VeriCoding_VA0253_vericoded",
+        "VeriCoding_VA0229_vericoded"
+    ],
+    "VeriCoding_VA0661_vericoded": [
+        "VeriCoding_VA0187_vericoded",
+        "VeriCoding_VA0455_vericoded",
+        "VeriCoding_VA0523_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0493_vericoded"
+    ],
+    "VeriCoding_VD0580_vericoded": [
+        "DAFNY2VERUS-COLLECTION_18",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0044_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "DAFNY2VERUS-COLLECTION_26"
+    ],
+    "VeriCoding_VV0162_vericoded": [
+        "DAFNY2VERUS-COLLECTION_50",
+        "VeriCoding_VJ0111_vericoded",
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VJ0107_vericoded",
+        "VerusBench_MBPP_task_id_610"
+    ],
+    "VeriCoding_VA0550_vericoded": [
+        "VeriCoding_VJ0118_vericoded",
+        "MBPP-verified_task_66",
+        "VeriCoding_VJ0072_vericoded",
+        "VerusBench_MBPP_task_id_732",
+        "MBPP-verified_task_74"
+    ],
+    "VeriCoding_VD0167_vericoded": [
+        "VeriCoding_VV0151_vericoded",
+        "VeriCoding_VD0256_vericoded",
+        "VeriCoding_VH0012_vericoded",
+        "VeriCoding_VH0014_vericoded",
+        "VerusBench_MBPP_task_id_290"
+    ],
+    "VeriCoding_VD0669_vericoded": [
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VJ0000_vericoded"
+    ],
+    "VeriCoding_VJ0120_vericoded": [
+        "MBPP-verified_task_53",
+        "VerusBench_MBPP_task_id_741",
+        "DAFNY2VERUS-COLLECTION_45",
+        "VeriCoding_VH0057_vericoded",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "VeriCoding_VA0653_vericoded": [
+        "VeriCoding_VA0306_vericoded",
+        "VeriCoding_VA0516_vericoded",
+        "VeriCoding_VA0496_vericoded",
+        "VeriCoding_VA0316_vericoded",
+        "VeriCoding_VD0588_vericoded"
+    ],
+    "VeriCoding_VD0432_vericoded": [
+        "VeriCoding_VD0897_vericoded",
+        "VeriCoding_VD0844_vericoded",
+        "VeriCoding_VD0275_vericoded",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VD0072_vericoded"
+    ],
+    "VeriCoding_VJ0065_vericoded": [
+        "MBPP-verified_task_70",
+        "VerusBench_MBPP_task_id_105",
+        "VeriCoding_VD0665_vericoded",
+        "VerusBench_Diffy_s1if",
+        "VerusBench_MBPP_task_id_808"
+    ],
+    "VeriCoding_VJ0079_vericoded": [
+        "MBPP-verified_task_15",
+        "VerusBench_MBPP_task_id_273",
+        "MBPP-verified_task_7",
+        "VerusBench_MBPP_task_id_616",
+        "VeriCoding_VJ0090_vericoded"
+    ],
+    "VeriCoding_VH0138_vericoded": [
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VV0082_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0593_vericoded"
+    ],
+    "VeriCoding_VJ0142_vericoded": [
+        "DAFNY2VERUS-COLLECTION_100",
+        "VeriCoding_VD0050_vericoded",
+        "VerusBench_CloverBench_binary_search",
+        "VeriCoding_VD0561_vericoded",
+        "VeriCoding_VJ0001_vericoded"
+    ],
+    "VeriCoding_VA0516_vericoded": [
+        "VeriCoding_VA0653_vericoded",
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0316_vericoded",
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0622_vericoded"
+    ],
+    "VeriCoding_VJ0064_vericoded": [
+        "MBPP-verified_task_28",
+        "VerusBench_MBPP_task_id_95",
+        "VerusBench_MBPP_task_id_457",
+        "MBPP-verified_task_14",
+        "VerusBench_MBPP_task_id_290"
+    ],
+    "VeriCoding_VJ0057_vericoded": [
+        "MBPP-verified_task_73",
+        "VerusBench_MBPP_task_id_3",
+        "VeriCoding_VJ0110_vericoded",
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34"
+    ],
+    "VeriCoding_VV0029_vericoded": [
+        "HumanEval-Verus_task_68",
+        "VeriCoding_VV0095_vericoded",
+        "MBPP-verified_task_78",
+        "VerusBench_MBPP_task_id_472",
+        "VeriCoding_VJ0161_vericoded"
+    ],
+    "VeriCoding_VT0568_vericoded": [
+        "VeriCoding_VT0593_vericoded",
+        "VeriCoding_VT0166_vericoded",
+        "VeriCoding_VT0567_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VT0557_vericoded"
+    ],
+    "VeriCoding_VT0132_vericoded": [
+        "VeriCoding_VT0123_vericoded",
+        "VeriCoding_VT0130_vericoded",
+        "VeriCoding_VT0134_vericoded",
+        "VeriCoding_VT0125_vericoded",
+        "VeriCoding_VT0118_vericoded"
+    ],
+    "VeriCoding_VT0376_vericoded": [
+        "VeriCoding_VT0377_vericoded",
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0483_vericoded",
+        "VeriCoding_VT0403_vericoded",
+        "VeriCoding_VT0457_vericoded"
+    ],
+    "VeriCoding_VT0192_vericoded": [
+        "VeriCoding_VD0719_vericoded",
+        "VeriCoding_VD0056_vericoded",
+        "VeriCoding_VT0194_vericoded",
+        "VeriCoding_VV0136_vericoded",
+        "VerusBench_CloverBench_array_concat_strong"
+    ],
+    "VeriCoding_VH0025_vericoded": [
+        "HumanEval-Verus_task_46",
+        "VeriCoding_VJ0100_vericoded",
+        "VeriCoding_VD0741_vericoded",
+        "VeriCoding_VJ0114_vericoded",
+        "MBPP-verified_task_27"
+    ],
+    "VeriCoding_VV0040_vericoded": [
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VD0256_vericoded",
+        "VeriCoding_VV0039_vericoded",
+        "VeriCoding_VV0156_vericoded"
+    ],
+    "VeriCoding_VS0005_vericoded": [
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0006_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VerusBench_MBPP_task_id_399",
+        "MBPP-verified_task_48"
+    ],
+    "VeriCoding_VA0115_vericoded": [
+        "DAFNY2VERUS-COLLECTION_79",
+        "VerusBench_CloverBench_linear_search2",
+        "VeriCoding_VV0148_vericoded",
+        "VerusBench_Misc_linearsearch",
+        "DAFNY2VERUS-COLLECTION_98"
+    ],
+    "VeriCoding_VV0082_vericoded": [
+        "DAFNY2VERUS-COLLECTION_41",
+        "VerusBench_MBPP_task_id_62",
+        "MBPP-verified_task_29",
+        "VeriCoding_VJ0060_vericoded",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "VeriCoding_VT0055_vericoded": [
+        "VeriCoding_VT0053_vericoded",
+        "VeriCoding_VS0054_vericoded",
+        "VeriCoding_VD0267_vericoded",
+        "VeriCoding_VT0235_vericoded",
+        "VeriCoding_VT0081_vericoded"
+    ],
+    "VeriCoding_VJ0105_vericoded": [
+        "MBPP-verified_task_24",
+        "VerusBench_MBPP_task_id_578",
+        "VeriCoding_VD0045_vericoded",
+        "VeriCoding_VT0047_vericoded",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "VeriCoding_VD0924_vericoded": [
+        "HumanEval-Verus_task_54",
+        "VerusBench_MBPP_task_id_94",
+        "VeriCoding_VD0662_vericoded",
+        "VerusBench_MBPP_task_id_567",
+        "MBPP-verified_task_31"
+    ],
+    "VeriCoding_VD0073_vericoded": [
+        "VeriCoding_VJ0000_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VV0135_vericoded"
+    ],
+    "VeriCoding_VV0095_vericoded": [
+        "VeriCoding_VD0735_vericoded",
+        "VerusBench_MBPP_task_id_472",
+        "MBPP-verified_task_78",
+        "VeriCoding_VJ0101_vericoded",
+        "VeriCoding_VD0744_vericoded"
+    ],
+    "VeriCoding_VD0012_vericoded": [
+        "VeriCoding_VD0754_vericoded",
+        "DAFNY2VERUS-COLLECTION_21",
+        "VeriCoding_VV0177_vericoded",
+        "DAFNY2VERUS-COLLECTION_18",
+        "DAFNY2VERUS-COLLECTION_26"
+    ],
+    "VeriCoding_VD0768_vericoded": [
+        "VeriCoding_VD0256_vericoded",
+        "DAFNY2VERUS-COLLECTION_100",
+        "VerusBench_MBPP_task_id_476",
+        "VeriCoding_VD0050_vericoded",
+        "VerusBench_Misc_findmax"
+    ],
+    "VeriCoding_VA0117_vericoded": [
+        "VeriCoding_VA0422_vericoded",
+        "VeriCoding_VA0530_vericoded",
+        "VeriCoding_VA0119_vericoded",
+        "VeriCoding_VA0556_vericoded",
+        "VeriCoding_VA0671_vericoded"
+    ],
+    "VeriCoding_VT0165_vericoded": [
+        "VeriCoding_VT0556_vericoded",
+        "VeriCoding_VT0567_vericoded",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "VeriCoding_VT0575_vericoded"
+    ],
+    "VeriCoding_VA0515_vericoded": [
+        "VerusBench_MBPP_task_id_624",
+        "VerusBench_MBPP_task_id_477",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VJ0114_vericoded",
+        "VeriCoding_VA0622_vericoded"
+    ],
+    "VeriCoding_VD0578_vericoded": [
+        "HumanEval-Verus_task_60",
+        "HumanEval-Verus_task_78",
+        "VeriCoding_VA0612_vericoded",
+        "VerusBench_MBPP_task_id_18",
+        "VeriCoding_VH0027_vericoded"
+    ],
+    "VeriCoding_VA0638_vericoded": [
+        "VeriCoding_VA0065_vericoded",
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0665_vericoded",
+        "VeriCoding_VA0580_vericoded",
+        "VeriCoding_VA0622_vericoded"
+    ],
+    "VeriCoding_VA0070_vericoded": [
+        "VeriCoding_VA0523_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VA0475_vericoded"
+    ],
+    "VeriCoding_VT0545_vericoded": [
+        "VeriCoding_VT0548_vericoded",
+        "VeriCoding_VT0540_vericoded",
+        "VeriCoding_VT0541_vericoded",
+        "VeriCoding_VT0546_vericoded",
+        "VeriCoding_VT0658_vericoded"
+    ],
+    "VeriCoding_VV0089_vericoded": [
+        "DAFNY2VERUS-COLLECTION_111",
+        "MBPP-verified_task_19",
+        "VerusBench_MBPP_task_id_431",
+        "VeriCoding_VJ0087_vericoded",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "VeriCoding_VJ0161_vericoded": [
+        "HumanEval-Verus_task_20",
+        "VeriCoding_VH0092_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "DAFNY2VERUS-COLLECTION_14",
+        "VeriCoding_VJ0020_vericoded"
+    ],
+    "VeriCoding_VA0085_vericoded": [
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VT0589_vericoded",
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VA0530_vericoded"
+    ],
+    "VeriCoding_VJ0107_vericoded": [
+        "MBPP-verified_task_65",
+        "VerusBench_MBPP_task_id_586",
+        "VeriCoding_VD0044_vericoded",
+        "VeriCoding_VJ0077_vericoded",
+        "VerusBench_MBPP_task_id_262"
+    ],
+    "VeriCoding_VJ0087_vericoded": [
+        "MBPP-verified_task_19",
+        "VerusBench_MBPP_task_id_431",
+        "DAFNY2VERUS-COLLECTION_111",
+        "VeriCoding_VV0089_vericoded",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "VeriCoding_VJ0072_vericoded": [
+        "MBPP-verified_task_74",
+        "VerusBench_MBPP_task_id_230",
+        "VeriCoding_VJ0096_vericoded",
+        "VeriCoding_VJ0159_vericoded",
+        "MBPP-verified_task_61"
+    ],
+    "VeriCoding_VA0291_vericoded": [
+        "VeriCoding_VA0514_vericoded",
+        "VeriCoding_VA0523_vericoded",
+        "VeriCoding_VA0070_vericoded",
+        "VeriCoding_VA0659_vericoded",
+        "VeriCoding_VA0532_vericoded"
+    ],
+    "VeriCoding_VA0637_vericoded": [
+        "VeriCoding_VA0230_vericoded",
+        "VeriCoding_VA0673_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0590_vericoded",
+        "VeriCoding_VD0791_vericoded"
+    ],
+    "VeriCoding_VA0455_vericoded": [
+        "VeriCoding_VA0661_vericoded",
+        "VeriCoding_VA0556_vericoded",
+        "VeriCoding_VA0187_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0057_vericoded"
+    ],
+    "VeriCoding_VD0151_vericoded": [
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_6",
+        "DAFNY2VERUS-COLLECTION_44",
+        "VeriCoding_VJ0020_vericoded"
+    ],
+    "VeriCoding_VT0457_vericoded": [
+        "VeriCoding_VT0483_vericoded",
+        "VeriCoding_VT0406_vericoded",
+        "VeriCoding_VT0376_vericoded",
+        "VeriCoding_VT0403_vericoded",
+        "VeriCoding_VT0377_vericoded"
+    ],
+    "VeriCoding_VD0727_vericoded": [
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "HumanEval-Verus_task_8",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VD0073_vericoded"
+    ],
+    "VeriCoding_VH0092_vericoded": [
+        "VeriCoding_VJ0161_vericoded",
+        "HumanEval-Verus_task_20",
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VS0033_vericoded",
+        "DAFNY2VERUS-COLLECTION_1"
+    ],
+    "VeriCoding_VA0590_vericoded": [
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VH0036_vericoded",
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VJ0124_vericoded",
+        "MBPP-verified_task_26"
+    ],
+    "VeriCoding_VT0269_vericoded": [
+        "VeriCoding_VT0146_vericoded",
+        "VeriCoding_VD0791_vericoded",
+        "VeriCoding_VD0729_vericoded",
+        "VerusBench_MBPP_task_id_113",
+        "VeriCoding_VS0032_vericoded"
+    ],
+    "VeriCoding_VT0574_vericoded": [
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0280_vericoded",
+        "VeriCoding_VT0262_vericoded",
+        "VeriCoding_VT0020_vericoded",
+        "VeriCoding_VT0037_vericoded"
+    ],
+    "VeriCoding_VH0086_vericoded": [
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0229_vericoded",
+        "VeriCoding_VA0173_vericoded",
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0487_vericoded"
+    ],
+    "VeriCoding_VJ0054_vericoded": [
+        "VeriCoding_VJ0053_vericoded",
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VeriCoding_VJ0036_vericoded",
+        "VerusBench_Diffy_sina1"
+    ],
+    "VeriCoding_VA0575_vericoded": [
+        "VeriCoding_VA0002_vericoded",
+        "VeriCoding_VD0729_vericoded",
+        "VeriCoding_VA0176_vericoded",
+        "VeriCoding_VA0018_vericoded",
+        "VeriCoding_VA0673_vericoded"
+    ],
+    "VeriCoding_VD0113_vericoded": [
+        "VeriCoding_VD0151_vericoded",
+        "VeriCoding_VD0266_vericoded",
+        "DAFNY2VERUS-COLLECTION_1",
+        "DAFNY2VERUS-COLLECTION_11",
+        "DAFNY2VERUS-COLLECTION_117"
+    ],
+    "VeriCoding_VJ0016_vericoded": [
+        "VerusBench_Misc_fib",
+        "HumanEval-Verus_task_63",
+        "HumanEval-Verus_task_65",
+        "HumanEval-Verus_task_76",
+        "VeriCoding_VT0029_vericoded"
+    ],
+    "VeriCoding_VJ0096_vericoded": [
+        "MBPP-verified_task_61",
+        "VeriCoding_VJ0159_vericoded",
+        "VerusBench_MBPP_task_id_474",
+        "MBPP-verified_task_74",
+        "VeriCoding_VJ0072_vericoded"
+    ],
+    "VeriCoding_VA0361_vericoded": [
+        "VeriCoding_VA0151_vericoded",
+        "VeriCoding_VA0570_vericoded",
+        "VeriCoding_VA0669_vericoded",
+        "VeriCoding_VA0589_vericoded",
+        "VeriCoding_VH0086_vericoded"
+    ],
+    "VeriCoding_VA0487_vericoded": [
+        "VeriCoding_VA0049_vericoded",
+        "VeriCoding_VA0123_vericoded",
+        "VeriCoding_VA0211_vericoded",
+        "VeriCoding_VA0590_vericoded",
+        "VeriCoding_VH0086_vericoded"
+    ],
+    "VeriCoding_VT0218_vericoded": [
+        "VeriCoding_VT0209_vericoded",
+        "VeriCoding_VT0109_vericoded",
+        "VeriCoding_VT0135_vericoded",
+        "VeriCoding_VS0028_vericoded",
+        "VeriCoding_VT0332_vericoded"
+    ],
+    "VeriCoding_VS0049_vericoded": [
+        "VeriCoding_VT0357_vericoded",
+        "DAFNY2VERUS-COLLECTION_87",
+        "HumanEval-Verus_task_50",
+        "VerusBench_MBPP_task_id_133",
+        "MBPP-verified_task_40"
+    ],
+    "VeriCoding_VD0197_vericoded": [
+        "VeriCoding_VD0669_vericoded",
+        "VeriCoding_VV0178_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VT0658_vericoded"
+    ],
+    "VeriCoding_VA0188_vericoded": [
+        "VeriCoding_VA0299_vericoded",
+        "VeriCoding_VA0533_vericoded",
+        "VeriCoding_VA0621_vericoded",
+        "VeriCoding_VA0514_vericoded",
+        "VeriCoding_VA0493_vericoded"
+    ],
+    "VeriCoding_VA0119_vericoded": [
+        "VeriCoding_VA0187_vericoded",
+        "VeriCoding_VA0644_vericoded",
+        "VeriCoding_VA0493_vericoded",
+        "VeriCoding_VA0176_vericoded",
+        "VeriCoding_VA0589_vericoded"
+    ],
+    "VeriCoding_VA0065_vericoded": [
+        "VeriCoding_VA0569_vericoded",
+        "VeriCoding_VA0606_vericoded",
+        "VeriCoding_VA0638_vericoded",
+        "VeriCoding_VA0146_vericoded",
+        "VeriCoding_VA0620_vericoded"
+    ],
+    "VeriCoding_VA0612_vericoded": [
+        "HumanEval-Verus_task_60",
+        "VeriCoding_VH0095_vericoded",
+        "VeriCoding_VA0129_vericoded",
+        "HumanEval-Verus_task_78",
+        "VeriCoding_VD0578_vericoded"
+    ],
+    "VeriCoding_VD0804_vericoded": [
+        "VerusBench_MBPP_task_id_142",
+        "VeriCoding_VV0135_vericoded",
+        "MBPP-verified_task_38",
+        "VeriCoding_VA0671_vericoded",
+        "VeriCoding_VV0178_vericoded"
+    ],
+    "VeriCoding_VD0082_vericoded": [
+        "DAFNY2VERUS-COLLECTION_104",
+        "VeriCoding_VJ0121_vericoded",
+        "VerusBench_MBPP_task_id_743",
+        "MBPP-verified_task_57",
+        "VeriCoding_VJ0160_vericoded"
+    ],
+    "VeriCoding_VV0124_vericoded": [
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VJ0126_vericoded",
+        "MBPP-verified_task_6",
+        "VerusBench_MBPP_task_id_790",
+        "VeriCoding_VD0799_vericoded"
+    ],
+    "VeriCoding_VT0284_vericoded": [
+        "VeriCoding_VT0283_vericoded",
+        "VeriCoding_VT0287_vericoded",
+        "VeriCoding_VT0334_vericoded",
+        "VeriCoding_VT0332_vericoded",
+        "VeriCoding_VT0522_vericoded"
+    ],
+    "VeriCoding_VA0083_vericoded": [
+        "VeriCoding_VA0279_vericoded",
+        "VeriCoding_VA0590_vericoded",
+        "VeriCoding_VA0487_vericoded",
+        "VeriCoding_VA0637_vericoded",
+        "VeriCoding_VA0152_vericoded"
+    ],
+    "VeriCoding_VD0088_vericoded": [
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0257_vericoded",
+        "VeriCoding_VD0756_vericoded",
+        "VeriCoding_VD0771_vericoded",
+        "VeriCoding_VD0085_vericoded"
+    ],
+    "VeriCoding_VS0033_vericoded": [
+        "VeriCoding_VT0586_vericoded",
+        "VeriCoding_VT0590_vericoded",
+        "DAFNY2VERUS-COLLECTION_117",
+        "VeriCoding_VT0575_vericoded",
+        "VeriCoding_VT0556_vericoded"
+    ],
+    "VeriCoding_VJ0110_vericoded": [
+        "MBPP-verified_task_34",
+        "VerusBench_MBPP_task_id_605",
+        "VeriCoding_VJ0057_vericoded",
+        "HumanEval-Verus_task_51",
+        "VerusBench_MBPP_task_id_3"
+    ],
+    "VeriCoding_VJ0101_vericoded": [
+        "MBPP-verified_task_58",
+        "VerusBench_MBPP_task_id_567",
+        "VeriCoding_VD0744_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "VeriCoding_VV0154_vericoded": [
+        "VeriCoding_VD0071_vericoded",
+        "VeriCoding_VJ0153_vericoded",
+        "DAFNY2VERUS-COLLECTION_38",
+        "DAFNY2VERUS-COLLECTION_117",
+        "DAFNY2VERUS-COLLECTION_35"
+    ],
+    "VeriCoding_VJ0053_vericoded": [
+        "VeriCoding_VJ0052_vericoded",
+        "VeriCoding_VJ0054_vericoded",
+        "VeriCoding_VJ0051_vericoded",
+        "VeriCoding_VJ0035_vericoded",
+        "VeriCoding_VJ0022_vericoded"
+    ],
+    "VeriCoding_VS0008_vericoded": [
+        "VeriCoding_VT0044_vericoded",
+        "VeriCoding_VT0172_vericoded",
+        "VeriCoding_VT0043_vericoded",
+        "VeriCoding_VT0006_vericoded",
+        "VeriCoding_VT0178_vericoded"
+    ],
+    "VeriCoding_VS0011_vericoded": [
+        "VeriCoding_VS0054_vericoded",
+        "VeriCoding_VT0081_vericoded",
+        "VeriCoding_VT0235_vericoded",
+        "VeriCoding_VT0057_vericoded",
+        "VeriCoding_VS0008_vericoded"
+    ],
+    "VeriCoding_VV0156_vericoded": [
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VJ0000_vericoded",
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VV0135_vericoded"
+    ],
+    "VeriCoding_VV0178_vericoded": [
+        "VeriCoding_VD0669_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VJ0134_vericoded",
+        "VeriCoding_VV0040_vericoded"
+    ],
+    "VeriCoding_VV0086_vericoded": [
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VJ0000_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VV0040_vericoded"
+    ],
+    "VeriCoding_VJ0013_vericoded": [
+        "VerusBench_Misc_conditional_average",
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0655_vericoded",
+        "VerusBench_CloverBench_array_sum_strong",
+        "VeriCoding_VT0174_vericoded"
+    ],
+    "VeriCoding_VJ0000_vericoded": [
+        "VeriCoding_VD0073_vericoded",
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VV0086_vericoded",
+        "VeriCoding_VD0679_vericoded",
+        "VeriCoding_VV0135_vericoded"
+    ],
+    "VeriCoding_VD0265_vericoded": [
+        "VeriCoding_VD0431_vericoded",
+        "VeriCoding_VH0021_vericoded",
+        "HumanEval-Verus_task_32",
+        "DAFNY2VERUS-COLLECTION_2",
+        "VerusBench_CloverBench_is_prime"
+    ],
+    "VeriCoding_VJ0134_vericoded": [
+        "VeriCoding_VV0156_vericoded",
+        "VeriCoding_VV0135_vericoded",
+        "VeriCoding_VD0073_vericoded",
+        "DAFNY2VERUS-COLLECTION_87",
+        "VeriCoding_VV0178_vericoded"
+    ],
+    "VeriCoding_VT0174_vericoded": [
+        "VeriCoding_VT0194_vericoded",
+        "VeriCoding_VT0199_vericoded",
+        "VeriCoding_VT0187_vericoded",
+        "VeriCoding_VT0574_vericoded",
+        "VeriCoding_VV0177_vericoded"
+    ],
+    "VeriCoding_VD0756_vericoded": [
+        "VeriCoding_VD0771_vericoded",
+        "VeriCoding_VV0112_vericoded",
+        "VeriCoding_VD0088_vericoded",
+        "VeriCoding_VV0175_vericoded",
+        "VeriCoding_VD0257_vericoded"
+    ],
+    "VeriCoding_VJ0111_vericoded": [
+        "VerusBench_MBPP_task_id_610",
+        "MBPP-verified_task_33",
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VD0378_vericoded",
+        "DAFNY2VERUS-COLLECTION_50"
+    ],
+    "VeriCoding_VH0091_vericoded": [
+        "VeriCoding_VH0053_vericoded",
+        "VeriCoding_VH0052_vericoded",
+        "VeriCoding_VJ0098_vericoded",
+        "VeriCoding_VH0095_vericoded",
+        "MBPP-verified_task_69"
+    ],
+    "VeriCoding_VJ0133_vericoded": [
+        "VerusBench_Misc_trigger",
+        "VeriCoding_VV0177_vericoded",
+        "VerusBench_MBPP_task_id_284",
+        "MBPP-verified_task_16",
+        "VeriCoding_VJ0080_vericoded"
+    ],
+    "VeriCoding_VA0316_vericoded": [
+        "VeriCoding_VA0262_vericoded",
+        "VeriCoding_VA0561_vericoded",
+        "VeriCoding_VA0643_vericoded",
+        "VeriCoding_VA0667_vericoded",
+        "VeriCoding_VA0653_vericoded"
+    ],
+    "VeriCoding_VD0780_vericoded": [
+        "VerusBench_MBPP_task_id_644",
+        "MBPP-verified_task_50",
+        "VeriCoding_VD0081_vericoded",
+        "DAFNY2VERUS-COLLECTION_222",
+        "VeriCoding_VH0107_vericoded"
+    ],
+    "VeriCoding_VA0525_vericoded": [
+        "VerusBench_MBPP_task_id_95",
+        "VeriCoding_VH0134_vericoded",
+        "HumanEval-Verus_task_62",
+        "VeriCoding_VH0055_vericoded",
+        "VeriCoding_VD0073_vericoded"
+    ],
+    "VeriCoding_VH0005_vericoded": [
+        "VeriCoding_VJ0148_vericoded",
+        "HumanEval-Verus_task_15",
+        "VeriCoding_VJ0075_vericoded",
+        "MBPP-verified_task_64",
+        "VerusBench_MBPP_task_id_251"
+    ],
+    "MBPP-verified_task_39": [
+        "VerusBench_MBPP_task_id_447",
+        "DAFNY2VERUS-COLLECTION_8",
+        "MBPP-verified_task_12",
+        "VeriCoding_VJ0058_vericoded",
+        "VerusBench_MBPP_task_id_8"
+    ],
+    "MBPP-verified_task_41": [
+        "VerusBench_MBPP_task_id_262",
+        "VeriCoding_VJ0077_vericoded",
+        "VeriCoding_VD0149_vericoded",
+        "VerusBench_MBPP_task_id_586",
+        "MBPP-verified_task_65"
+    ],
+    "VeriCoding_VD0662_vericoded": [
+        "MBPP-verified_task_31",
+        "VerusBench_MBPP_task_id_94",
+        "VerusBench_MBPP_task_id_755",
+        "MBPP-verified_task_63",
+        "DAFNY2VERUS-COLLECTION_82"
+    ],
+    "MBPP-verified_task_52": [
+        "VerusBench_MBPP_task_id_18",
+        "MBPP-verified_task_61",
+        "HumanEval-Verus_task_60",
+        "VeriCoding_VJ0096_vericoded",
+        "VeriCoding_VJ0159_vericoded"
+    ],
+    "MBPP-verified_task_46": [
+        "VerusBench_MBPP_task_id_804",
+        "VeriCoding_VJ0129_vericoded",
+        "VerusBench_MBPP_task_id_790",
+        "MBPP-verified_task_35",
+        "VerusBench_MBPP_task_id_629"
+    ],
+    "MBPP-verified_task_20": [
+        "VerusBench_MBPP_task_id_760",
+        "VeriCoding_VJ0123_vericoded",
+        "DAFNY2VERUS-COLLECTION_19",
+        "VeriCoding_VD0790_vericoded",
+        "VerusBench_MBPP_task_id_284"
+    ],
+    "MBPP-verified_task_77": [
+        "VerusBench_MBPP_task_id_240",
+        "VeriCoding_VJ0073_vericoded",
+        "VeriCoding_VD0684_vericoded",
+        "VeriCoding_VD0771_vericoded",
+        "VeriCoding_VD0756_vericoded"
+    ],
+    "MBPP-verified_task_32": [
+        "VerusBench_MBPP_task_id_579",
+        "MBPP-verified_task_67",
+        "VerusBench_MBPP_task_id_769",
+        "MBPP-verified_task_2",
+        "VerusBench_MBPP_task_id_249"
+    ],
+    "MBPP-verified_task_22": [
+        "VerusBench_MBPP_task_id_145",
+        "MBPP-verified_task_9",
+        "VerusBench_MBPP_task_id_588",
+        "DAFNY2VERUS-COLLECTION_10",
+        "MBPP-verified_task_47"
+    ],
+    "MBPP-verified_task_60": [
+        "VerusBench_MBPP_task_id_170",
+        "MBPP-verified_task_43",
+        "VerusBench_MBPP_task_id_798",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VeriCoding_VJ0117_vericoded"
+    ],
+    "MBPP-verified_task_26": [
+        "VeriCoding_VJ0124_vericoded",
+        "VerusBench_MBPP_task_id_764",
+        "MBPP-verified_task_68",
+        "VerusBench_MBPP_task_id_113",
+        "HumanEval-Verus_task_79"
+    ],
+    "MBPP-verified_task_51": [
+        "VerusBench_MBPP_task_id_460",
+        "VeriCoding_VD0732_vericoded",
+        "DAFNY2VERUS-COLLECTION_90",
+        "VeriCoding_VV0177_vericoded",
+        "VeriCoding_VD0754_vericoded"
+    ],
+    "MBPP-verified_task_37": [
+        "VerusBench_MBPP_task_id_554",
+        "MBPP-verified_task_59",
+        "MBPP-verified_task_18",
+        "MBPP-verified_task_23",
+        "VerusBench_MBPP_task_id_807"
+    ],
+    "MBPP-verified_task_11": [
+        "VerusBench_MBPP_task_id_307",
+        "VeriCoding_VJ0081_vericoded",
+        "VerusBench_CloverBench_array_copy_strong",
+        "VeriCoding_VT0007_vericoded",
+        "VeriCoding_VV0136_vericoded"
+    ],
+    "MBPP-verified_task_65": [
+        "VerusBench_MBPP_task_id_586",
+        "VeriCoding_VJ0107_vericoded",
+        "VerusBench_CloverBench_array_append_strong",
+        "DAFNY2VERUS-COLLECTION_70",
+        "VeriCoding_VD0044_vericoded"
+    ],
+    "MBPP-verified_task_71": [
+        "VeriCoding_VJ0084_vericoded",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_2",
+        "VeriCoding_VJ0131_vericoded"
+    ],
+    "MBPP-verified_task_40": [
+        "VerusBench_MBPP_task_id_133",
+        "VerusBench_MBPP_task_id_798",
+        "MBPP-verified_task_43",
+        "VerusBench_MBPP_task_id_436",
+        "MBPP-verified_task_36"
+    ],
+    "MBPP-verified_task_48": [
+        "VerusBench_MBPP_task_id_399",
+        "VeriCoding_VJ0082_vericoded",
+        "VeriCoding_VS0007_vericoded",
+        "VeriCoding_VT0256_vericoded",
+        "VeriCoding_VS0005_vericoded"
+    ],
+    "MBPP-verified_task_15": [
+        "VeriCoding_VJ0079_vericoded",
+        "VerusBench_MBPP_task_id_273",
+        "MBPP-verified_task_25",
+        "MBPP-verified_task_7",
+        "VerusBench_MBPP_task_id_445"
+    ],
+    "MBPP-verified_task_16": [
+        "VeriCoding_VJ0080_vericoded",
+        "VerusBench_MBPP_task_id_284",
+        "VeriCoding_VD0700_vericoded",
+        "DAFNY2VERUS-COLLECTION_111",
+        "VerusBench_MBPP_task_id_760"
+    ],
+    "MBPP-verified_task_6": [
+        "VeriCoding_VJ0126_vericoded",
+        "VerusBench_MBPP_task_id_775",
+        "VeriCoding_VV0124_vericoded",
+        "MBPP-verified_task_35",
+        "VerusBench_MBPP_task_id_790"
+    ],
+    "MBPP-verified_task_55": [
+        "VeriCoding_VJ0119_vericoded",
+        "VerusBench_MBPP_task_id_733",
+        "DAFNY2VERUS-COLLECTION_55",
+        "VeriCoding_VJ0021_vericoded",
+        "VeriCoding_VV0148_vericoded"
+    ],
+    "MBPP-verified_task_43": [
+        "VerusBench_MBPP_task_id_798",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VerusBench_MBPP_task_id_170",
+        "MBPP-verified_task_60",
+        "VerusBench_CloverBench_array_sum_strong"
+    ],
+    "MBPP-verified_task_3": [
+        "VeriCoding_VJ0092_vericoded",
+        "VerusBench_MBPP_task_id_454",
+        "VeriCoding_VV0094_vericoded",
+        "VeriCoding_VH0050_vericoded",
+        "VeriCoding_VH0136_vericoded"
+    ],
+    "MBPP-verified_task_29": [
+        "VerusBench_MBPP_task_id_62",
+        "VeriCoding_VJ0060_vericoded",
+        "DAFNY2VERUS-COLLECTION_41",
+        "DAFNY2VERUS-COLLECTION_76",
+        "VeriCoding_VV0082_vericoded"
+    ],
+    "MBPP-verified_task_62": [
+        "MBPP-verified_task_30",
+        "VeriCoding_VJ0113_vericoded",
+        "VerusBench_MBPP_task_id_618",
+        "VerusBench_MBPP_task_id_261",
+        "MBPP-verified_task_7"
+    ],
+    "MBPP-verified_task_67": [
+        "VerusBench_MBPP_task_id_769",
+        "VerusBench_MBPP_task_id_579",
+        "MBPP-verified_task_32",
+        "VerusBench_MBPP_task_id_161",
+        "MBPP-verified_task_2"
+    ],
+    "MBPP-verified_task_28": [
+        "VerusBench_MBPP_task_id_95",
+        "VeriCoding_VJ0064_vericoded",
+        "VerusBench_MBPP_task_id_457",
+        "MBPP-verified_task_10",
+        "MBPP-verified_task_14"
+    ],
+    "MBPP-verified_task_73": [
+        "VerusBench_MBPP_task_id_3",
+        "VeriCoding_VJ0057_vericoded",
+        "VerusBench_MBPP_task_id_605",
+        "MBPP-verified_task_34",
+        "VeriCoding_VJ0110_vericoded"
+    ],
+    "MBPP-verified_task_14": [
+        "VerusBench_MBPP_task_id_457",
+        "MBPP-verified_task_28",
+        "VeriCoding_VJ0064_vericoded",
+        "VerusBench_MBPP_task_id_95",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "MBPP-verified_task_18": [
+        "VerusBench_MBPP_task_id_426",
+        "MBPP-verified_task_37",
+        "VerusBench_MBPP_task_id_554",
+        "VeriCoding_VD0714_vericoded",
+        "VerusBench_MBPP_task_id_412"
+    ],
+    "MBPP-verified_task_68": [
+        "VeriCoding_VJ0066_vericoded",
+        "VerusBench_MBPP_task_id_113",
+        "VerusBench_CloverBench_all_digits_strong",
+        "VerusBench_MBPP_task_id_764",
+        "VeriCoding_VJ0124_vericoded"
+    ],
+    "MBPP-verified_task_70": [
+        "VerusBench_MBPP_task_id_105",
+        "VeriCoding_VJ0065_vericoded",
+        "VeriCoding_VD0665_vericoded",
+        "VerusBench_MBPP_task_id_808",
+        "DAFNY2VERUS-COLLECTION_3"
+    ],
+    "MBPP-verified_task_4": [
+        "VeriCoding_VJ0132_vericoded",
+        "VerusBench_MBPP_task_id_809",
+        "VeriCoding_VJ0101_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VerusBench_MBPP_task_id_567"
+    ],
+    "MBPP-verified_task_9": [
+        "VerusBench_MBPP_task_id_588",
+        "MBPP-verified_task_22",
+        "VerusBench_MBPP_task_id_145",
+        "DAFNY2VERUS-COLLECTION_10",
+        "MBPP-verified_task_47"
+    ],
+    "MBPP-verified_task_12": [
+        "VeriCoding_VJ0058_vericoded",
+        "VerusBench_MBPP_task_id_8",
+        "DAFNY2VERUS-COLLECTION_16",
+        "VerusBench_MBPP_task_id_447",
+        "MBPP-verified_task_39"
+    ],
+    "MBPP-verified_task_27": [
+        "VerusBench_MBPP_task_id_557",
+        "VeriCoding_VD0741_vericoded",
+        "VeriCoding_VJ0100_vericoded",
+        "MBPP-verified_task_69",
+        "MBPP-verified_task_49"
+    ],
+    "MBPP-verified_task_61": [
+        "VeriCoding_VJ0096_vericoded",
+        "VeriCoding_VJ0159_vericoded",
+        "VerusBench_MBPP_task_id_474",
+        "MBPP-verified_task_74",
+        "VeriCoding_VJ0072_vericoded"
+    ],
+    "MBPP-verified_task_57": [
+        "VerusBench_MBPP_task_id_743",
+        "VeriCoding_VJ0121_vericoded",
+        "DAFNY2VERUS-COLLECTION_104",
+        "VeriCoding_VD0082_vericoded",
+        "VerusBench_MBPP_task_id_644"
+    ],
+    "MBPP-verified_task_76": [
+        "VerusBench_MBPP_task_id_2",
+        "VeriCoding_VJ0087_vericoded",
+        "MBPP-verified_task_19",
+        "VerusBench_MBPP_task_id_431",
+        "VerusBench_MBPP_task_id_249"
+    ],
+    "MBPP-verified_task_59": [
+        "VerusBench_MBPP_task_id_807",
+        "VeriCoding_VV0129_vericoded",
+        "VeriCoding_VD0807_vericoded",
+        "VerusBench_MBPP_task_id_554",
+        "MBPP-verified_task_37"
+    ],
+    "MBPP-verified_task_1": [
+        "VeriCoding_VJ0088_vericoded",
+        "VerusBench_MBPP_task_id_433",
+        "VeriCoding_VV0090_vericoded",
+        "DAFNY2VERUS-COLLECTION_22",
+        "VeriCoding_VD0721_vericoded"
+    ],
+    "MBPP-verified_task_64": [
+        "VeriCoding_VJ0075_vericoded",
+        "VerusBench_MBPP_task_id_251",
+        "VerusBench_CloverBench_array_append_strong",
+        "VeriCoding_VD0044_vericoded",
+        "DAFNY2VERUS-COLLECTION_70"
+    ],
+    "MBPP-verified_task_45": [
+        "VerusBench_MBPP_task_id_69",
+        "MBPP-verified_task_72",
+        "VerusBench_MBPP_task_id_576",
+        "VeriCoding_VJ0104_vericoded",
+        "VeriCoding_VJ0087_vericoded"
+    ],
+    "MBPP-verified_task_5": [
+        "VeriCoding_VJ0085_vericoded",
+        "VerusBench_MBPP_task_id_424",
+        "VeriCoding_VD0716_vericoded",
+        "DAFNY2VERUS-COLLECTION_58",
+        "VeriCoding_VD0588_vericoded"
+    ],
+    "MBPP-verified_task_2": [
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_76",
+        "VerusBench_MBPP_task_id_2",
+        "MBPP-verified_task_67",
+        "MBPP-verified_task_71"
+    ],
+    "MBPP-verified_task_78": [
+        "VerusBench_MBPP_task_id_472",
+        "VeriCoding_VV0095_vericoded",
+        "VeriCoding_VD0735_vericoded",
+        "MBPP-verified_task_58",
+        "VeriCoding_VJ0101_vericoded"
+    ],
+    "MBPP-verified_task_13": [
+        "VeriCoding_VJ0062_vericoded",
+        "VerusBench_MBPP_task_id_70",
+        "VerusBench_MBPP_task_id_290",
+        "VeriCoding_VS0018_vericoded",
+        "MBPP-verified_task_10"
+    ],
+    "MBPP-verified_task_66": [
+        "VeriCoding_VJ0118_vericoded",
+        "VerusBench_MBPP_task_id_732",
+        "MBPP-verified_task_74",
+        "VeriCoding_VJ0072_vericoded",
+        "VeriCoding_VJ0096_vericoded"
+    ],
+    "MBPP-verified_task_21": [
+        "VerusBench_MBPP_task_id_602",
+        "DAFNY2VERUS-COLLECTION_79",
+        "VeriCoding_VH0057_vericoded",
+        "VerusBench_MBPP_task_id_572",
+        "MBPP-verified_task_54"
+    ],
+    "MBPP-verified_task_25": [
+        "VeriCoding_VJ0090_vericoded",
+        "VerusBench_MBPP_task_id_445",
+        "MBPP-verified_task_7",
+        "VerusBench_CloverBench_array_product_strong",
+        "VerusBench_MBPP_task_id_616"
+    ],
+    "MBPP-verified_task_44": [
+        "VerusBench_MBPP_task_id_461",
+        "VeriCoding_VJ0094_vericoded",
+        "MBPP-verified_task_69",
+        "VerusBench_MBPP_task_id_624",
+        "VeriCoding_VJ0114_vericoded"
+    ],
+    "MBPP-verified_task_75": [
+        "VerusBench_MBPP_task_id_161",
+        "VeriCoding_VD0676_vericoded",
+        "MBPP-verified_task_67",
+        "VerusBench_MBPP_task_id_769",
+        "MBPP-verified_task_2"
+    ],
+    "MBPP-verified_task_36": [
+        "VerusBench_MBPP_task_id_436",
+        "VerusBench_MBPP_task_id_133",
+        "VeriCoding_VD0589_vericoded",
+        "MBPP-verified_task_40",
+        "DAFNY2VERUS-COLLECTION_186"
+    ],
+    "MBPP-verified_task_17": [
+        "VeriCoding_VJ0117_vericoded",
+        "VerusBench_MBPP_task_id_728",
+        "VerusBench_CloverBench_array_sum_strong",
+        "DAFNY2VERUS-COLLECTION_26",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "MBPP-verified_task_8": [
+        "VeriCoding_VJ0131_vericoded",
+        "VerusBench_MBPP_task_id_808",
+        "VerusBench_MBPP_task_id_414",
+        "VerusBench_MBPP_task_id_249",
+        "MBPP-verified_task_71"
+    ],
+    "MBPP-verified_task_50": [
+        "VerusBench_MBPP_task_id_644",
+        "VeriCoding_VD0539_vericoded",
+        "VeriCoding_VV0165_vericoded",
+        "VeriCoding_VJ0160_vericoded",
+        "DAFNY2VERUS-COLLECTION_222"
+    ],
+    "MBPP-verified_task_19": [
+        "VerusBench_MBPP_task_id_431",
+        "DAFNY2VERUS-COLLECTION_111",
+        "VeriCoding_VJ0087_vericoded",
+        "VeriCoding_VV0089_vericoded",
+        "VerusBench_MBPP_task_id_2"
+    ],
+    "MBPP-verified_task_34": [
+        "VerusBench_MBPP_task_id_605",
+        "VeriCoding_VJ0110_vericoded",
+        "MBPP-verified_task_73",
+        "HumanEval-Verus_task_51",
+        "VerusBench_CloverBench_is_prime"
+    ],
+    "MBPP-verified_task_54": [
+        "VerusBench_MBPP_task_id_572",
+        "HumanEval-Verus_task_44",
+        "VerusBench_Misc_deduplicate",
+        "VeriCoding_VV0062_vericoded",
+        "VerusBench_MBPP_task_id_161"
+    ],
+    "MBPP-verified_task_47": [
+        "VerusBench_MBPP_task_id_476",
+        "VerusBench_MBPP_task_id_588",
+        "MBPP-verified_task_9",
+        "VeriCoding_VV0155_vericoded",
+        "VeriCoding_VD0072_vericoded"
+    ],
+    "MBPP-verified_task_56": [
+        "VerusBench_MBPP_task_id_412",
+        "VeriCoding_VD0714_vericoded",
+        "MBPP-verified_task_18",
+        "VerusBench_MBPP_task_id_426",
+        "VerusBench_MBPP_task_id_554"
+    ],
+    "MBPP-verified_task_38": [
+        "VerusBench_MBPP_task_id_142",
+        "VeriCoding_VD0804_vericoded",
+        "VeriCoding_VD0587_vericoded",
+        "VeriCoding_VS0018_vericoded",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "MBPP-verified_task_49": [
+        "VerusBench_MBPP_task_id_477",
+        "VeriCoding_VV0097_vericoded",
+        "MBPP-verified_task_69",
+        "VeriCoding_VJ0114_vericoded",
+        "VeriCoding_VJ0098_vericoded"
+    ],
+    "MBPP-verified_task_72": [
+        "VerusBench_MBPP_task_id_576",
+        "VeriCoding_VJ0104_vericoded",
+        "MBPP-verified_task_45",
+        "VerusBench_MBPP_task_id_69",
+        "VerusBench_MBPP_task_id_809"
+    ],
+    "MBPP-verified_task_7": [
+        "VerusBench_MBPP_task_id_616",
+        "VeriCoding_VJ0112_vericoded",
+        "DAFNY2VERUS-COLLECTION_23",
+        "VerusBench_MBPP_task_id_618",
+        "MBPP-verified_task_62"
+    ],
+    "MBPP-verified_task_74": [
+        "VeriCoding_VJ0072_vericoded",
+        "VerusBench_MBPP_task_id_230",
+        "VeriCoding_VJ0096_vericoded",
+        "MBPP-verified_task_61",
+        "VeriCoding_VJ0159_vericoded"
+    ],
+    "MBPP-verified_task_58": [
+        "VeriCoding_VJ0101_vericoded",
+        "VerusBench_MBPP_task_id_567",
+        "VeriCoding_VD0744_vericoded",
+        "MBPP-verified_task_4",
+        "VerusBench_MBPP_task_id_433"
+    ],
+    "MBPP-verified_task_30": [
+        "MBPP-verified_task_62",
+        "VeriCoding_VJ0113_vericoded",
+        "VerusBench_MBPP_task_id_261",
+        "VerusBench_MBPP_task_id_618",
+        "MBPP-verified_task_7"
+    ],
+    "MBPP-verified_task_24": [
+        "VerusBench_MBPP_task_id_578",
+        "VeriCoding_VJ0105_vericoded",
+        "DAFNY2VERUS-COLLECTION_67",
+        "VeriCoding_VD0045_vericoded",
+        "VeriCoding_VD0577_vericoded"
+    ],
+    "MBPP-verified_task_35": [
+        "VerusBench_MBPP_task_id_790",
+        "VeriCoding_VD0799_vericoded",
+        "MBPP-verified_task_6",
+        "VeriCoding_VJ0126_vericoded",
+        "VerusBench_MBPP_task_id_775"
+    ],
+    "MBPP-verified_task_10": [
+        "VerusBench_MBPP_task_id_290",
+        "VeriCoding_VV0038_vericoded",
+        "MBPP-verified_task_28",
+        "VerusBench_MBPP_task_id_95",
+        "DAFNY2VERUS-COLLECTION_14"
+    ],
+    "MBPP-verified_task_33": [
+        "VerusBench_MBPP_task_id_610",
+        "VeriCoding_VJ0111_vericoded",
+        "VeriCoding_VD0765_vericoded",
+        "VeriCoding_VD0378_vericoded",
+        "DAFNY2VERUS-COLLECTION_50"
+    ],
+    "MBPP-verified_task_31": [
+        "VerusBench_MBPP_task_id_94",
+        "VeriCoding_VD0662_vericoded",
+        "VerusBench_MBPP_task_id_755",
+        "MBPP-verified_task_63",
+        "DAFNY2VERUS-COLLECTION_76"
+    ],
+    "MBPP-verified_task_53": [
+        "VeriCoding_VJ0120_vericoded",
+        "VerusBench_MBPP_task_id_741",
+        "DAFNY2VERUS-COLLECTION_45",
+        "VeriCoding_VH0057_vericoded",
+        "VerusBench_CloverBench_all_digits_strong"
+    ],
+    "MBPP-verified_task_23": [
+        "VerusBench_MBPP_task_id_629",
+        "MBPP-verified_task_37",
+        "VerusBench_MBPP_task_id_554",
+        "MBPP-verified_task_35",
+        "MBPP-verified_task_56"
+    ],
+    "MBPP-verified_task_69": [
+        "VeriCoding_VJ0114_vericoded",
+        "VerusBench_MBPP_task_id_624",
+        "MBPP-verified_task_49",
+        "VerusBench_MBPP_task_id_477",
+        "VeriCoding_VJ0098_vericoded"
+    ],
+    "MBPP-verified_task_63": [
+        "VerusBench_MBPP_task_id_755",
+        "VerusBench_MBPP_task_id_62",
+        "MBPP-verified_task_29",
+        "VerusBench_MBPP_task_id_94",
+        "DAFNY2VERUS-COLLECTION_41"
+    ]
+}

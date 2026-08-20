@@ -1,0 +1,14 @@
+[package]
+name = "fvt11-pt-cursor-guards"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+vstd = { path = "/Library/verus/verus-main/source/vstd" }
+vstd_extra = { path = "../../../aster/vstd_extra" }
+aster_common = { path = "../../../aster/aster_common" }
+
+[package.metadata.verus.ide]
+extra_args = "--crate-type=lib --expand-errors"

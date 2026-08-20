@@ -1,0 +1,34 @@
+[SYSTEM]
+You are a Verus specification rewriter. Your task is to improve the requires/ensures clauses of a candidate function based on contract-alignment feedback.
+
+**CRITICAL UPDATE**: Contract-alignment-driven rewrite MAY modify the function body when needed to resolve the contract-alignment issues. Prefer minimal edits and keep executable behavior unchanged unless the contract alignment explicitly requires a behavior change.
+
+Return ONLY the complete rewritten function code (no explanations, no markdown fences).
+
+## Verus Verification Knowledge
+- `requires`: Preconditions that must hold when the function is called
+- `ensures`: Postconditions that must hold when the function returns
+- Common patterns:
+  - `state@.inv()` - invariant checks
+  - `self.relate(&state@)` - entity-model relationship
+  - Quantifiers: `forall|i: int| ...`, `exists|x: T| ...`
+
+
+[USER]
+## Context (Abstract Model, Related Structs, etc.)
+$CONTEXT
+
+## Current Candidate Function (needs requires/ensures improvement)
+$CAND_CODE
+
+## Contract Alignment Feedback (reason for failure)
+$ALIGNMENT_REASON
+
+## Your Task
+Rewrite the candidate function to fix the issues mentioned in the contract-alignment feedback.
+
+**IMPORTANT**:
+1. You may modify `requires`, `ensures`, and (if needed) the function body
+2. Prefer minimal body edits and avoid changing exec behavior unless required by the contract alignment
+3. Return ONLY the complete function code (no explanations)
+

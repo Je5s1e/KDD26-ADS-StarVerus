@@ -1,0 +1,94 @@
+Your mission is to fix Verus verification failures of the form: `invariant not satisfied at end of loop body`.
+
+Goal: Ensure that the loop invariant holds *after* the loop body executes, assuming it held at the start of the body.
+
+### Common Root Causes
+1.  **Vector Push & Quantifiers**: You pushed an element to a vector `v`, but Verus doesn't automatically know that this new element satisfies the `forall|i| ... v[i]...` invariant.
+2.  **Variable Updates**: You updated a mutable variable (e.g., `i = i + 1`), but the invariant relating `i` to other state is no longer true with the new `i`.
+
+### Fix Strategy
+1.  **For Vector Push (Invariant Preservation)**:
+    - Verus loses track of vector properties after `push`. You MUST manually assert the invariant for the new element.
+    - **Step 1**: Use `gen_state()` or manual construction to get the new element.
+    - **Step 2**: `v.push(elem)`.
+    - **Step 3**: Immediately add a `proof` block. Assert the properties of `v[v.len()-1]` using the properties of `elem`.
+    - **Example**:
+      ```rust
+      let (elem, tracked model) = obj.gen_state();
+      // ... optional: assert(elem.inv()); ...
+      v.push((elem, model));
+      proof {
+          let last = v.len() - 1;
+          // CRITICAL: Connect the new element in the vector to the local `elem`
+          assert(v[last].0 == elem);
+          assert(v[last].1 == model);
+          assert(v[last].0.inv()); // Now Verus sees this holds
+      }
+      ```
+
+2.  **For Helper Functions (e.g. `gen_state`)**:
+    - If `gen_state` postconditions are too weak (e.g. missing `res.type == self.type`), manual assertions in the proof block will fail.
+    - **Fix**: Manually construct the struct instead of calling the helper, OR add assertions derived from local knowledge (e.g. `assert(elem.type.is_usable())` from a match arm).
+
+3.  **Escalation: Change the Loop Invariant (do NOT keep adding failing asserts)**:
+    - If your new asserts fail (AssertFail) or you keep patching the loop body without progress, the invariant itself is missing facts.
+    - Move loop-derived facts into the invariant instead of re-asserting them each iteration.
+    - If a fact is needed in the next iteration, it MUST be in the invariant; `proof { ... }` facts are local to the current loop body.
+    - Typical upgrades:
+      - **Prefix shape**: `out@ == f(inp@.take(i as int))` or `out@ == inp@.take(i as int)` for builders.
+      - **Coverage shape**: `forall|k: int| 0 <= k < i ==> ...` plus explicit witness for `k == i` case.
+      - **Bridge facts**: `out@.len() == i as int` or `i <= out.len()` when updates depend on `i`.
+    - After strengthening the invariant, remove redundant asserts and re-prove once per iteration.
+
+4.  **Nested loops: carry outer-loop facts into inner invariants**:
+    - If the inner loop body indexes by an outer-loop variable (e.g., `outer[i]`) or relies on an outer-loop bound, the inner loop invariant must restate those outer facts.
+    - **Do not assume** the verifier remembers outer-loop range facts inside inner loops.
+    - Minimum restatements when `outer[i]` is used inside inner loop:
+      - `0 <= i < outer.len()`
+      - any `outer[i]`-specific preconditions needed by called functions (e.g., invariants or validity of `outer[i].model`)
+    - If the inner loop also calls functions that need facts about *both* `i` and the inner `j`, restate the cross facts explicitly (e.g., `forall k < i, j < src.len(): ...`).
+    - If the inner loop pushes to a vector that later appears in outer invariants, restate the same shape of invariant in the inner loop (so the outer invariant is preserved after each inner iteration).
+    - Example (outer `i`, inner `j`):
+      - `0 <= i < regions_unusable.len()`
+      - `0 <= j <= regions_src.len()`
+      - `regions_unusable[i].0.invariants(&regions_unusable[i].1@)`
+
+5.  **Separation under sub-region (bridge lemma)**:
+    - If you have `A.is_separate(B)` and a new piece `C` is known to be a sub-region of `B`, you must lift the separation: `A.is_separate(C)`.
+    - This usually needs two things:
+      - An invariant like `forall k < pieces.len(): pieces[k].model.is_sub_region(src.model)`
+      - A lemma application per new piece to derive separation from all previously handled constraints
+    - If such a lemma is missing, add a small proof lemma once and call it where the piece is pushed.
+
+6.  **Hard cases in nested rolling-vector loops**:
+    - If you use two rolling vectors (e.g., `src`/`dst`) and swap/transfer between them, you must explicitly re-establish invariants for the new `src` after the swap.
+    - If the loop index `_i` is used to index a constraint vector, keep `_i` bounds (`0 <= _i < len`) in *every* nested loop invariant that touches that vector.
+    - If you maintain a “prefix separation” invariant (e.g., `forall i < _i, j < src.len(): sep(i, src[j])`), keep the same shape for `dst` once elements are pushed.
+    - Do not rely on a one-off `proof { ... }` to carry facts across iterations; anything needed next iteration must be in the loop invariant.
+    - Prefer invariant facts that are directly usable by quantifiers (avoid deep nesting or extra `let` bindings inside a quantifier body).
+
+7.  **Avoid `old(...)` Confusion**:
+    - In a loop invariant, `old(x)` refers to `x` at the **function entry**, NOT the start of the loop iteration.
+    - Do NOT use `old(x.len())` to mean "len at start of this iteration". Use explicit ghost variables if you need to track per-iteration changes (rarely needed).
+
+### High-frequency invariant shape: `forall k < i ==> exists j ...` (coverage invariants)
+When you maintain an invariant like:
+`forall|k: int| 0 <= k < i ==> (exists|j| ... out_a[j] == inp[k]) || (exists|j| ... out_b[j] == inp[k])`
+Verus often needs explicit help at each iteration:
+- Prove **two cases**:
+  - `k < i` case: reuse the previous invariant (for the old `i`).
+  - `k == i` case: show the newly pushed element witnesses the `exists`.
+- Do NOT use `old(out_a)` / `old(out_b)` to refer to pre-push vectors inside the loop; `old` is function-entry.
+  If you need pre-push state, capture it in a `proof { let s = out_a@; }` *before* the `push` (or reason using `len()-1` as the new index).
+
+### Project-derived reusable case
+[Case-01] Loop invariant is present but too weak (e.g., fill-style loops)
+- Trigger signal: loop has `invariant`, but end-of-body proof still fails on a fact needed in the next iteration.
+- Root cause: the invariant does not close all three obligations: initialization, preservation, and loop-exit handoff.
+- Repair direction:
+  - add the missing bridge fact into the invariant (bounds, processed-prefix relation, or monotonic progress);
+  - prove that fact immediately after the state update in each iteration;
+  - keep one invariant that carries the fact across iterations.
+- Do-not:
+  - do not keep adding one-off asserts for a fact reused every iteration;
+  - do not use `old(...)` as a stand-in for previous-iteration state.

@@ -1,0 +1,190 @@
+filename,implementation_name,function_name,function_struct,start_line,end_line,start_index,end_index,special_types,invoked_functions,item_type,exist_in,called_function_name,function_unique_id,weight
+src/page_table/cursor/mod.rs,,page_size,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn page_size(level: PagingLevel) -> (res: usize) {
+    assert(level as usize > 0) by { admit() };
+    PAGE_SIZE() << (nr_subpage_per_huge::<PagingConsts>().ilog2() as usize * (level as usize - 1))
+}",56,61,1675,1918,":external_body, usize, :<PagingConsts>, <, PagingLevel","page_size, PAGE_SIZE, ilog2, admit, cfg, nr_subpage_per_huge, assert",function,"mod.rs--page_size, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,mod.rs--page_size,2
+src/page_table/cursor/mod.rs,,align_down,"#[cfg(FALSE)]
+pub const fn align_down(x: usize, align: usize) -> (res: usize)
+{
+    let res = x & !(align - 1);
+    assert(res <= x) by { admit() };
+    assert(res % align == 0) by { admit() };
+    res
+}",63,70,1920,2123,usize,"admit, cfg, assert, align_down",function,"mod.rs--align_down, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,mod.rs--align_down,2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",virt_addr,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn virt_addr(
+        &self,
+        Ghost(s): Ghost<AbstractState>,
+        Tracked(model): Tracked<ConcreteCursor>,
+    ) -> (res: Vaddr)
+    {
+        self.va
+    }",135,144,5381,5609,"Tracked<ConcreteCursor>, Ghost<AbstractState>, Vaddr","Ghost, cfg, Tracked, virt_addr",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-virt_addr",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-virt_addr",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",preempt_guard,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn preempt_guard(&self) -> (res: &DisabledPreemptGuard) {
+        &self.preempt_guard
+    }",146,150,5611,5763,,"preempt_guard, cfg",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-preempt_guard",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-preempt_guard",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",push_level,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    fn push_level(
+        &mut self,
+        node: PageTableNode,
+        Ghost(s): Ghost<AbstractState>,
+        Tracked(model): Tracked<&ConcreteCursor>,
+    )
+    {
+        self.level = self.level - 1;
+        self.guards.set((self.level - 1) as usize, Some(node));
+    }",153,164,5814,6142,"PageTableNode, Ghost<AbstractState>, Tracked<","Ghost, Tracked, push_level, set, cfg, Some",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-push_level",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-push_level",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",pop_level,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    fn pop_level(
+        &mut self,
+        Tracked(s): Tracked<AbstractState>,
+        Tracked(model): Tracked<&ConcreteCursor>,
+    )
+    {
+        self.guards.set((self.level - 1) as usize, None);
+        self.level = self.level + 1;
+    }",174,184,6508,6804,"Tracked<AbstractState>, Tracked<","pop_level, Tracked, cfg, set",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-pop_level, mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-pop_level",2
+src/page_table/cursor/mod.rs,"<'a, M: PageTableMode> Cursor<'a, M>",move_forward,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    #[verifier::external_body]
+    pub fn move_forward(
+        &mut self,
+        Tracked(s): Tracked<AbstractState>,
+        mut model: Tracked<&ConcreteCursor>,
+    )
+    {
+        let size = page_size(self.level);
+        let aligned = align_down(self.va, size);
+        let next_va = aligned + size;
+
+        while self.level < self.guard_level && pte_index(next_va, self.level) == 0
+        {
+            self.pop_level(Tracked(s), model);
+
+            model = Tracked(&model@.pop_level_spec());
+        }
+
+        self.va = next_va;
+    }",190,211,7003,7601,"Tracked<AbstractState>, :external_body, Tracked<, self","pop_level_spec, pte_index, move_forward, page_size, Tracked, align_down, cfg, pop_level",function,"mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward","pop_level, page_size, align_down","mod.rs-<'a, M: PageTableMode> Cursor<'a, M>-move_forward",3
+src/page_table/cursor/mod.rs,,Cursor,"pub struct Cursor<'a, M: PageTableMode> {
+    /// The lock guards of the cursor. The level 1 page table lock guard is at
+    /// index 0, and the level N page table lock guard is at index N - 1.
+    ///
+    /// When destructing the cursor, the locks will be released in the order
+    /// from low to high, exactly the reverse order of the acquisition.
+    /// This behavior is ensured by the default drop implementation of Rust:
+    /// <https://doc.rust-lang.org/reference/destructors.html>.
+    pub guards: [Option<PageTableNode>; 4],
+    /// The level of the page table that the cursor points to.
+    pub level: PagingLevel,
+    /// From `guard_level` to `level`, the locks are held in `guards`.
+    pub guard_level: PagingLevel,
+    /// The current virtual address that the cursor points to.
+    pub va: Vaddr,
+    /// The virtual address range that is locked.
+    pub barrier_va: Range<Vaddr>,
+    pub preempt_guard: DisabledPreemptGuard,
+    pub phantom: PhantomData<&'a PageTable<M>>,
+}",23,42,478,1471,,,struct,,,mod.rs--Cursor,0
+src/page_table/cursor/model.rs,,ConcreteCursor,"pub tracked struct ConcreteCursor {
+    pub tracked locked_subtree: PageTableNodeModel,
+    pub tracked path: PageTableTreePathModel,
+    // TODO: Add the fields of the model
+    pub ghost level: int,                           // ghost field: current level of the cursor
+    pub ghost va: int,                              // ghost field: current virtual address
+    pub ghost guard_level: int,                     // ghost field: level up to which locks are held
+    pub ghost barrier_start: int,                   // ghost field: start of locked virtual address range
+    pub ghost barrier_end: int,                     // ghost field: end of locked virtual address range
+}",15,24,329,1004,,,struct,,,model.rs--ConcreteCursor,0
+src/page_table/node/mod.rs,RawPageTableNode,clone_shallow,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    #[verifier::external_body]
+    pub fn clone_shallow(&self, Tracked(model): Tracked<&mut PageTableNodeModel>) -> (res:
+        RawPageTableNode)
+    {
+        unimplemented!()/*        model.borrow_mut().value.nr_raws = model.borrow().value.nr_raws + 1;
+        Self {
+            raw: self.raw,
+            level: self.level,
+            _phantom: PhantomData,
+        } */
+
+    }",32,45,831,1268,":external_body, RawPageTableNode, PhantomData, self, Tracked<","clone_shallow, Tracked, borrow_mut, borrow, cfg, unimplemented",function,mod.rs-RawPageTableNode-clone_shallow,,mod.rs-RawPageTableNode-clone_shallow,2
+src/page_table/node/mod.rs,RawPageTableNode,lock,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub(super) fn lock(self) -> PageTableNode {
+        PageTableNode { page: Page { ptr: PPtr::from_addr(self.paddr()), _marker: PhantomData } }
+    }",48,52,1348,1552,"PPtr::from_addr, PhantomData, Page","PPtr::from_addr, paddr, cfg, lock, pub",function,mod.rs-RawPageTableNode-lock,,mod.rs-RawPageTableNode-lock,2
+src/page_table/node/mod.rs,PageTableNode,read_pte,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    #[verifier::external_body]
+    pub fn read_pte(&self, idx: usize, model: Tracked<&PageTableNodeModel>) -> (res: PageTableEntry)
+    {
+        let ptr = ArrayPtr::<PageTableEntry, NR_ENTRIES>::from_addr(paddr_to_vaddr(self.paddr()));
+        let tracked perms = model.borrow()@.borrow_value().borrow_perms().tracked_borrow();
+        ptr.get(Tracked(&perms), idx)
+    }",64,72,1830,2255,"usize, :<PageTableEntry, :external_body, PageTableEntry","get, borrow_perms, paddr, Tracked, paddr_to_vaddr, read_pte, borrow_value, borrow, cfg, tracked_borrow, ArrayPtr::from_addr",function,mod.rs-PageTableNode-read_pte,,mod.rs-PageTableNode-read_pte,2
+src/page_table/node/mod.rs,PageTableNode,write_pte,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn write_pte(
+        &self,
+        idx: usize,
+        entry: PageTableEntry,
+        Tracked(model): Tracked<&mut PageTableNodeModel>,
+    )
+    {
+        let ptr = ArrayPtr::<PageTableEntry, NR_ENTRIES>::from_addr(paddr_to_vaddr(self.paddr()));
+        pt_node_write_pte(Tracked(model), ptr, idx, entry);
+    }",74,85,2257,2632,"usize, :<PageTableEntry, Tracked<, PageTableEntry","write_pte, paddr, Tracked, paddr_to_vaddr, pt_node_write_pte, cfg, ArrayPtr::from_addr",function,"mod.rs-PageTableNode-write_pte, model.rs-PageTableNodeValue-write_pte","write_pte, pt_node_write_pte",mod.rs-PageTableNode-write_pte,4
+src/page_table/node/mod.rs,PageTableNode,drop,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn drop(&self, Tracked(model): Tracked<PageTableNodeModel>)
+    {
+        let ptr = ArrayPtr::<PageTableEntry, NR_ENTRIES>::from_addr(paddr_to_vaddr(self.paddr()));
+        pt_node_free(Tracked(model), ptr);
+    }",87,93,2634,2908,":<PageTableEntry, Tracked<PageTableNodeModel>","paddr, Tracked, drop, paddr_to_vaddr, cfg, pt_node_free, ArrayPtr::from_addr",function,"mod.rs-PageTableNode-drop, model.rs-PageTableNodeValue-drop","drop, pt_node_free",mod.rs-PageTableNode-drop,4
+src/page_table/node/model.rs,PageTableNodeValue,write_pte,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    #[verifier::external_body]
+    pub fn write_pte(
+        Tracked(value): Tracked<&mut Self>,
+        ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>,
+        index: usize,
+        entry: PageTableEntry,
+    )
+    {
+        let tracked mut perms = value.perms.tracked_unwrap();
+        ptr.overwrite(Tracked(&mut perms), index, entry);
+    }",23,35,427,818,"PageTableEntry, :external_body, usize, ArrayPtr<PageTableEntry, Tracked<","write_pte, Tracked, tracked_unwrap, cfg, overwrite",function,"mod.rs-PageTableNode-write_pte, model.rs-PageTableNodeValue-write_pte, model.rs--pt_node_write_pte",write_pte,model.rs-PageTableNodeValue-write_pte,2
+src/page_table/node/model.rs,PageTableNodeValue,drop,"    #[cfg(FALSE)]
+    #[rustc_allow_incoherent_impl]
+    pub fn drop(Tracked(value): Tracked<Self>, ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>)
+    {
+        ptr.free(Tracked(value.perms.tracked_unwrap()));
+    }",37,42,820,1031,Tracked<Self>,"Tracked, drop, tracked_unwrap, cfg, free",function,"mod.rs-PageTableNode-drop, model.rs-PageTableNodeValue-drop, model.rs--pt_node_free",drop,model.rs-PageTableNodeValue-drop,2
+src/page_table/node/model.rs,,pt_node_write_pte,"#[cfg(FALSE)]
+pub fn pt_node_write_pte(
+    Tracked(node): Tracked<&mut PageTableNodeModel>,
+    arr_ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>,
+    index: usize,
+    entry: PageTableEntry,
+)
+{
+    PageTableNodeValue::write_pte(Tracked(&mut node.inner.value), arr_ptr, index, entry);
+}",45,54,1035,1319,"PageTableEntry, usize, :write_pte, ArrayPtr<PageTableEntry, Tracked<","PageTableNodeValue::write_pte, Tracked, cfg, pt_node_write_pte",function,"mod.rs-PageTableNode-write_pte, model.rs--pt_node_write_pte",write_pte,model.rs--pt_node_write_pte,3
+src/page_table/node/model.rs,,pt_node_free,"#[cfg(FALSE)]
+pub fn pt_node_free(
+    Tracked(node): Tracked<PageTableNodeModel>,
+    ptr: ArrayPtr<PageTableEntry, NR_ENTRIES>,
+)
+{
+    PageTableNodeValue::drop(Tracked(node.inner.value), ptr);
+    assert(!node@.value.is_locked) by { admit() };
+}",56,64,1321,1569,":drop, ArrayPtr<PageTableEntry, Tracked<PageTableNodeModel>","admit, Tracked, PageTableNodeValue::drop, cfg, pt_node_free, assert",function,"mod.rs-PageTableNode-drop, model.rs--pt_node_free",drop,model.rs--pt_node_free,3

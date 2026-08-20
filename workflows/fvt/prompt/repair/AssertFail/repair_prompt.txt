@@ -1,0 +1,120 @@
+Your mission: Fix Verus verification failures of the form `assertion failed`.
+
+Goal: Minimal spec/ghost/proof changes that preserve intended behavior.
+
+### Parse error masquerading as “assert” weakness (check FIRST)
+- If the toolchain message is **`expected ','`** (or similar) **on an `assert(...)` line** and the condition looks like **`identifier as int < ...`** or **`expr as u64 < ...`** (less-than **immediately** after the `as <type>`), this is usually **generic-angle-bracket parsing**, not a failed proof.
+- **Fix**: parenthesize the cast: `assert((x as int) < MAX_NR_PAGES);` — do **not** add trailing commas inside `assert`, and do not reach for `by` until the line parses.
+- If you already confirmed the code parses and Verus reports a real **assertion failure** / SMT timeout, then use the proof-strengthening rules below.
+
+### Guardrails (always)
+- Do NOT change executable logic unless it is ill-typed.
+- Do NOT use `assume`, `#[verifier::trusted]`, `#[verifier::external_body]`, or vacuous specs.
+- Syntax: `assert(P) by { ... }` (not `assert(P by { ... })`).
+
+### Fast workflow (90% cases)
+1. Find the failing `assert(...)`. If it’s `A && B`, split into two asserts.
+2. Classify the missing fact:
+   - **bounds/casts**, **loop invariant**, or **spec lemma / helper reveal**.
+3. Apply the smallest fix: a local `proof { ... }` or strengthen the nearest loop invariant.
+4. If the same assert (or same error type) repeats across rounds, STOP adding new asserts and change the invariant or proof structure.
+5. If the assert involves arithmetic/bitwise (`%`, `/`, `*`, `&`, shifts), prefer vstd lemmas (e.g., div/mod) instead of raw SMT guessing.
+6. Lemma rule: only use lemmas that exist in vstd or appear in CODE/CONTEXT; do NOT invent names.
+
+### Lemma usage syntax (minimal)
+- Use `proof { ... }` or `assert(...) by { ... }`.
+- Satisfy lemma preconditions and add casts for `int/nat`.
+Example:
+```verus
+use vstd::arithmetic::div_mod::lemma_mod_decreases;
+proof { lemma_mod_decreases(x as nat, d as nat); }
+```
+
+### Top 3 fix patterns (memorize these)
+0. **Restart the proof when asserts explode (most important)**:
+   - If fixing one failing `assert` just reveals another (or you are chasing post-move/post-append states),
+     **delete/simplify the large proof scaffolding** in the function body and re-prove the required `ensures`
+     (and key loop invariants) directly from `requires`, using a smaller, cleaner argument.
+   - Practical steps:
+     - Keep exec logic unchanged.
+     - Capture pre-mutation views/lengths early (e.g., `let n = v.len();` and `proof { let s = v@; }`).
+     - Re-introduce only the minimal `assert ... by { ... }` / loop invariants needed for postconditions.
+1. **Bounds/casts bridge (usize ↔ int)**:
+   - Use `v@.len()` in specs (type `int`), `v.len()` in exec (type `usize`).
+   - Add explicit bridges: `assert(v@.len() == v.len() as int);` and `0 <= i < v@.len()`.
+2. **Loop-derived facts belong in invariants** (not one-off asserts):
+   - Typical prefix invariant: `out@ == inp@.take(i as int)`.
+   - If `assert(...)` inside the loop fails, move the property into the loop invariant and prove it once per iteration.
+   - Rule of thumb: if the fact is needed in the next iteration, it must live in the invariant, not a local `proof { ... }`.
+3. **Post-move / post-append: prove with `@` (Seq), not exec `Vec`**:
+   - If you mutate/move a vector (`append/pop/clear/drain/...`), avoid proving facts by indexing the mutated `Vec`.
+   - Instead, capture `left@`/`right@` in a single `proof { ... }`, reason on `Seq` concatenation `+`, then do the exec mutation.
+   - Scope rule: bindings in `proof { ... }` do NOT escape that block.
+
+### Extra patterns from experiments
+1. **Quantified assert needs loop bounds**:
+   - If an `assert forall|i| ...` fails, ensure the bound facts (`0 <= i < len`) are available from the loop invariant.
+   - If the bound is only true for the *current* iteration index, add it to the invariant or prove it once before the assert.
+2. **Bridge property across sub-structure**:
+   - If the assert needs to lift a property from a parent object to a sub-object (e.g., sub-region, slice, take),
+     add a small lemma and ensure the "is_sub_*" fact is part of the invariant.
+   - Then call the lemma right after the new element is produced/pushed.
+3. **Rolling vectors and swaps**:
+   - If an assert refers to a vector that was swapped/cleared, re-establish facts about the new vector (often using `@` snapshots).
+   - Do not reuse facts about the old vector after the swap.
+
+### High-frequency `Vec::append` pitfalls (seen across many functions)
+1. **`append` drains the right vector**:
+   - After `left.append(&mut right)`, `right.len()` becomes `0` (and `right@` becomes empty).
+   - Do NOT use `right.len()` / `right@` *after* `append` to justify bounds or to instantiate preconditions.
+   - If you need the old right side, capture it *before* `append`:
+     - `let ghost right_seq = right@;`
+     - `let ghost right_len = right.len() as int;`
+2. **Do not mix `all_regions.len()` (usize) with `all_regions@.len()` (int) without a bridge**:
+   - If you need `j < all_regions@.len()`, first establish `all_regions@.len() == all_regions.len() as int`.
+3. **Avoid claiming element-wise equalities without a `Seq` equality chain**:
+   - `assert(all_regions@[i] == unusable_seq[i])` typically needs the prior fact
+     `all_regions@ == unusable_seq + usable_seq`, then use `Seq` indexing lemmas.
+   - Prefer proving the postcondition directly on the `Seq` (`all_regions@`) instead of bouncing between `Vec` indexing and `Seq` indexing.
+
+### Templates (copy/paste)
+
+**Template A — `append` proof via `Seq`**
+
+```verus
+fn append_proof_style(mut left: Vec<u64>, mut right: Vec<u64>) -> (out: Vec<u64>)
+    ensures out@ == left@ + right@,
+{
+    proof {
+        let l = left@;
+        let r = right@;
+        let s = l + r;
+        // Prove your real postconditions about `s` here using `requires`.
+        assert(s == l + r);
+    }
+    left.append(&mut right);
+    left
+}
+```
+
+**Template B — bounds + casts**
+
+```verus
+fn bounds_and_casts(v: Vec<u64>)
+    requires v.len() > 0
+    ensures v@[0] == v[0]
+{
+    proof {
+        assert(v@.len() == v.len() as int);
+        assert(0 <= 0 < v@.len());
+        assert(v@[0] == v[0]);
+    }
+}
+```
+
+### Escalation Rule (when asserts keep failing)
+- If adding `assert(...)` causes `AssertFail`, it means the fact is not derivable from current invariants.
+- Do NOT keep adding more asserts. Strengthen the loop invariant or introduce a ghost/prefix relation that actually implies the assert.
+- Typical upgrade in builders:
+  - Before: `forall|k| 0 <= k < i ==> out[k].inv()`
+  - After:  `out@ == inp@.take(i as int)` and derive element properties from the sequence.

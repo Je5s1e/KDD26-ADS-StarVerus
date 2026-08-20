@@ -1,0 +1,529 @@
+digraph call_graph {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor=lightblue, fontname=Helvetica];
+  edge [color=black];
+
+  subgraph cluster_0 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core manually_drop/mem";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core manually_drop/mem/ManuallyDrop#new()." [label="new", tooltip=""]
+  }
+  subgraph cluster_1 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/forget()." [label="forget", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/size_of()." [label="size_of", tooltip=""]
+  }
+  subgraph cluster_2 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#" [label="None", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#is_none()." [label="is_none", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#" [label="Some", tooltip=""]
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#is_some()." [label="is_some", tooltip=""]
+  }
+  subgraph cluster_3 {
+    label = "external:rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start." [label="Range#start", tooltip=""]
+  }
+  subgraph cluster_4 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#errors." [label="AbstractState#errors", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages." [label="AbstractState#pages", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_pages." [label="AbstractState#max_pages", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots." [label="AbstractState#meta_slots", tooltip=""]
+  }
+  subgraph cluster_5 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 common";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES." [label="MAX_NR_PAGES", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_PADDR." [label="MAX_PADDR", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE." [label="META_SLOT_SIZE", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE." [label="PAGE_SIZE", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE." [label="FRAME_METADATA_RANGE", tooltip=""]
+  }
+  subgraph cluster_6 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_others." [label="MetaSlotInner#_others", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_frame." [label="MetaSlotInner#_frame", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#level." [label="PageTablePageMetaInner#level", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_pt." [label="MetaSlotInner#_pt", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/FrameMeta#_unused_for_layout_padding." [label="FrameMeta#_unused_for_layout_padding", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#nr_children." [label="PageTablePageMetaInner#nr_children", tooltip=""]
+  }
+  subgraph cluster_7 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#address." [label="MetaSlotModel#address", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inner_perm." [label="MetaSlotModel#inner_perm", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count." [label="MetaSlotModel#ref_count", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count_perm." [label="MetaSlotModel#ref_count_perm", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state." [label="MetaSlotModel#state", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage." [label="MetaSlotModel#usage", tooltip=""]
+  }
+  subgraph cluster_8 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#owners." [label="PageModel#owners", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state." [label="PageModel#state", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage." [label="PageModel#usage", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index." [label="PageModel#index", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#ref_count." [label="PageModel#ref_count", tooltip=""]
+  }
+  subgraph cluster_9 {
+    label = "external:rust-analyzer cargo fvt4-into-from-raw 0.1.0 page";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#_marker." [label="Page#_marker", tooltip=""]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr." [label="Page#ptr", tooltip=""]
+  }
+  subgraph cluster_10 {
+    label = "external:rust-analyzer cargo std https://github.com/rust-lang/rust/library/std fs";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std fs/read()." [label="read", tooltip=""]
+  }
+  subgraph cluster_11 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 atomic_ghost";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 atomic_ghost/AtomicU8#new()." [label="new", tooltip=""]
+  }
+  subgraph cluster_12 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 cell";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 cell/PCell#empty()." [label="empty", tooltip=""]
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 cell/PCell#new()." [label="new", tooltip=""]
+  }
+  subgraph cluster_13 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map/Map#dom()." [label="dom", tooltip=""]
+  }
+  subgraph cluster_14 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map_lib";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map_lib/Map#contains_key()." [label="contains_key", tooltip=""]
+  }
+  subgraph cluster_15 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 seq";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 seq/Seq#len()." [label="Seq#len", tooltip=""]
+  }
+  subgraph cluster_16 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#finite()." [label="finite", tooltip=""]
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#contains()." [label="contains", tooltip=""]
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#len()." [label="len", tooltip=""]
+  }
+  subgraph cluster_17 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set_lib";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set_lib/Set#is_empty()." [label="is_empty", tooltip=""]
+  }
+  subgraph cluster_18 {
+    label = "external:rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#from_usize()." [label="from_usize", tooltip=""]
+    "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()." [label="addr", tooltip=""]
+  }
+  subgraph cluster_19 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt4/fvt4-into-from-raw_relate/project_0/src";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/forget_wrapper().@@def:14:7" [label="forget_wrapper", tooltip="pub fn forget_wrapper<T>(t: T) {     forget(t) }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/manually_drop().@@def:8:7" [label="manually_drop", tooltip="pub fn manually_drop<T>(x: T) -> (res: ManuallyDrop<T>) {     ManuallyDrop::new(x) }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_page_invariants().@@def:23:21" [label="max_page_invariants", tooltip="    pub open spec fn max_page_invariants(&self) -> bool {         0 < self.max_pages && self.max_pages <= MAX_NR_PAGES     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" [label="meta_slots_invariants", tooltip="    pub open spec fn meta_slots_invariants(&self) -> bool {         &&& forall|i: int|             {                 0 <= i && i < MAX_NR_PAGES ==> {                     #[trigger] self.meta_slots.dom..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/panic().@@def:74:7" [label="panic", tooltip="pub fn panic(Tracked(s): Tracked<AbstractState>, msg: &str) -> (res: Tracked<AbstractState>) {     Tracked(AbstractState { errors: s.errors.push(msg), ..s }) }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7" [label="page_to_meta", tooltip="pub fn page_to_meta(paddr: Paddr) -> (res: Vaddr) {     let base = FRAME_METADATA_RANGE.start;     let offset = paddr / PAGE_SIZE;     base + offset * (size_of::<MetaSlot>() as u64) }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#valid_index().@@def:67:21" [label="valid_index", tooltip="    pub open spec fn valid_index(&self, idx: int) -> bool {         0 <= idx < MAX_NR_PAGES as int     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21" [label="pages_invariants", tooltip="    pub open spec fn pages_invariants(&self) -> bool {         &&& forall|i: int|             {                 0 <= i && i < MAX_NR_PAGES ==> {                     #[trigger] self.pages.dom().contain..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#contains_meta_slot().@@def:63:21" [label="contains_meta_slot", tooltip="    pub open spec fn contains_meta_slot(&self, idx: int) -> bool {         self.meta_slots.contains_key(idx)     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#has_error().@@def:55:21" [label="has_error", tooltip="    pub open spec fn has_error(&self) -> bool {         self.errors.len() > 0     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#get_meta_slot().@@def:59:21" [label="get_meta_slot", tooltip="    pub open spec fn get_meta_slot(&self, idx: int) -> MetaSlotModel {         self.meta_slots[idx]     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#inv().@@def:48:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         // TODO: add specification for tracked struct         &&& self.max_page_invariants()         &&& self.pages_invariants()         &&& self.meta_slots_i..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7" [label="meta_to_page", tooltip="pub fn meta_to_page(vaddr: Vaddr) -> (res: Paddr) {     let base = FRAME_METADATA_RANGE.start;     let offset = (vaddr - base) / (size_of::<MetaSlot>() as u64);     offset * PAGE_SIZE }"]
+  }
+  subgraph cluster_20 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt4/fvt4-into-from-raw_relate/project_0/src/page";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/RawPointer#@@def:26:4" [label="RawPointer", tooltip="    RawPointer,     PageTableEntry,     ReadWrite, }  } // verus! verus! {  impl PageUsage {     #[cfg(FALSE)]     pub fn as_state(&self) -> (res: PageState)     {         match &self {             Pa..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" [label="relate", tooltip="    pub open spec fn relate(&self, state: &PageModel) -> bool {         &&& self.inv()         &&& state.inv()         &&& self.ptr.addr() == FRAME_METADATA_RANGE.start + state.index * META_SLOT_SIZE ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#from_slot().@@def:185:11" [label="from_slot", tooltip="    pub fn from_slot(slot: &MetaSlot) -> (res: Page<M>)     {         let addr: usize = slot as *const MetaSlot as usize;         let ptr = PPtr::from_usize(addr);         Page { ptr, _marker: Phantom..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Untyped#@@def:13:4" [label="Untyped", tooltip="    Untyped, }  pub enum PageOwner {     Kernel { context_id: int },     User { thread_id: int },     Dma,     Cpu,     PageTable, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_full().@@def:172:21" [label="relate_meta_slot_full", tooltip="    pub open spec fn relate_meta_slot_full(&self, slot: &MetaSlotModel) -> bool {         &&& self.relate_meta_slot_model(slot)         &&& self.relate_meta_slot_model_properties(slot)     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/NoPerm#@@def:25:4" [label="NoPerm", tooltip="    NoPerm,     RawPointer,     PageTableEntry,     ReadWrite, }  } // verus! verus! {  impl PageUsage {     #[cfg(FALSE)]     pub fn as_state(&self) -> (res: PageState)     {         match &self {   ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" [label="relate_page", tooltip="    pub open spec fn relate_page<M: PageMeta>(&self, page: &Page<M>) -> bool {         &&& FRAME_METADATA_RANGE.start + self.index * META_SLOT_SIZE == page.ptr.addr()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#model_from_slot().@@def:194:11" [label="model_from_slot", tooltip="    pub fn model_from_slot(slot: &MetaSlot) -> (res: Tracked<PageModel>)     {         unimplemented!()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageTableEntry#@@def:27:4" [label="PageTableEntry", tooltip="    PageTableEntry,     ReadWrite, }  } // verus! verus! {  impl PageUsage {     #[cfg(FALSE)]     pub fn as_state(&self) -> (res: PageState)     {         match &self {             PageUsage::Unused ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate_meta_slot().@@def:46:21" [label="relate_meta_slot", tooltip="    pub open spec fn relate_meta_slot(&self, slot: &MetaSlot) -> bool {         self.ptr.addr() == slot.id()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model().@@def:156:21" [label="relate_meta_slot_model", tooltip="    pub open spec fn relate_meta_slot_model(&self, slot: &MetaSlotModel) -> bool {         &&& self.index * PAGE_SIZE == slot.address     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Kernel#@@def:17:4" [label="Kernel", tooltip="    Kernel { context_id: int },     User { thread_id: int },"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_in_use().@@def:132:21" [label="is_in_use", tooltip="    pub open spec fn is_in_use(&self) -> bool {         self.ref_count > 0 && self.usage != PageUsage::Unused     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot().@@def:152:21" [label="relate_meta_slot", tooltip="    pub open spec fn relate_meta_slot(&self, slot: &MetaSlot) -> bool {         &&& FRAME_METADATA_RANGE.start + self.index * META_SLOT_SIZE == slot.id()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#paddr().@@def:88:11" [label="paddr", tooltip="    pub fn paddr(&self) -> (res: Paddr)     {         meta_to_page(self.ptr.addr() as Vaddr)     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Cpu#@@def:20:4" [label="Cpu", tooltip="    Cpu,     PageTable, }  pub enum PageUsePermission {     NoPerm,     RawPointer,     PageTableEntry,     ReadWrite, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/ReadWrite#@@def:28:4" [label="ReadWrite", tooltip="    ReadWrite, }  } // verus! verus! {  impl PageUsage {     #[cfg(FALSE)]     pub fn as_state(&self) -> (res: PageState)     {         match &self {             PageUsage::Unused => PageState::Unused..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" [label="relate_meta_slot_model_properties", tooltip="    pub open spec fn relate_meta_slot_model_properties(&self, slot: &MetaSlotModel) -> bool {         &&& match (self.state, slot.state, slot.usage) {             (PageState::Unused, MetaSlotState::Un..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" [label="from_unused", tooltip="    pub fn from_unused(paddr: Paddr) -> (res: (Option<Self>,))     {         let (slot,) = MetaSlot::from_paddr(paddr);          let (page,) = Page::<M>::new(slot);          let usage = M::get_usage()..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Unused#@@def:11:4" [label="Unused", tooltip="    Unused,     Typed,     Untyped, }  pub enum PageOwner {     Kernel { context_id: int },     User { thread_id: int },     Dma,     Cpu,     PageTable, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" [label="field_invariants", tooltip="    pub open spec fn field_invariants(&self) -> bool {         &&& 0 <= self.index && self.index < MAX_PADDR / PAGE_SIZE         &&& self.owners.finite()         &&& FRAME_METADATA_RANGE.start + self...."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         // Address must be aligned to META_SLOT_SIZE         &&& self.ptr.addr() % (META_SLOT_SIZE as usize) == 0         // Address must fall within the meta..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#has_usage().@@def:144:21" [label="has_usage", tooltip="    pub open spec fn has_usage(&self, u: PageUsage) -> bool {         self.usage == u     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#step_invariants().@@def:120:21" [label="step_invariants", tooltip="    pub open spec fn step_invariants(&self, next: &Self) -> bool {         &&& next.index == self.index     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_allocatable().@@def:128:21" [label="is_allocatable", tooltip="    pub open spec fn is_allocatable(&self) -> bool {         self.usage == PageUsage::Unused && self.ref_count == 0     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" [label="as_numeric", tooltip="    pub fn as_numeric(&self) -> (res: u8)     {         match &self {             PageUsage::Unused => 0,             PageUsage::Reserved => 1,             PageUsage::Frame => 32,             PageUsag..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#new().@@def:200:11" [label="new", tooltip="    pub fn new(slot: &MetaSlot) -> (res: (Page<M>, Tracked<PageModel>))     {         let page = Page::from_slot(slot);         let Tracked(model) = Page::<M>::model_from_slot(slot);         (page, Tr..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/User#@@def:18:4" [label="User", tooltip="    User { thread_id: int },     Dma,"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" [label="as_state", tooltip="    pub fn as_state(&self) -> (res: PageState)     {         match &self {             PageUsage::Unused => PageState::Unused,             PageUsage::Frame => PageState::Untyped,             _ => Page..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#meta_slot().@@def:51:21" [label="meta_slot", tooltip="    pub open spec fn meta_slot(&self) -> Vaddr {         self.ptr.addr() as Vaddr     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_paddr().@@def:124:21" [label="relate_paddr", tooltip="    pub open spec fn relate_paddr(&self, paddr: Paddr) -> bool {         &&& paddr == self.index * PAGE_SIZE     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageTable#@@def:21:4" [label="PageTable", tooltip="    PageTable, }  pub enum PageUsePermission {     NoPerm,     RawPointer,     PageTableEntry,     ReadWrite, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" [label="get_state", tooltip="    pub open spec fn get_state(&self) -> PageState {         match self.usage {             PageUsage::Unused => PageState::Unused,             PageUsage::Frame => PageState::Untyped,             _ =>..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Typed#@@def:12:4" [label="Typed", tooltip="    Typed,     Untyped, }  pub enum PageOwner {     Kernel { context_id: int },     User { thread_id: int },     Dma,     Cpu,     PageTable, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#inv().@@def:114:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         // TODO: add specification for tracked struct         &&& self.field_invariants()         &&& self.state_invariants()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#into_raw().@@def:102:11" [label="into_raw", tooltip="    pub fn into_raw(self) -> (res: (         Paddr,     ))     {         let paddr = self.paddr();         //        let slot = MetaSlot::concrete_from_paddr(paddr);         //        let Tracked(mode..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Dma#@@def:19:4" [label="Dma", tooltip="    Dma,     Cpu,     PageTable, }  pub enum PageUsePermission {     NoPerm,     RawPointer,     PageTableEntry,     ReadWrite, }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" [label="state_invariants", tooltip="    pub open spec fn state_invariants(&self) -> bool {         match self.state {             PageState::Unused => {                 &&& self.usage == PageUsage::Unused                 &&& self.ref_co..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_raw().@@def:134:18" [label="from_raw", tooltip="    pub unsafe fn from_raw(paddr: Paddr) -> (res: (         Self,     ))     {         let vaddr = page_to_meta(paddr);         let ptr = PPtr::from_usize(vaddr as usize);          let p = Self { ptr,..."]
+  }
+  subgraph cluster_21 {
+    label = "file:///Library/projects/starVerus-LangGraph/exp/fvt4/fvt4-into-from-raw_relate/project_0/src/page/meta";
+    style=filled;
+    color=lightgrey;
+    fontname=Helvetica;
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4" [label="Unused", tooltip="    Unused = 0,     /// The page is reserved or unusable. The kernel should not touch it.     #[allow(dead_code)]     Reserved = 1,      /// The page is used as a frame, i.e., a page of untyped memory..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:25:4" [label="Unused", tooltip="    Unused(PointsTo<MetaSlotInner>),     Used(PageUsage), }  } // verus! verus! {  /// Internal state of the MetaSlot. #[derive(PartialEq)] pub ghost enum MetaSlotState {     Unused,     Claimed,     ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMeta#Default#default().@@def:234:7" [label="default", tooltip="    fn default() -> (res: Self)     {         let (lock, Tracked(lock_perm)) = PAtomicU8::new(0);         let (inner, Tracked(inner_perm)) = PCell::new(PageTablePageMetaInner::default());          Sel..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/invariant_id().@@def:115:21" [label="invariant_id", tooltip="    pub open spec fn invariant_id(&self) -> bool {         &&& self.id() % META_SLOT_SIZE == 0  // Alignment requirement from fvt3 relate guide         &&& self.id() >= FRAME_METADATA_RANGE.start  // ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" [label="clear", tooltip="    pub fn clear(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let tracked mut perm: Point..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Claimed#@@def:36:4" [label="Claimed", tooltip="    Claimed,     Used,     Finalizing, }  } // verus! verus! {  /// The logical model of a metadata slot.The tracked struct of the real struct. pub tracked struct MetaSlotModel {     pub tracked ref_c..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/concrete_from_paddr().@@def:121:11" [label="concrete_from_paddr", tooltip="    pub fn concrete_from_paddr(paddr: Paddr) -> (res: &'static Self)     {         let vaddr = page_to_meta(paddr);         let ptr = vaddr as *const MetaSlot;         unsafe { &*ptr }     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageMeta#on_drop().@@def:168:7" [label="on_drop", tooltip="    fn on_drop(page: &mut Page<Self>);     #[cfg(FALSE)]     fn get_usage() -> (res: PageUsage);     #[cfg(FALSE)]     fn default() -> (res: Self); }  }  verus! {  #[repr(C)] #[derive(Debug)] pub stru..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/model_from_paddr().@@def:135:11" [label="model_from_paddr", tooltip="    pub fn model_from_paddr(paddr: Paddr) -> (res: Tracked<MetaSlotModel>)     {         unimplemented!()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_usable().@@def:88:21" [label="is_usable", tooltip="    pub open spec fn is_usable(&self) -> bool {         self.state == MetaSlotState::Claimed || self.state == MetaSlotState::Used     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageMeta#default().@@def:172:7" [label="default", tooltip="    fn default() -> (res: Self); }  }  verus! {  #[repr(C)] #[derive(Debug)] pub struct FrameMeta {     // If not doing so, the page table metadata would fit     // in the front padding of meta slot a..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/init().@@def:38:11" [label="init", tooltip="    pub fn init() -> (res: (Self, Tracked<MetaSlotModel>))     {         let (cell, Tracked(cell_perm)) = PCell::empty();         let usage = AtomicU8::new(Ghost(cell), 0, Tracked(ActualUsage::Unused(..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc0().@@def:82:11" [label="inc0", tooltip="    pub fn inc0(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let n = self.ref_coun..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4" [label="PageTable", tooltip="    PageTable = 64,     /// The page stores metadata of other pages.     Meta = 65,     /// The page stores the kernel such as kernel code, data, etc.     Kernel = 66, }  } // verus!  verus! { /// # D..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4" [label="Used", tooltip="    Used,     Finalizing, }  } // verus! verus! {  /// The logical model of a metadata slot.The tracked struct of the real struct. pub tracked struct MetaSlotModel {     pub tracked ref_count_perm: Tr..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageMeta#get_usage().@@def:170:7" [label="get_usage", tooltip="    fn get_usage() -> (res: PageUsage);     #[cfg(FALSE)]     fn default() -> (res: Self); }  }  verus! {  #[repr(C)] #[derive(Debug)] pub struct FrameMeta {     // If not doing so, the page table met..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#can_be_claimed().@@def:92:21" [label="can_be_claimed", tooltip="    pub open spec fn can_be_claimed(&self) -> bool {         self.state == MetaSlotState::Unused     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4" [label="Unused", tooltip="    Unused,     Claimed,     Used,     Finalizing, }  } // verus! verus! {  /// The logical model of a metadata slot.The tracked struct of the real struct. pub tracked struct MetaSlotModel {     pub t..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Reserved#@@def:22:4" [label="Reserved", tooltip="    Reserved = 1,      /// The page is used as a frame, i.e., a page of untyped memory.     Frame = 32,      /// The page is used by a page table.     PageTable = 64,     /// The page stores metadata ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv_relate().@@def:137:21" [label="inv_relate", tooltip="    pub open spec fn inv_relate(&self, model: &MetaSlotModel) -> bool {         &&& self.inv()         &&& self.relate(model)     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:26:4" [label="Used", tooltip="    Used(PageUsage), }  } // verus! verus! {  /// Internal state of the MetaSlot. #[derive(PartialEq)] pub ghost enum MetaSlotState {     Unused,     Claimed,     Used,     Finalizing, }  } // verus!"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" [label="relate", tooltip="    pub open spec fn relate(&self, state: &MetaSlotModel) -> bool {         &&& self.inv()         &&& state.inv()         &&& state.address == ((self.id() as int - FRAME_METADATA_RANGE.start as int) ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc().@@def:92:11" [label="inc", tooltip="    pub fn inc(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let n = self.ref_count..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/from_paddr().@@def:141:11" [label="from_paddr", tooltip="    pub fn from_paddr(paddr: Paddr) -> (res: (&'static Self,))     {         let slot: &'static MetaSlot = MetaSlot::concrete_from_paddr(paddr);         (slot,)     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear_inner().@@def:144:11" [label="clear_inner", tooltip="    pub fn clear_inner(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let tracked mut perm:..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/claim().@@def:50:11" [label="claim", tooltip="    pub fn claim(&self, usage: PageUsage, Tracked(model): Tracked<MetaSlotModel>) -> (res: (         bool,         Tracked<MetaSlotModel>,     ))     {         let u = usage.as_u8();         let track..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/as_meta_slot_ptr().@@def:149:11" [label="as_meta_slot_ptr", tooltip="    pub fn as_meta_slot_ptr(&self) -> (res: Vaddr)     {         self as *const MetaSlot as Vaddr     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#Default#default().@@def:222:7" [label="default", tooltip="    fn default() -> (res: Self)     {         Self {             level: 0,             nr_children: 0,         }     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         &&& self.invariant_id()         &&& self.wf()     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/dec().@@def:105:11" [label="dec", tooltip="    pub fn dec(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let n = self.ref_count..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" [label="new", tooltip="    pub fn new<M: PageMeta>() -> (res: Self) {         match M::get_usage() {             PageUsage::Frame => Self { _frame: manually_drop(super::FrameMeta::default()) },             PageUsage::PageTa..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" [label="inv", tooltip="    pub open spec fn inv(&self) -> bool {         // TODO: add specification for tracked struct         &&& self.ref_count <= 0xffffffffusize as nat  // From context: ref_count is stored in u32       ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/put_inner().@@def:118:11" [label="put_inner", tooltip="    pub fn put_inner(&self, inner: MetaSlotInner, mut model: Tracked<MetaSlotModel>) -> (res:         Tracked<MetaSlotModel>)     {         let tracked mut unwrap_model: MetaSlotModel = model.get();  ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" [label="as_u8", tooltip="    pub fn as_u8(&self) -> (res: u8)     {         match self {             Self::Unused => 0,             Self::Reserved => 1,             Self::Frame => 32,             Self::PageTable => 64,       ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Meta#@@def:30:4" [label="Meta", tooltip="    Meta = 65,     /// The page stores the kernel such as kernel code, data, etc.     Kernel = 66, }  } // verus!  verus! { /// # Define of the `PageUsage` to `u8` conversion. /// /// Note: Verus curr..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Kernel#@@def:32:4" [label="Kernel", tooltip="    Kernel = 66, }  } // verus!  verus! { /// # Define of the `PageUsage` to `u8` conversion. /// /// Note: Verus currently does not support `num_derive::FromPrimitive`, so we define the conversion ma..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" [label="as_u8_spec", tooltip="    pub open spec fn as_u8_spec(&self) -> int      {         match self {             Self::Unused => 0,             Self::Reserved => 1,             Self::Frame => 32,             Self::PageTable => ..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/FrameMeta#Default#default().@@def:211:7" [label="default", tooltip="    fn default() -> (res: Self)     {         Self {             _unused_for_layout_padding: [0; 8],         }     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4" [label="Frame", tooltip="    Frame = 32,      /// The page is used by a page table.     PageTable = 64,     /// The page stores metadata of other pages.     Meta = 65,     /// The page stores the kernel such as kernel code, d..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/seal().@@def:133:11" [label="seal", tooltip="    pub fn seal(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)     {         let tracked mut unwrap_model: MetaSlotModel = model.get();         let tracked model = MetaSlot..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Finalizing#@@def:38:4" [label="Finalizing", tooltip="    Finalizing, }  } // verus! verus! {  /// The logical model of a metadata slot.The tracked struct of the real struct. pub tracked struct MetaSlotModel {     pub tracked ref_count_perm: Tracked<Perm..."]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_finalizing().@@def:96:21" [label="is_finalizing", tooltip="    pub open spec fn is_finalizing(&self) -> bool {         self.state == MetaSlotState::Finalizing     }"]
+    "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" [label="usage_as_numeric", tooltip="    pub open spec fn usage_as_numeric(&self) -> int {         match self.usage {             PageUsage::Unused => 0,             PageUsage::Reserved => 1,             PageUsage::Frame => 32,          ..."]
+  }
+
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/forget_wrapper().@@def:14:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/forget()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#inv().@@def:114:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/manually_drop().@@def:8:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core manually_drop/mem/ManuallyDrop#new()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMeta#Default#default().@@def:234:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#Default#default().@@def:222:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMeta#Default#default().@@def:234:7" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 cell/PCell#new()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/invariant_id().@@def:115:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/invariant_id().@@def:115:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/invariant_id().@@def:115:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/invariant_id().@@def:115:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear().@@def:160:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inner_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Claimed#@@def:36:4" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#from_slot().@@def:185:11" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#from_usize()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#from_slot().@@def:185:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#_marker."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_full().@@def:172:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model().@@def:156:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_full().@@def:172:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/concrete_from_paddr().@@def:121:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_page_invariants().@@def:23:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_page_invariants().@@def:23:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_pages."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_page().@@def:148:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#contains()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map/Map#dom()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_usable().@@def:88:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_usable().@@def:88:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_usable().@@def:88:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Claimed#@@def:36:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/init().@@def:38:11" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 atomic_ghost/AtomicU8#new()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/init().@@def:38:11" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 cell/PCell#empty()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/init().@@def:38:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc0().@@def:82:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc0().@@def:82:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/panic().@@def:74:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#errors."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate_meta_slot().@@def:46:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate_meta_slot().@@def:46:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model().@@def:156:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model().@@def:156:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model().@@def:156:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#address."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#can_be_claimed().@@def:92:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#can_be_claimed().@@def:92:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_in_use().@@def:132:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_in_use().@@def:132:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_in_use().@@def:132:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv_relate().@@def:137:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#relate().@@def:40:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot().@@def:152:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot().@@def:152:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot().@@def:152:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot().@@def:152:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#paddr().@@def:88:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#paddr().@@def:88:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#paddr().@@def:88:11" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#address."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/relate().@@def:127:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc().@@def:92:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/inc().@@def:92:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#address."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Typed#@@def:12:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Unused#@@def:11:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Untyped#@@def:13:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_meta_slot_model_properties().@@def:160:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear_inner().@@def:144:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inner_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear_inner().@@def:144:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Finalizing#@@def:38:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear_inner().@@def:144:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/clear_inner().@@def:144:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/claim().@@def:50:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/claim().@@def:50:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/size_of()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/None#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageMeta#get_usage().@@def:170:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#new().@@def:200:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_unused().@@def:65:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#owners."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_PADDR."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#finite()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#Default#default().@@def:222:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#level."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#Default#default().@@def:222:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMetaInner#nr_children."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#inv().@@def:31:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#has_usage().@@def:144:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#step_invariants().@@def:120:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_allocatable().@@def:128:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_allocatable().@@def:128:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#is_allocatable().@@def:128:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Reserved#@@def:22:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Kernel#@@def:32:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Meta#@@def:30:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_numeric().@@def:46:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#new().@@def:200:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#from_slot().@@def:185:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#new().@@def:200:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Page#model_from_slot().@@def:194:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#valid_index().@@def:67:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Unused#@@def:11:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Typed#@@def:12:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Untyped#@@def:13:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageUsage#as_state().@@def:36:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/dec().@@def:105:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/dec().@@def:105:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageMeta#get_usage().@@def:170:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/FrameMeta#Default#default().@@def:211:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_pt."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/manually_drop().@@def:8:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_others."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTablePageMeta#Default#default().@@def:234:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/MetaSlotInner#new().@@def:18:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/MetaSlotInner#_frame."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_NR_PAGES."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#contains()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map/Map#dom()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/META_SLOT_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/MAX_PADDR."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#is_none()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Claimed#@@def:36:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#address."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Unused#@@def:35:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Finalizing#@@def:38:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inner_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#is_some()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inv().@@def:57:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#meta_slot().@@def:51:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#ptr."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#meta_slot().@@def:51:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#addr()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#meta_slot().@@def:51:21" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/size_of()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#contains_meta_slot().@@def:63:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 map_lib/Map#contains_key()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#contains_meta_slot().@@def:63:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_paddr().@@def:124:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#index."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#relate_paddr().@@def:124:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/put_inner().@@def:118:11" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Some#"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/put_inner().@@def:118:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#inner_perm."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Kernel#@@def:32:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Reserved#@@def:22:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8().@@def:55:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Meta#@@def:30:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#has_error().@@def:55:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 seq/Seq#len()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#has_error().@@def:55:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#errors."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Meta#@@def:30:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Reserved#@@def:22:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Kernel#@@def:32:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageUsage#as_u8_spec().@@def:42:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#get_meta_slot().@@def:59:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/FrameMeta#Default#default().@@def:211:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/FrameMeta#_unused_for_layout_padding."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Unused#@@def:11:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Untyped#@@def:13:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#get_state().@@def:136:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Typed#@@def:12:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/seal().@@def:133:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Used#@@def:37:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 impls/meta/page/seal().@@def:133:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Finalizing#@@def:38:4" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#inv().@@def:48:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#meta_slots_invariants().@@def:37:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#inv().@@def:48:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#inv().@@def:48:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#max_page_invariants().@@def:23:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#inv().@@def:48:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 abstract_state/AbstractState#pages_invariants().@@def:27:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#inv().@@def:114:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#inv().@@def:114:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#field_invariants().@@def:78:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#inv().@@def:114:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/inv().@@def:121:21"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#into_raw().@@def:102:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#paddr().@@def:88:11"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#into_raw().@@def:102:11" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 rust_core_mem/forget_wrapper().@@def:14:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_finalizing().@@def:96:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#is_finalizing().@@def:96:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/Finalizing#@@def:38:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core range/ops/Range#start."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7" -> "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core mem/size_of()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/FRAME_METADATA_RANGE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/meta_to_page().@@def:43:7" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/PAGE_SIZE."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set/Set#len()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Typed#@@def:12:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#ref_count."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Unused#@@def:11:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/Untyped#@@def:13:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 set_lib/Set#is_empty()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#state_invariants().@@def:84:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/page/PageModel#owners."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Unused#@@def:19:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Reserved#@@def:22:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Frame#@@def:25:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/PageTable#@@def:28:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Meta#@@def:30:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 model/meta/page/MetaSlotModel#usage_as_numeric().@@def:100:21" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 meta/page/Kernel#@@def:32:4"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_raw().@@def:134:18" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 common/page_to_meta().@@def:34:7"
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_raw().@@def:134:18" -> "rust-analyzer cargo vstd 0.0.0-2025-08-12-1837 simple_pptr/PPtr#from_usize()."
+  "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#from_raw().@@def:134:18" -> "rust-analyzer cargo fvt4-into-from-raw 0.1.0 page/Page#_marker."
+}

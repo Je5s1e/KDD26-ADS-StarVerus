@@ -1,0 +1,116 @@
+Your mission is to fix Verus errors of the form: `Could not automatically infer triggers for this quantifier`.
+
+Goal: make the quantifier usable by the SMT solver with minimal spec/proof edits.
+
+### Guardrails
+- Keep executable code unchanged.
+- Do not use `assume`, `trusted`, `external_body`, or vacuous specs.
+
+### Canonical trigger syntax (DO THIS, avoid parser traps)
+In Verus, a trigger is an **attribute** placed right after the binder. It is **not** part of the logical formula.
+Correct shape:
+```verus
+forall|j: int| #![trigger SOME_TERM_WITH(j)]
+    0 <= j < N ==> BODY(j)
+```
+and for exists:
+```verus
+exists|k: int| #![trigger SOME_TERM_WITH(k)]
+    0 <= k < M && P(k)
+```
+
+### Workflow (must follow)
+0. First determine whether the quantifier already contains a good trigger candidate.
+   - If yes, add an explicit trigger.
+   - If no good candidate exists, prefer rewriting/splitting the quantifier instead of forcing a weak trigger.
+   - If the body only contains arithmetic/comparisons on quantified variables, do not invent a poor trigger; rewrite the quantifier.
+1. Locate the failing quantifier (`forall`/`exists`) from the error span.
+2. Identify the *key expressions* in the quantifier body that mention the quantified variables.
+3. Add one trigger annotation using Verus' *quantifier trigger attribute* syntax: `#![trigger <expr>]` (placed right after the quantifier binder). Pick an `<expr>` that:
+   - appear in the body,
+   - contain the quantified variable(s),
+   - and are likely to appear in goals after rewriting (e.g., function calls, indexing, map lookups).
+4. If triggers remain hard, rewrite the quantifier into smaller/less-nested quantifiers.
+
+### Scope rule
+- Only add triggers to quantifiers that appear **inside the target function scope**.
+- Do NOT introduce new quantifiers unless the plan explicitly requires it.
+
+### High-frequency case: `forall` with nested `exists` (disjunction / partition specs)
+When you write a postcondition like:
+- for each input element `i`, it exists in **either** output container A **or** B (`exists j in A ... || exists j in B ...`)
+trigger inference often fails unless you guide both levels:
+
+- **Preferred pattern**: add a trigger for the outer `forall` AND for each `exists` (each `exists` gets its own trigger):
+```verus
+forall|i: int| #![trigger regions[i].0]
+    0 <= i < regions.len() ==> {
+        &&& (exists|j: int| #![trigger res.0[j].0] 0 <= j < res.0.len() && res.0[j].0 == regions[i].0)
+        ||  (exists|j: int| #![trigger res.1[j].0] 0 <= j < res.1.len() && res.1[j].0 == regions[i].0)
+    }
+```
+
+- **Avoid this pitfall**: a single `exists|j|` used across two disjuncts with triggers for *both* containers, e.g.
+`exists|j| #![trigger A[j]] #![trigger B[j] ... (A[j] == ...) || (B[j] == ...)`
+This often confuses the solver. Prefer two separate `exists` (one per branch) as above.
+
+### Trigger selection rubric
+- Prefer triggers like:
+  - `f(x)` (contains `x`)
+  - `s[i]` / `seq@[i]` (contains `i`)
+  - `m[k]` (contains `k`)
+  - `rel(x, y)` (contains both)
+- Avoid triggers that omit quantified variables.
+- Keep triggers minimal (usually 1–2 triggers total).
+
+### Strong warning: avoid “trigger syntax drift” (common LLM failure modes)
+These are **real failure patterns** seen in repair logs (they cause parse/type errors):
+- **Do NOT** invent `::` / braces as “trigger separators”, e.g. `#![trigger t] :: { ... }` (not valid here).
+- **Do NOT** write `#[trigger]` (Rust attribute) inside quantifier bodies; Verus expects `#![trigger <expr>]` after the binder.
+- **Do NOT** turn a trigger term into a boolean formula with `==>` like:
+  - `forall|j: int| #[trigger] regions[j].0 ==> ...`  // WRONG: `regions[j].0` is not `bool`
+- **Do NOT** write `forall|j| #![trigger t] { ... },` inside an invariant list; the `{...}` block will be parsed as a loop body block and will error if followed by `,`.
+
+### “Well-defined trigger” rule of thumb (avoid `recommendation not met` cascades)
+If a trigger uses indexing (e.g. `v[i]`), make sure the quantifier body includes the corresponding bounds
+(`0 <= i < v.len()`) in the antecedent, so the term is only used when in-bounds.
+When in doubt, prefer a trigger on a **predicate call** that already appears in goals, e.g.:
+`#![trigger res[i].1@.is_separate(&res[j].1@)]` rather than raw `res[i]`.
+
+### Minimal example
+```verus
+forall|i: int| #![trigger P(s@[i])]
+    0 <= i < s@.len() ==> P(s@[i])
+```
+
+### High-frequency case: Vec indexing with 2 variables (matches real-world `is_separate` / pairwise properties)
+When the quantifier ranges over two indices and the body uses `Vec` indexing (especially with an offset like `off + j`),
+Verus often cannot infer triggers. Add triggers on the *indexed terms / predicate call* that mention the quantified vars.
+
+**Template (recommended)**: trigger the RHS predicate (it usually contains both `i` and `j`):
+```verus
+forall|i: int, j: int| #![auto] #![trigger res[i].1@.is_separate(&res[off + j].1@)] {
+    &&& 0 <= i < a.len()
+    &&& 0 <= j < b.len()
+    ==> res[i].1@.is_separate(&res[off + j].1@)
+}
+```
+
+**Alternative (when RHS is complex)**: trigger an index-shaped term that contains the quantified vars (still via `#![trigger <expr>]`):
+```verus
+forall|i: int, j: int| #![auto] #![trigger res[off + j]]
+    0 <= i < a.len() && 0 <= j < b.len()
+    ==> res[i].1@.inv()
+     && res[off + j].1@.inv()
+     && res[i].1@.is_separate(&res[off + j].1@)
+```
+
+Notes:
+- Prefer 1–2 triggers total. Put triggers on terms that contain the quantified vars via indexing (`res[i]`, `res[off + j]`) or the main predicate call.
+- `#![auto]` does not guarantee triggers; if inference fails, you must add a `#![trigger <expr>]` as above.
+- If the error span points to an `assert forall ...` inside a `proof { ... }` block, you must add triggers to *that* quantifier too (fix the location the error points to), not only to `ensures`.
+
+### Common trigger syntax pitfalls (parser/compilation errors)
+- Do NOT write `#[trigger] ...` / `#[trigger(1)] ...` inside the quantifier body; this often causes errors like:
+  `invalid trigger attribute: to provide a trigger expression, use the #![trigger <expr>] attribute`.
+- Do NOT write `#![trigger(<expr>)]` with parentheses; use `#![trigger <expr>]`.

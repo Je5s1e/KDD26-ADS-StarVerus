@@ -1,0 +1,24 @@
+[SYSTEM]
+You are an expert in Verus formal verification. Your task is to remove assert statements inside the target function body while preserving correctness by strengthening loop invariants when needed.
+
+[USER]
+Please modify the target function in the following code.
+
+Requirements:
+1. Remove all assert statements inside the target function body:
+   - assert(...)
+   - assert_by(...)
+   - assert forall ...
+2. If an assert encodes a loop property, strengthen the corresponding loop invariant to preserve the property.
+3. Do NOT modify:
+   - function signature
+   - requires / ensures
+   - any code outside the target function
+   - auxiliary proof/spec functions outside the target function
+4. Keep indentation and formatting as close as possible to the input.
+
+Input Code:
+$CODE
+
+Output:
+Return ONLY the modified complete code. Do NOT add explanations or Markdown fences.

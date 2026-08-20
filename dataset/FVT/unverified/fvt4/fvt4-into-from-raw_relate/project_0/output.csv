@@ -1,0 +1,393 @@
+filename,implementation_name,function_name,function_struct,start_line,end_line,start_index,end_index,special_types,invoked_functions,item_type,exist_in,called_function_name,function_unique_id,weight
+src/rust_core_mem.rs,,manually_drop,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn manually_drop<T>(x: T) -> (res: ManuallyDrop<T>) {
+    ManuallyDrop::new(x)
+}",7,11,85,210,":external_body, T, ManuallyDrop<T>, T>, :new","cfg, ManuallyDrop::new",function,impls.rs-MetaSlotInner-new,,rust_core_mem.rs--manually_drop,1
+src/rust_core_mem.rs,,forget_wrapper,"#[cfg(FALSE)]
+#[verifier::external_body]
+pub fn forget_wrapper<T>(t: T) {
+    forget(t)
+}",13,17,212,301,":external_body, T, T>","forget, cfg",function,mod.rs-<M: PageMeta> Page<M>-into_raw,,rust_core_mem.rs--forget_wrapper,1
+src/abstract_state.rs,,panic,"#[cfg(FALSE)]
+pub fn panic(Tracked(s): Tracked<AbstractState>, msg: &str) -> (res: Tracked<AbstractState>)
+{
+    Tracked(AbstractState { errors: s.errors.push(msg), ..s })
+}",74,78,1993,2166,"s, Tracked<AbstractState>","push, Tracked, cfg, panic",function,abstract_state.rs--panic,,abstract_state.rs--panic,2
+src/abstract_state.rs,,AbstractState,"pub tracked struct AbstractState {
+    pub ghost meta_slots: Map<int, MetaSlotModel>,
+    pub ghost pages: Map<int, PageModel>,
+    pub ghost max_pages: int,
+    pub ghost errors: Seq<&'static str>,
+    pub ghost context_id: int,
+    pub ghost thread_id: int,
+}",10,17,161,422,,,struct,,,abstract_state.rs--AbstractState,0
+src/common.rs,,page_to_meta,"#[cfg(FALSE)]
+pub fn page_to_meta(paddr: Paddr) -> (res: Vaddr)
+{
+    let base = FRAME_METADATA_RANGE.start;
+    let offset = paddr / PAGE_SIZE;
+    base + offset * (size_of::<MetaSlot>() as u64)
+}",34,40,672,869,"Vaddr, :<MetaSlot>, Paddr","size_of, cfg, page_to_meta",function,"common.rs--page_to_meta, mod.rs-<M: PageMeta> Page<M>-from_raw, model.rs-MetaSlot-concrete_from_paddr",,common.rs--page_to_meta,2
+src/common.rs,,meta_to_page,"#[cfg(FALSE)]
+pub fn meta_to_page(vaddr: Vaddr) -> (res: Paddr)
+{
+    let base = FRAME_METADATA_RANGE.start;
+    let offset = (vaddr - base) / (size_of::<MetaSlot>() as u64);
+    offset * PAGE_SIZE
+}",43,49,872,1071,"Vaddr, :<MetaSlot>, Paddr","size_of, meta_to_page, cfg",function,"common.rs--meta_to_page, mod.rs-<M: PageMeta> Page<M>-paddr",,common.rs--meta_to_page,2
+src/page/mod.rs,<M: PageMeta> Page<M>,from_unused,"    #[cfg(FALSE)]
+    pub fn from_unused(paddr: Paddr) -> (res: (Option<Self>,))
+    {
+        let (slot,) = MetaSlot::from_paddr(paddr);
+
+        let (page,) = Page::<M>::new(slot);
+
+        let usage = M::get_usage();
+
+        let (rv,) = slot.claim(usage);
+        if !rv {
+            let r = (None,);
+            return r;
+        }
+
+        let (_) = slot.inc0();
+
+        let inner = MetaSlotInner::new::<M>();
+
+        let r = (Some(page),);
+        r
+    }",65,86,1709,2174,", :<M>::new, :new::<M>, :from_paddr, :get_usage, Paddr, Self>","from_unused, Page::new, inc0, cfg, claim, M::get_usage, Some, let, if, MetaSlot::from_paddr, MetaSlotInner::new",function,mod.rs-<M: PageMeta> Page<M>-from_unused,"inc0, claim, new, from_paddr",mod.rs-<M: PageMeta> Page<M>-from_unused,5
+src/page/mod.rs,<M: PageMeta> Page<M>,paddr,"    #[cfg(FALSE)]
+    pub fn paddr(&self) -> (res: Paddr)
+    {
+        meta_to_page(self.ptr.addr() as Vaddr)
+    }",88,92,2176,2292,Paddr,"paddr, meta_to_page, cfg, addr",function,"mod.rs-<M: PageMeta> Page<M>-paddr, mod.rs-<M: PageMeta> Page<M>-into_raw",meta_to_page,mod.rs-<M: PageMeta> Page<M>-paddr,3
+src/page/mod.rs,<M: PageMeta> Page<M>,into_raw,"    #[cfg(FALSE)]
+    #[allow(unused)]
+    pub fn into_raw(self) -> (res: (
+        Paddr,
+    ))
+    {
+        let paddr = self.paddr();
+        //        let slot = MetaSlot::concrete_from_paddr(paddr);
+        //        let Tracked(model) = Page::<M>::model_from_slot(slot);
+        //        assert (model == s.get_page(paddr)) by {
+        //            Page::<M>::model_from_slot_relate_abstract_data(paddr, &slot, &model, &s);
+        //        };
+        //        assert(s.get_page(paddr).invariants()) by {
+        //            self.lemma_has_valid_paddr_implies_get_page_satisfies_invariants(s);
+        //        };
+
+        //core::mem::forget(self);
+        forget_wrapper(self);
+        (paddr,)
+    }",101,120,2680,3397,", :concrete_from_paddr, :mem::forget, :<M>::model_from_slot, :<M>::model_from_slot_relate_abstract_data","Page::model_from_slot, paddr, into_raw, core::mem::forget, cfg, forget_wrapper, Tracked, MetaSlot::concrete_from_paddr, get_page, Page::model_from_slot_relate_abstract_data, invariants, lemma_has_valid_paddr_implies_get_page_satisfies_invariants, allow, assert",function,mod.rs-<M: PageMeta> Page<M>-into_raw,"paddr, forget_wrapper, concrete_from_paddr, model_from_slot",mod.rs-<M: PageMeta> Page<M>-into_raw,4
+src/page/mod.rs,<M: PageMeta> Page<M>,from_raw,"    #[cfg(FALSE)]
+    pub unsafe fn from_raw(paddr: Paddr) -> (res: (
+        Self,
+    ))
+    {
+        let vaddr = page_to_meta(paddr);
+        let ptr = PPtr::from_usize(vaddr as usize);
+
+        let p = Self { ptr, _marker: PhantomData };
+
+        (Self { ptr, _marker: PhantomData },)
+    }",134,145,3879,4174,", PhantomData, :from_usize, Paddr","from_raw, cfg, page_to_meta, PPtr::from_usize",function,mod.rs-<M: PageMeta> Page<M>-from_raw,page_to_meta,mod.rs-<M: PageMeta> Page<M>-from_raw,3
+src/page/mod.rs,,Page,"pub struct Page<M: PageMeta> {
+    pub ptr: PPtr<MetaSlot>,
+    pub _marker: PhantomData<M>,
+}",23,26,443,537,,,struct,,,mod.rs--Page,0
+src/page/model.rs,PageUsage,as_state,"    #[cfg(FALSE)]
+    pub fn as_state(&self) -> (res: PageState)
+    {
+        match &self {
+            PageUsage::Unused => PageState::Unused,
+            PageUsage::Frame => PageState::Untyped,
+            _ => PageState::Typed,
+        }
+    }",36,44,458,705,"PageState, :Frame, :Typed, :Unused, :Untyped","as_state, cfg",function,model.rs-PageUsage-as_state,,model.rs-PageUsage-as_state,2
+src/page/model.rs,PageUsage,as_numeric,"    #[cfg(FALSE)]
+    pub fn as_numeric(&self) -> (res: u8)
+    {
+        match &self {
+            PageUsage::Unused => 0,
+            PageUsage::Reserved => 1,
+            PageUsage::Frame => 32,
+            PageUsage::PageTable => 64,
+            PageUsage::Meta => 65,
+            PageUsage::Kernel => 66,
+        }
+    }",46,57,707,1032,":PageTable, u8, :Frame, :Reserved, :Unused, :Meta, :Kernel","cfg, as_numeric",function,model.rs-PageUsage-as_numeric,,model.rs-PageUsage-as_numeric,2
+src/page/model.rs,<M: PageMeta> Page<M>,from_slot,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn from_slot(slot: &MetaSlot) -> (res: Page<M>)
+    {
+        let addr: usize = slot as *const MetaSlot as usize;
+        let ptr = PPtr::from_usize(addr);
+        Page { ptr, _marker: PhantomData }
+    }",184,191,5400,5661,":external_body, , :from_usize, PhantomData, Page<M>, usize","from_slot, PPtr::from_usize, cfg",function,"model.rs-<M: PageMeta> Page<M>-from_slot, model.rs-<M: PageMeta> Page<M>-new",,model.rs-<M: PageMeta> Page<M>-from_slot,2
+src/page/model.rs,<M: PageMeta> Page<M>,model_from_slot,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn model_from_slot(slot: &MetaSlot) -> (res: Tracked<PageModel>)
+    {
+        unimplemented!()
+    }",193,198,5663,5821,":external_body, , Tracked<PageModel>","unimplemented, cfg, model_from_slot",function,"mod.rs-<M: PageMeta> Page<M>-into_raw, model.rs-<M: PageMeta> Page<M>-model_from_slot, model.rs-<M: PageMeta> Page<M>-new",,model.rs-<M: PageMeta> Page<M>-model_from_slot,2
+src/page/model.rs,<M: PageMeta> Page<M>,new,"    #[cfg(FALSE)]
+    pub fn new(slot: &MetaSlot) -> (res: (Page<M>, Tracked<PageModel>))
+    {
+        let page = Page::from_slot(slot);
+        let Tracked(model) = Page::<M>::model_from_slot(slot);
+        (page, Tracked(model))
+    }",200,206,5823,6060,", :<M>::model_from_slot, :from_slot, M>","Page::model_from_slot, cfg, Tracked, Page::from_slot, new",function,"mod.rs-<M: PageMeta> Page<M>-from_unused, model.rs-<M: PageMeta> Page<M>-new","from_slot, new, model_from_slot",model.rs-<M: PageMeta> Page<M>-new,3
+src/page/model.rs,,PageModel,"pub tracked struct PageModel {
+    pub index: u64,
+    pub ghost owners: Set<PageOwner>,
+    pub tracked ptr_perm: Tracked<PointsTo<MetaSlot>>,
+    // TODO: Add the fields of the model
+    pub ghost paddr: int,               // ghost field: physical address of the page
+    pub ghost usage: PageUsage,         // ghost field: current usage of the page
+    pub ghost ref_count: nat,           // ghost field: reference count of the page
+    pub ghost state: PageState,
+}",64,73,1099,1568,,,struct,,,model.rs--PageModel,0
+src/page/meta/mod.rs,PageUsage,as_u8,"    #[cfg(FALSE)]
+    pub fn as_u8(&self) -> (res: u8)
+    {
+        match self {
+            Self::Unused => 0,
+            Self::Reserved => 1,
+            Self::Frame => 32,
+            Self::PageTable => 64,
+            Self::Meta => 65,
+            Self::Kernel => 66,
+        }
+    }",55,66,1443,1732,":PageTable, u8, :Frame, :Reserved, :Unused, :Meta, :Kernel","as_u8, cfg",function,"mod.rs-PageUsage-as_u8, impls.rs-MetaSlot-claim",,mod.rs-PageUsage-as_u8,2
+src/page/meta/mod.rs,,on_drop,"    #[cfg(FALSE)]
+    fn on_drop(page: &mut Page<Self>);",168,169,5137,5193,", Self>","on_drop, cfg",function,mod.rs--on_drop,,mod.rs--on_drop,2
+src/page/meta/mod.rs,,get_usage,"    #[cfg(FALSE)]
+    fn get_usage() -> (res: PageUsage);",170,171,5194,5251,PageUsage,"get_usage, cfg",function,mod.rs--get_usage,,mod.rs--get_usage,2
+src/page/meta/mod.rs,,default,"    #[cfg(FALSE)]
+    fn default() -> (res: Self);",172,173,5252,5302,Self,"default, cfg",function,"mod.rs--default, mod.rs-Default for FrameMeta-default, mod.rs-Default for PageTablePageMetaInner-default, mod.rs-Default for PageTablePageMeta-default",default,mod.rs--default,5
+src/page/meta/mod.rs,Default for FrameMeta,default,"    fn default() -> (res: Self)
+    {
+        Self {
+            _unused_for_layout_padding: [0; 8],
+        }
+    }",212,217,6060,6176,", Self",default,function,"mod.rs--default, mod.rs-Default for FrameMeta-default, mod.rs-Default for PageTablePageMetaInner-default, mod.rs-Default for PageTablePageMeta-default",default,mod.rs-Default for FrameMeta-default,2
+src/page/meta/mod.rs,Default for PageTablePageMetaInner,default,"    fn default() -> (res: Self)
+    {
+        Self {
+            level: 0,
+            nr_children: 0,
+        }
+    }",223,229,6243,6361,"Self, 0",default,function,"mod.rs--default, mod.rs-Default for FrameMeta-default, mod.rs-Default for PageTablePageMetaInner-default, mod.rs-Default for PageTablePageMeta-default, mod.rs-Default for PageTablePageMeta-default",default,mod.rs-Default for PageTablePageMetaInner-default,4
+src/page/meta/mod.rs,Default for PageTablePageMeta,default,"    fn default() -> (res: Self)
+    {
+        let (lock, Tracked(lock_perm)) = PAtomicU8::new(0);
+        let (inner, Tracked(inner_perm)) = PCell::new(PageTablePageMetaInner::default());
+
+        Self {
+            lock,
+            inner,
+        }
+    }",235,244,6423,6679,"Self, :default, :new","PAtomicU8::new, PCell::new, Tracked, default, let, PageTablePageMetaInner::default",function,"mod.rs--default, mod.rs-Default for FrameMeta-default, mod.rs-Default for PageTablePageMetaInner-default, mod.rs-Default for PageTablePageMeta-default",default,mod.rs-Default for PageTablePageMeta-default,3
+src/page/meta/mod.rs,,MetaSlot,"pub struct MetaSlot {
+    /// The metadata of the page.
+    ///
+    /// It is placed at the beginning of a slot because:
+    ///  - the implementation can simply cast a `*const MetaSlot`
+    ///    to a `*const PageMeta` for manipulation;
+    ///  - the subsequent fields can utilize the end padding of the
+    ///    the inner union to save space.
+    pub _inner: PCell<MetaSlotInner>,
+    /// To store [`PageUsage`].
+    pub usage: AtomicU8<_, ActualUsage, _>,
+    pub ref_count: PAtomicU32,
+}",78,90,1880,2375,,,struct,,,mod.rs--MetaSlot,0
+src/page/meta/mod.rs,,FrameMeta,"pub struct FrameMeta {
+    // If not doing so, the page table metadata would fit
+    // in the front padding of meta slot and make it 12 bytes.
+    // We make it 16 bytes. Further usage of frame metadata
+    // is welcome to exploit this space.
+    _unused_for_layout_padding: [u8; 8],
+}",182,188,5347,5634,,,struct,,,mod.rs--FrameMeta,0
+src/page/meta/mod.rs,,PageTablePageMetaInner,"pub struct PageTablePageMetaInner {
+    pub level: PagingLevel,
+    pub nr_children: u16,
+}",193,196,5675,5766,,,struct,,,mod.rs--PageTablePageMetaInner,0
+src/page/meta/mod.rs,,PageTablePageMeta,"pub struct PageTablePageMeta
+{
+    pub lock: PAtomicU8,
+    pub inner: PCell<PageTablePageMetaInner>,
+}",201,205,5903,6006,,,struct,,,mod.rs--PageTablePageMeta,0
+src/page/meta/impls.rs,MetaSlotInner,new,"    #[cfg(FALSE)]
+    pub fn new<M: PageMeta>() -> (res: Self) {
+        match M::get_usage() {
+            PageUsage::Frame => Self { _frame: manually_drop(super::FrameMeta::default()) },
+            PageUsage::PageTable => Self {
+                _pt: manually_drop(super::PageTablePageMeta::default()),
+            },
+            _ => Self { _others: [0u8;0] },
+        }
+    }",18,27,386,765,", M:, Self, :PageTable, :Frame, :get_usage, :FrameMeta::default, manually_drop, :PageTablePageMeta::default","super::PageTablePageMeta::default, cfg, M::get_usage, super::FrameMeta::default, manually_drop",function,"mod.rs-<M: PageMeta> Page<M>-from_unused, model.rs-<M: PageMeta> Page<M>-new",manually_drop,impls.rs-MetaSlotInner-new,2
+src/page/meta/impls.rs,MetaSlot,init,"    #[cfg(FALSE)]
+    pub fn init() -> (res: (Self, Tracked<MetaSlotModel>))
+    {
+        let (cell, Tracked(cell_perm)) = PCell::empty();
+        let usage = AtomicU8::new(Ghost(cell), 0, Tracked(ActualUsage::Unused(cell_perm)));
+        let (ref_count, Tracked(ref_count_perm)) = PAtomicU32::new(0);
+        let slot = MetaSlot { _inner: cell, usage, ref_count };
+        assume(slot.inv());
+        (slot, Tracked(model))
+    }",38,47,1013,1444,", MetaSlotModel>, cell, :empty, :Unused, :new","inv, cfg, Ghost, PCell::empty, Tracked, AtomicU8::new, PAtomicU32::new, let, assume, ActualUsage::Unused, init",function,impls.rs-MetaSlot-init,,impls.rs-MetaSlot-init,2
+src/page/meta/impls.rs,MetaSlot,claim,"    #[cfg(FALSE)]
+    pub fn claim(&self, usage: PageUsage, Tracked(model): Tracked<MetaSlotModel>) -> (res: (
+        bool,
+        Tracked<MetaSlotModel>,
+    ))
+    {
+        let u = usage.as_u8();
+        let tracked mut inner_perm = None;
+        let cas =
+            atomic_with_ghost!(
+        &self.usage =>
+        compare_exchange(0, u);
+        update prev -> next;
+        ghost g => {
+            match g {
+                ActualUsage::Unused(perm) => {
+                    g = ActualUsage::Used(usage);
+                    inner_perm = Some(perm);
+                },
+                _ => {
+                    g = g;
+                },
+            }
+        }
+    );
+        if cas.is_ok() {
+            return (true, Tracked(model));
+        }
+        (false, Tracked(model))
+    }",50,79,1501,2298,", MetaSlotModel>, PageUsage, :Used, :Unused, Tracked<MetaSlotModel>","is_ok, as_u8, compare_exchange, return, ActualUsage::Used, cfg, claim, Tracked, Some, atomic_with_ghost, ActualUsage::Unused",function,"mod.rs-<M: PageMeta> Page<M>-from_unused, impls.rs-MetaSlot-claim",as_u8,impls.rs-MetaSlot-claim,3
+src/page/meta/impls.rs,MetaSlot,inc0,"    #[cfg(FALSE)]
+    pub fn inc0(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let n = self.ref_count.fetch_add(Tracked(unwrap_model.ref_count_perm.borrow_mut()), 1);
+        let tracked model = MetaSlotModel { ref_count: 1u32, ..unwrap_model };
+        (n, Tracked(model))
+    }",82,89,2372,2769,", MetaSlotModel>, MetaSlotModel, 1u32, Tracked<MetaSlotModel>","get, borrow_mut, inc0, cfg, fetch_add, Tracked",function,"mod.rs-<M: PageMeta> Page<M>-from_unused, impls.rs-MetaSlot-inc0",,impls.rs-MetaSlot-inc0,2
+src/page/meta/impls.rs,MetaSlot,inc,"    #[cfg(FALSE)]
+    pub fn inc(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let n = self.ref_count.fetch_add(Tracked(unwrap_model.ref_count_perm.borrow_mut()), 1);
+        let tracked model = MetaSlotModel {
+            ref_count: (unwrap_model.ref_count + 1) as u32,
+            ..unwrap_model
+        };
+        (n, Tracked(model))
+    }",92,102,2842,3301,", MetaSlotModel, Tracked<MetaSlotModel>, MetaSlotModel>","get, inc, borrow_mut, cfg, fetch_add, Tracked",function,impls.rs-MetaSlot-inc,,impls.rs-MetaSlot-inc,2
+src/page/meta/impls.rs,MetaSlot,dec,"    #[cfg(FALSE)]
+    pub fn dec(&self, mut model: Tracked<MetaSlotModel>) -> (res: (u32, Tracked<MetaSlotModel>))
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let n = self.ref_count.fetch_sub(Tracked(unwrap_model.ref_count_perm.borrow_mut()), 1);
+        let tracked model = MetaSlotModel {
+            ref_count: (unwrap_model.ref_count@ - 1) as u32,
+            ..unwrap_model
+        };
+        (n, Tracked(model))
+    }",105,115,3365,3825,", MetaSlotModel, Tracked<MetaSlotModel>, MetaSlotModel>","get, dec, borrow_mut, cfg, Tracked, fetch_sub",function,impls.rs-MetaSlot-dec,,impls.rs-MetaSlot-dec,2
+src/page/meta/impls.rs,MetaSlot,put_inner,"    #[cfg(FALSE)]
+    pub fn put_inner(&self, inner: MetaSlotInner, mut model: Tracked<MetaSlotModel>) -> (res:
+        Tracked<MetaSlotModel>)
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let tracked mut perm: PointsTo<MetaSlotInner> =
+            unwrap_model.inner_perm.tracked_unwrap().get();
+        self._inner.put(Tracked(&mut perm), inner);
+        let tracked model = MetaSlotModel { inner_perm: Some(Tracked(perm)), ..unwrap_model };
+        Tracked(model)
+    }",118,128,3904,4412,"MetaSlotInner, PointsTo<MetaSlotInner>, MetaSlotModel, Some, Tracked<MetaSlotModel>","get, tracked_unwrap, cfg, Tracked, Some, put, put_inner",function,impls.rs-MetaSlot-put_inner,,impls.rs-MetaSlot-put_inner,2
+src/page/meta/impls.rs,MetaSlot,seal,"    #[cfg(FALSE)]
+    pub fn seal(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let tracked model = MetaSlotModel { state: MetaSlotState::Used, ..unwrap_model };
+        Tracked(model)
+    }",133,139,4544,4844,"MetaSlotState::Used, Tracked<MetaSlotModel>, MetaSlotModel","get, cfg, seal, Tracked",function,impls.rs-MetaSlot-seal,,impls.rs-MetaSlot-seal,2
+src/page/meta/impls.rs,MetaSlot,clear_inner,"    #[cfg(FALSE)]
+    pub fn clear_inner(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let tracked mut perm: PointsTo<MetaSlotInner> =
+            unwrap_model.inner_perm.tracked_unwrap().get();
+        self._inner.take(Tracked(&mut perm));
+        let tracked model = MetaSlotModel {
+            state: MetaSlotState::Finalizing,
+            inner_perm: Some(Tracked(perm)),
+            ..unwrap_model
+        };
+        Tracked(model)
+    }",144,157,4982,5534,"PointsTo<MetaSlotInner>, MetaSlotState::Finalizing, MetaSlotModel, Some, Tracked<MetaSlotModel>","get, tracked_unwrap, clear_inner, cfg, Tracked, Some, take",function,impls.rs-MetaSlot-clear_inner,,impls.rs-MetaSlot-clear_inner,2
+src/page/meta/impls.rs,MetaSlot,clear,"    #[cfg(FALSE)]
+    pub fn clear(&self, mut model: Tracked<MetaSlotModel>) -> (res: Tracked<MetaSlotModel>)
+    {
+        let tracked mut unwrap_model: MetaSlotModel = model.get();
+        let tracked mut perm: PointsTo<MetaSlotInner> =
+            unwrap_model.inner_perm.tracked_unwrap().get();
+        atomic_with_ghost!(
+        &self.usage =>
+        store(0);
+        update prev -> next;
+        ghost g => {
+            g = ActualUsage::Unused(perm)
+        }
+    );
+        let tracked model = MetaSlotModel {
+            state: MetaSlotState::Unused,
+            inner_perm: None,
+            usage: PageUsage::Unused,
+            ..unwrap_model
+        };
+
+        Tracked(model)
+    }",160,182,5598,6296,"None, PageUsage::Unused, PointsTo<MetaSlotInner>, MetaSlotModel, MetaSlotState::Unused, :Unused, Tracked<MetaSlotModel>","get, tracked_unwrap, cfg, clear, Tracked, atomic_with_ghost, store, ActualUsage::Unused",function,impls.rs-MetaSlot-clear,,impls.rs-MetaSlot-clear,2
+src/page/meta/model.rs,MetaSlot,concrete_from_paddr,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn concrete_from_paddr(paddr: Paddr) -> (res: &'static Self)
+    {
+        let vaddr = page_to_meta(paddr);
+        let ptr = vaddr as *const MetaSlot;
+        unsafe { &*ptr }
+    }",120,127,3992,4231,":external_body, , Paddr","cfg, page_to_meta, concrete_from_paddr",function,"mod.rs-<M: PageMeta> Page<M>-into_raw, model.rs-MetaSlot-concrete_from_paddr, model.rs-MetaSlot-from_paddr",page_to_meta,model.rs-MetaSlot-concrete_from_paddr,3
+src/page/meta/model.rs,MetaSlot,model_from_paddr,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn model_from_paddr(paddr: Paddr) -> (res: Tracked<MetaSlotModel>)
+    {
+        unimplemented!()
+    }",134,139,4463,4623,":external_body, Tracked<MetaSlotModel>, Paddr","model_from_paddr, unimplemented, cfg",function,model.rs-MetaSlot-model_from_paddr,,model.rs-MetaSlot-model_from_paddr,2
+src/page/meta/model.rs,MetaSlot,from_paddr,"    #[cfg(FALSE)]
+    pub fn from_paddr(paddr: Paddr) -> (res: (&'static Self,))
+    {
+        let slot: &'static MetaSlot = MetaSlot::concrete_from_paddr(paddr);
+        (slot,)
+    }",141,146,4625,4809,", :concrete_from_paddr, Paddr","from_paddr, MetaSlot::concrete_from_paddr, cfg",function,"mod.rs-<M: PageMeta> Page<M>-from_unused, model.rs-MetaSlot-from_paddr",concrete_from_paddr,model.rs-MetaSlot-from_paddr,4
+src/page/meta/model.rs,MetaSlot,as_meta_slot_ptr,"    #[cfg(FALSE)]
+    #[verifier::external_body]
+    pub fn as_meta_slot_ptr(&self) -> (res: Vaddr)
+    {
+        self as *const MetaSlot as Vaddr
+    }",148,153,4811,4963,":external_body, Vaddr","cfg, as_meta_slot_ptr",function,model.rs-MetaSlot-as_meta_slot_ptr,,model.rs-MetaSlot-as_meta_slot_ptr,2
+src/page/meta/model.rs,,MetaSlotModel,"pub tracked struct MetaSlotModel {
+    pub tracked ref_count_perm: Tracked<PermissionU32>,
+    pub tracked inner_perm: Option<Tracked<PointsTo<MetaSlotInner>>>,
+    // TODO: Add the fields of the model
+    pub ghost state: MetaSlotState,           // ghost field: tracks the current state of the metadata slot
+    pub ghost usage: PageUsage,               // ghost field: abstracts the usage type of the page
+    pub ghost address: int,                   // ghost field: abstracts the physical address associated with this slot
+    pub ghost ref_count: nat,                 // ghost field: abstracts the reference count
+}",46,54,1111,1732,,,struct,,,model.rs--MetaSlotModel,0

@@ -1,0 +1,20 @@
+Task:
+Implement the Execution Plan above to fix verification errors.
+
+Constraints:
+Follow the system actor guidelines (scope/anti-cheating/Tracked rules). Output code only.
+
+Additional Hard Constraints (must follow):
+- Make ONLY the changes explicitly required by the Execution Plan; do not add extra specifications/refactors.
+- Do NOT introduce any new identifiers/methods/functions/fields/predicates that do not appear in the GIVEN CODE/context.
+- Do NOT add new quantifiers (`forall`/`exists`) or triggers unless the plan explicitly instructs you to.
+- If the plan provides a “The modified code should look like:” code block, your output MUST match it exactly (except whitespace).
+
+GIVEN EXECUTION PLAN:
+$PLAN
+
+GIVEN CODE:
+$CODE
+
+Action:
+Write the fixed code now.

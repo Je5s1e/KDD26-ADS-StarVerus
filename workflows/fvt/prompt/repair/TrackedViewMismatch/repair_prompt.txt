@@ -1,0 +1,39 @@
+Your mission: Fix Verus `Tracked` / view (`@`) layering mismatch errors.
+
+Goal: resolve type mismatch with minimal edits; keep exec logic unchanged.
+
+### Typical signals
+- `expected &Tracked<...>, found &...`
+- `expected Tracked<...>, found &Tracked<...>` (or reverse)
+- `state` / `state@` / `&state@` mixed across exec and spec positions
+
+### Core invariant
+- **Exec call sites** use tracked values (`state`, `&state`, `Tracked<T>`).
+- **Spec/proof clauses** use model views (`state@`, `&state@`).
+- Do not mix these two worlds in one position.
+
+### Repair checklist
+1) Identify whether the failing position is exec or spec/proof.
+2) If exec position expects tracked, replace `state@`/`&state@` with `state`/`&state`.
+3) If spec/proof expects model, replace `state` with `state@` (and refs as needed).
+4) Keep one consistent convention in the same function; avoid round-to-round flip-flop.
+
+### Canonical examples
+```verus
+// BEFORE (exec call expects &Tracked<_>)
+foo(&state@);
+// AFTER
+foo(&state);
+```
+
+```verus
+// BEFORE (spec clause needs model view)
+ensures self.relate(&state),
+// AFTER
+ensures self.relate(&state@),
+```
+
+### Guardrails
+- Do not "fix" by cloning/rebuilding tracked values.
+- Do not insert `assume` or weaken contracts.
+- If both `Tracked` and `old(...)` errors exist, fix `old(...)` legality first.

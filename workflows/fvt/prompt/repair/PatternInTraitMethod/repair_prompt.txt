@@ -1,0 +1,22 @@
+Your mission is to fix **Rust trait / extern-method signatures** that illegally use **parameter patterns** (rustc **E0642**: `patterns aren't allowed in methods without bodies`).
+
+### Root cause (do not confuse with type errors)
+- In a **`trait` method** (or any method **without a body** in that position), each parameter must be a **plain name and type**: **`name: Type`** only.
+- Syntax like **`Tracked(mut model): Tracked<T>`** or **`Tracked(model): Tracked<T>`** is a **pattern + type** form. It is **valid in `impl` blocks** (where the method has a body), but **invalid in `trait` declarations**.
+- LLMs often copy an `impl`-style parameter list into the `trait`; the fix is **not** to change `Tracked` or `PageModel` first — it is to **drop the pattern in the trait**.
+
+### Mandatory fix pattern
+1. **In `trait ... { ... }`**: replace any `Pattern(path): Type` parameter with a single binding name:
+   - Wrong: `fn on_drop(page: &mut Page<Self>, Tracked(mut model): Tracked<PageModel>)`
+   - Right: `fn on_drop(page: &mut Page<Self>, model: Tracked<PageModel>)`
+2. **Keep `requires` / `ensures` attached to that trait item** if Verus allows them on the trait method; only the **parameter list** must use `name: Type`.
+3. **In `impl Trait for ... { ... }` only**: you may use `Tracked(mut model): Tracked<PageModel>` (or destructure in the first line of the body) if the body needs it.
+
+### Guardrails
+- Prefer the **smallest** edit: fix the **trait** signature first, then re-run diagnostics.
+- Do not weaken `requires`/`ensures` unless a **new** error proves they are wrong.
+- If the error span points at `Tracked(` or `mut model` in a **trait** line, treat this as **pattern-in-trait**, not as a missing import.
+
+### Project-derived case (on_drop / PageMeta)
+- **Signal**: `error[E0642]` or message containing `patterns aren't allowed in methods without bodies`, caret under `Tracked(...)` in **`pub trait PageMeta`**.
+- **Repair**: trait line must use `model: Tracked<...>`; reserve `Tracked(mut model): ...` for **`impl PageMeta for ...`** only.

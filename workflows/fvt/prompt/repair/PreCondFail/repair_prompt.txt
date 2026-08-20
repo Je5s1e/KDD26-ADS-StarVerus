@@ -1,0 +1,120 @@
+Your mission is to fix Verus verification failures of the form: `precondition not satisfied`.
+
+Goal: prove the callee's `requires` at the call site with minimal spec/ghost/proof edits.
+
+### Guardrails
+- Do NOT change the callee's `requires`/implementation to "make the error go away".
+- Do not change executable logic unless strictly necessary for type correctness.
+- Do not use `assume`, `trusted`, `external_body`, or vacuous specs.
+- Proof Scope Rule: bindings inside `proof { ... }` do NOT escape; bind ghosts in outer scope if reused.
+
+### Workflow (must follow)
+1. Identify the failing call site (the error span points to the invocation).
+2. Open the callee signature and list its `requires` clauses **verbatim**.
+3. Classify each required clause as one of:
+   - **Bounds** (indexing / lengths): `0 <= i < v.len()` / `i < vec.view().len()`
+   - **Well-formedness**: `x.inv()` / `x.invariants(&m@)` / `x.relate(&m@)`
+   - **Tracked/model**: `s@.inv()` / `t.relate(&s@)` / correct `Tracked` vs `@` layering
+4. Decide where each fact should come from (prefer earlier items):
+   - current loop invariants (if inside a loop)  ✅ preferred
+   - facts already established earlier in the function
+   - a small local proof/lemma (`proof { ... }`) right before the call
+   - ONLY IF it is a real caller obligation: add it to the current function's `requires`
+5. Implement the **smallest** fix:
+   - strengthen the loop invariant (if the call is inside the loop and depends on loop indices), and/or
+   - add a tiny `proof { ... }` block immediately before the call with `assert(...)` facts.
+
+### High-frequency fixes (copy/paste patterns)
+
+#### Pattern A — Vec spec indexing precondition (common `vstd::std_specs::vec::spec_index`)
+Symptom: error points to `vstd/std_specs/vec.rs` with a condition like `0 <= i < self.view().len()`.
+
+Fix:
+- In **spec/proof** contexts, ensure indices are `int`, and add bounds facts.
+- Use `_i as int` when `_i: usize` is used in spec indexing.
+
+Template:
+```verus
+proof {
+    let i_int = _i as int;
+    assert(0 <= i_int);
+    assert(i_int < vec.len() as int);
+}
+// Now vec[i_int] (spec) / vec[_i] (exec) is usable depending on context.
+```
+
+#### Pattern B — `truncate(...)` / helper call requires not provable (memory region case)
+Typical callee requires include `t.inv()`, `s2@.inv()`, `t.relate(&s2@)`, plus caller/loop bounds.
+
+Fix strategy:
+- Put **stable facts** about `regions_unusable` into a loop invariant (so every iteration has them).
+- For the **current index** `_i`, add a short proof right before calling `truncate` that instantiates the invariant.
+
+Template:
+```verus
+// Loop invariant should already contain:
+// forall|k: int| 0 <= k < regions_unusable.len() ==> regions_unusable[k].0.invariants(&regions_unusable[k].1@)
+
+proof {
+    let i_int = _i as int;
+    assert(0 <= i_int < regions_unusable.len() as int);
+    assert(regions_unusable[i_int].0.invariants(&regions_unusable[i_int].1@));
+}
+let mut res_vec = r_usable.truncate(s_usable, &regions_unusable[_i].0, &regions_unusable[_i].1);
+```
+
+#### Pattern C — Call after swap/clear/append (rolling vectors)
+Symptom: a call fails right after you swapped/cleared/append-ed vectors; the precondition refers to the *new* vector, but you only have facts about the *old* one.
+
+Fix:
+- Take a ghost snapshot of the vector **before** the mutation.
+- After the swap, re-establish the needed facts for the new vector (often by `@` equality from a helper's ensures).
+- Do not reuse facts about the old vector without an explicit `@` bridge.
+
+#### Pattern D — Outer index used in inner loop call
+Symptom: call uses `outer[_i]` inside an inner loop, but `_i` bounds are not in the inner invariant.
+
+Fix:
+- Add `0 <= _i < outer.len()` to the inner loop invariant.
+- Add any `outer[_i]`-specific facts required by the callee (e.g., invariants/relate).
+
+### Pitfalls (avoid turning PreCondFail into AssertFail / syntax errors)
+- Do NOT blindly add `assert(...)` that is not derivable; if it fails, you will get `AssertFail`.
+- Do NOT “fix” by weakening/deleting the callee requires.
+- If the same precondition is needed across iterations, move the stable facts into the loop invariant; local `proof { ... }` does not carry across iterations.
+- If the call is inside a loop, do NOT add ad-hoc facts repeatedly; strengthen the loop invariant instead.
+- Do NOT introduce spec/ghost terms into executable code to satisfy preconditions
+  (e.g. `regions@[_i as int]` inside an exec call is wrong).
+
+### High-frequency fixes
+- **Missing bounds**: prove `0 <= i < seq.len()` (or `i < vec.len()`), and add casts when mixing exec `usize` with spec `int`.
+- **Missing view facts**: in specs, prefer `v@`, `v@.len()`, `v@[i]` over exec indexing.
+- **Model/entity relations**: if the callee requires a relation like `e.relate(&m@)`, ensure you have it as a caller precondition or maintained invariant.
+- **Call inside loop**: if the precondition depends on the loop index or a prefix of a structure, put the needed facts in the loop invariant.
+
+### Project-derived reusable cases
+[Case-04] Callee precondition breaks after helper-spec strengthening (`rw_fallible` / `read` chain)
+- Trigger signal: caller used to verify, then fails on a helper call after helper `requires` became stronger.
+- Root cause: call-site facts were never explicitly maintained; they were previously implicit.
+- Repair direction:
+  - restate stable caller obligations in loop invariants or function requires;
+  - instantiate them right before the call with a short `proof { ... }` block;
+  - propagate the strengthened obligation through intermediate wrappers.
+
+[Case-06] Call site patched with manual `assume` because required pre-facts are unavailable
+- Trigger signal: verification passes only with an inserted `assume(...)` near the failing call.
+- Root cause: missing proof path for a real caller obligation.
+- Repair direction:
+  - remove the temporary `assume`;
+  - derive the missing fact from invariants / prior ensures / explicit bounds;
+  - if the obligation is truly external, add it to the current function's `requires` instead of assuming.
+- Do-not:
+  - do not keep `assume` as a permanent repair for `PreCondFail`.
+
+[Case-07] Same call has both precondition failure and argument-order drift
+- Trigger signal: one error says "precondition not satisfied", another points to suspicious argument position usage.
+- Root cause: API contract changed and call sites were partially updated.
+- Repair direction:
+  - first restore the exact parameter order to match the signature;
+  - then re-prove callee requires at that corrected call site;
+  - if inside nested loops, carry outer-index facts into inner invariants.

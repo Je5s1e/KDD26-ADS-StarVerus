@@ -1,0 +1,52 @@
+Your mission: Fix Verus errors where an **exec** function/expression is used in **spec/ghost** context.
+
+Goal: make code compilable with minimal edits, preserving executable behavior.
+
+### Trigger signals
+- `cannot call exec function in spec context`
+- `function X is exec-mode, cannot be used in ghost/spec context`
+- Calls like `pnt_add(...)`, `mut_pnt_add(...)`, `ptr.add(...)` appear in:
+  - `requires` / `ensures` / `invariant`
+  - `proof { ... }` / `by { ... }`
+  - `let tracked ... = ...` field initialization
+
+### Hard rules
+- Do NOT call exec functions in spec/ghost contexts.
+- Do NOT use `assume`, `trusted`, `external_body` to bypass this.
+- Keep body exec statements unchanged unless type-fixing is required.
+
+### Repair recipe (in order)
+1) Replace exec calls in `requires`/`ensures` with pure arithmetic equalities.
+2) Replace exec calls in `let tracked` field initializers with pure arithmetic.
+3) Remove exec calls from `proof` blocks; prove via known postconditions of exec statements.
+4) Fix all occurrences together (not just one location).
+
+### Canonical rewrite patterns
+```verus
+// BEFORE
+ensures model.end == pnt_add(ptr, len),
+// AFTER
+ensures model.end as usize == ptr as usize + len,
+```
+
+```verus
+// BEFORE
+end: pnt_add(ptr, len) as int,
+// AFTER
+end: ptr as usize as int + len,
+```
+
+```verus
+// BEFORE
+proof {
+    let e = mut_pnt_add(ptr, len); // invalid in ghost
+}
+// AFTER
+proof {
+    assert(writer.end as int == ptr as int + len as int);
+}
+```
+
+### Avoid common regressions
+- If model fields are `int`, align equations explicitly (`as int` / `as usize`) to avoid follow-up type errors.
+- In spec/proof, never introduce runtime pointer operations directly.

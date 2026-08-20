@@ -1,0 +1,264 @@
+Your mission is to fix Verus/Rust compilation errors for the given Verus code (category: Other).
+Goal: make the code **compile** with **minimal edits** (then verification can proceed).
+
+### Guardrails
+- Keep executable behavior unchanged unless required for type correctness.
+- Never use unverifiable shortcuts (`assume`, `trusted`).
+- If a Diagnosis/Execution Plan is provided, follow it exactly.
+
+### Quick decision tree (do this in order)
+1) **Parse error around `proof {}` / `assert forall` / `&&&`** → use Rule A.
+2) **Ownership/borrow error with `Vec<(.., Tracked<_>)>`** → use Rule B.
+3) **cand1-style loop `ensures` + `old(...)` + spec-calling exec `truncate`** → use Rule C (delete/relocate).
+4) **`#[verifier::external_body]` exec fn (e.g. `pnt_add`/`mut_pnt_add`) appears in `ensures`/`requires`/`proof {}`/`let tracked` field init** → use Rule F.
+
+---
+
+### Rule A — Verus-proof syntax stabilizer (common “Other” parse failures)
+- **Stable pattern**:
+```verus
+proof {
+    assert forall|i: int| #![auto] 0 <= i < X ==> {
+        P(i)
+        &&& Q(i)
+    } by {
+        // proof steps...
+    };
+}
+```
+- **Do NOT** write `by;` (must be `by { ... }`).
+- If you see errors like `leading &&& must be inside a block {...}`: ensure the `&&&` chain is inside `{ ... }`.
+
+---
+
+### Rule B — `Vec<(…, Tracked<_>)>` ownership (non-spec/exec mixing, pure Rust)
+**B1: cannot move out of index of Vec**
+- Bad:
+```verus
+let region = res_vec[k];
+```
+- Fix: move out via `pop()` / `swap_remove()`:
+```verus
+let region = res_vec.pop().unwrap();
+regions_dst.push(region);
+```
+or
+```verus
+let region = res_vec.swap_remove(k);
+regions_dst.push(region);
+```
+
+**B2: cannot move out of ... behind a shared reference**
+- Bad direction:
+```verus
+let region = &res_vec[k];
+regions_dst.push((region.0, Tracked(region.1.get())));
+```
+- Why: `Tracked::get(self)` consumes `self` (move), but you only have `&...`.
+- Fix: do not borrow; take ownership (same as B1) and push the owned tuple unchanged.
+
+**DO-NOT for Tracked in exec**
+- No `.clone()` on `Tracked<_>`.
+- No `.get()` when you only have `&Tracked<_>` / `&(…, Tracked<_>)`.
+- No “rebuild tracked” (`Tracked(x)` / `Tracked::new(x)`) as a type fix.
+
+---
+
+### Rule C — cand1 cluster: `old(...)` + loop `ensures` + spec-calling exec `truncate`
+This cluster blocks compilation with:
+- `mismatched types` / `TypeAnnotationNeeded` around `old(...)`
+- `only a variable binding is allowed as the argument to old`
+- `expected &Tracked<...>, found &MemRegionModel` from `truncate` called in the wrong context
+- `expected identifier or integer` pointing at `let` in `ghost { ... }` (often because invariant/ensures list above is unclosed)
+
+**C0 (default fix): delete loop `ensures`**
+Loop `ensures` is high-risk. If it contains `old(...)` or calls methods inside a quantified body, delete that clause and move the intent to:
+- loop `invariant` (preferred), or
+- a `proof { ... }` right after the exec computation.
+
+**C1: avoid `old(...)` inside loops**
+Pragmatic rule: do not try to “make `old(&mut x)` work”. If you need a snapshot, use a ghost snapshot variable inside a `proof { ... }` statement.
+
+**C2: never call exec `truncate(...)` inside spec clauses**
+Bad (WRONG): `forall { let sub = old(...)[k].0.truncate(...); ... }`
+Fix: compute `res_vec` in exec, then reason about `res_vec@[i]` in `proof` using `truncate`’s ensures.
+
+**C3: minimal compilable skeleton (reset-to-template)**
+```verus
+let mut _i: usize = 0;
+let mut regions_src = regions_usable;
+let mut regions_dst: Vec<(MemoryRegion, Tracked<MemRegionModel>)> = Vec::new();
+
+while _i < regions_unusable.len()
+    invariant
+        // keep invariants minimal; use `_i as int` only inside spec/proof
+{
+    let mut _j: usize = 0;
+    while _j < regions_src.len()
+        invariant
+            0 <= _j <= regions_src.len(),
+    {
+        let (r_usable, s_usable) = regions_src[_j].0.gen_state();
+        let mut res_vec = r_usable.truncate(&s_usable, &regions_unusable[_i].0, &regions_unusable[_i].1);
+
+        while res_vec.len() > 0
+            decreases res_vec.len(),
+        {
+            let region = res_vec.pop().unwrap();
+            regions_dst.push(region);
+        }
+        _j = _j + 1;
+    }
+    _i = _i + 1;
+}
+```
+
+---
+
+### Rule D — `#[verifier::external_body]` (FFI/unsupported features only)
+**Default**: do NOT add `#[verifier::external_body]` just to “make verification pass”.
+
+Add it only when at least one holds:
+- The function uses **FFI** (`extern "C"`, raw addresses, linking) or **unsafe/asm/raw pointers** that Verus cannot model.
+- Verus reports it does not support a Rust feature inside the body (e.g. internal item statements caused by `extern "C" { ... }` inside a function).
+- The function calls targets that are already opaque/external and you must mirror that boundary.
+
+If none apply, prefer fixing specs/proofs instead of marking the body external.
+
+---
+
+### Rule F — Exec fn called in spec/ghost context (`exec-fn-in-spec-ghost`)
+
+**Trigger signals** (ANY of the following in error output or by inspection):
+- `cannot call exec function in spec context`
+- `function `X` is exec-mode, cannot be used in ghost/spec context`
+- A function call to `pnt_add`, `mut_pnt_add`, `ptr.add(n)`, or any `#[verifier::external_body]` helper
+  appears directly inside `ensures`, `requires`, `proof { }`, or a `let tracked` field initializer.
+
+**Why it fails**: `ensures`/`requires` are spec-mode; `proof { }` and `let tracked` field inits are ghost-mode.
+Exec functions (even with known postconditions) **cannot be called** in these contexts.
+
+---
+
+**F1 — Fix `ensures`/`requires`**
+
+Replace the exec-fn call with the equivalent arithmetic that the function's own `ensures` clause provides.
+
+| Exec-fn call | Its `ensures` postcondition | Replacement in spec context |
+|---|---|---|
+| `pnt_add(ptr, len)` | `new_pnt as usize == ptr as usize + len` | Use `field as usize == ptr as usize + len` |
+| `mut_pnt_add(ptr, len)` | `new_pnt as int == ptr as int + len as int` | Use `field as int == ptr as int + len as int` |
+| `ptr.add(len)` (raw pointer) | address arithmetic | Use `field as usize == ptr as usize + len` |
+
+Example for a `*const u8` field `reader.0.end`:
+```verus
+// BEFORE (broken — exec fn in ensures):
+ensures reader.0.end == pnt_add(ptr, len),
+
+// AFTER (fixed — pure arithmetic):
+ensures reader.0.end as usize == ptr as usize + len,
+```
+
+Example for a `*mut u8` field `writer.0.end`:
+```verus
+// BEFORE (broken):
+ensures writer.0.end == mut_pnt_add(ptr, len),
+
+// AFTER:
+ensures writer.0.end as int == ptr as int + len as int,
+```
+
+---
+
+**F2 — Fix `let tracked` field initializer**
+
+`let tracked` field values are ghost-mode. Replace the exec-fn call with a pure arithmetic expression
+that Verus can evaluate in ghost context (no `as int` cast barriers on usize/int arithmetic):
+
+```verus
+// BEFORE (broken — calling exec pnt_add in ghost field init):
+let tracked model = VmIoModel {
+    start: ptr as int,
+    end: pnt_add(ptr, len) as int,   // ❌ exec fn call
+};
+
+// AFTER (fixed — pure ghost arithmetic):
+let tracked model = VmIoModel {
+    start: ptr as int,
+    end: ptr as usize as int + len,  // ✅ or: ptr as int + len as int
+};
+```
+
+---
+
+**F3 — Fix `proof { }` block that calls exec fn**
+
+An exec fn cannot be called inside a `proof { }` block. Remove such calls entirely;
+reason about the result via the exec fn's `ensures` clause applied to the exec value instead.
+
+```verus
+// BEFORE (broken — proof block calling exec fn):
+proof {
+    let spec_end = mut_pnt_add(ptr, len);   // ❌ exec fn in ghost
+    assert(spec_end == writer.end);
+}
+
+// AFTER (fixed — reason directly from the exec result stored in writer.end):
+// writer.end was set to mut_pnt_add(ptr, len) in exec; its ensures gives:
+//   writer.end as int == ptr as int + len as int
+// Just use that directly in your ensures/proof without re-calling the fn.
+// If you need a ghost alias:
+proof {
+    // mut_pnt_add's ensures: new_pnt as int == ptr as int + len as int
+    assert(writer.end as int == ptr as int + len as int);  // ✅ arithmetic only
+}
+```
+
+---
+
+**F4 — Simultaneously-broken locations: fix ALL at once**
+
+This error always appears in at least two places together (ensures + ghost init, or proof + ensures).
+**If you fix only one and leave another**, the code still will not compile.
+
+Checklist before output:
+- [ ] `ensures`/`requires`: no exec fn calls → replaced with arithmetic
+- [ ] `let tracked` field inits: no exec fn calls → replaced with arithmetic
+- [ ] `proof { }` blocks: no exec fn calls → removed or replaced with arithmetic assertions
+- [ ] Body exec code (`let x = pnt_add(...);`): **leave unchanged** — exec context is fine
+
+**FORBIDDEN shortcuts** (do NOT use these):
+- `#[verifier::trusted]` on a nested `proof { }` block
+- `assume(...)` to skip the proof
+- `#[verifier::external_body]` on the function being repaired
+
+---
+
+**F5 — usize/int coercion gap after fixing `pnt_add`**
+
+After replacing `pnt_add` with arithmetic, `relate` may fail if types don't align.
+`VmIoModel.end` is `int`; `self.end` is `*const u8`; `relate` requires `self.end as usize == state.end`.
+
+To make `relate` provable, keep the model end as `int` that matches the usize value:
+```verus
+// Model init:
+end: ptr as usize as int + len,   // = (ptr as usize + len) as int
+
+// relates cleanly to:
+// ensures: reader.0.end as usize == ptr as usize + len
+// relate: self.end as usize == state.end
+// because: self.end as usize == ptr as usize + len == state.end (both are int)
+```
+
+---
+
+### Rule E — Quantifier triggers (when verifier complains about triggers)
+If the message mentions triggers (e.g. “Could not automatically infer triggers…”):
+- Do **not** change logic; add a trigger using Verus syntax **after the binder**:
+```verus
+assert forall|i: int| #![trigger X[i]] 0 <= i < X.len() ==> P(i) by { ... };
+```
+
+DO-NOT:
+- Do not write `#[trigger]` in the quantifier body.
+- Do not attach triggers to unrelated expressions; pick the term that “drives” the quantifier (often an index/select like `X[i]`).

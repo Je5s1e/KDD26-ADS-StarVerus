@@ -1,0 +1,21 @@
+Your mission is to fix Verus verification failures of the form: `invariant not satisfied at entry` (before the loop starts).
+
+Goal: ensure all loop invariants hold at loop entry with minimal proof/spec changes.
+
+### Guardrails
+- Do not change executable loop logic unless strictly required for type correctness.
+- Do not use `assume`, `trusted`, `external_body`, or vacuous specs.
+
+### Workflow (must follow)
+1. Identify the loop whose invariant fails at entry (error span points near `while`).
+2. Determine which invariant conjunct fails.
+3. Fix it by choosing the smallest valid approach:
+   - add a `proof { ... }` / `assert(...)` block immediately before the loop to establish the invariant, and/or
+   - strengthen earlier invariants/assumptions that should imply it.
+4. Only if the invariant is genuinely incorrect relative to the executable code, correct it (prefer correction over deletion).
+
+### High-frequency fixes
+- **Initialize facts**: state the relationship between initial index values and bounds (e.g., `0 <= i <= v.len()`).
+- **Views and indices**: if the invariant talks about a spec sequence (`v@`), ensure indices are `int` and cast exec indices (`i as int`) where needed.
+- **Prefix invariants**: if the loop builds an output vector, the entry case should match the initial output:
+  - When `i == 0`, a prefix invariant like `out@ == inp@.take(i as int)` implies `out@ == Seq::empty()`.

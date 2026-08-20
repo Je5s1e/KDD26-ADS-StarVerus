@@ -1,0 +1,39 @@
+Your mission is to fix Verus/Rust errors of the form: `incompatible types`.
+
+Goal: make the program type-check (and remain behavior-aligned) by applying the smallest cast/view/rewrite.
+
+### Guardrails
+- Do not change executable logic unless strictly required for type correctness.
+- Do not weaken specs into vacuous truths.
+- Do not use unverifiable shortcuts: `assume`, `trusted`, `external_body`.
+
+### Workflow (must follow)
+1. Read the error: “expected …, found …” and locate the smallest ill-typed expression.
+2. Determine whether the expression is in:
+   - exec code (runtime Rust), or
+   - spec/ghost/proof code (`requires/ensures/invariant/forall/proof`).
+3. Apply the minimal fix: use the correct view (`@`), cast (`as int` / `as usize`), or rewrite so both sides have the same type.
+4. Re-scan adjacent specs/invariants that mention the same variables to keep types consistent.
+
+### High-frequency patterns
+- **Exec vs spec views**
+  - In specs: use `v@` (a `Seq`) and index with `int`: `v@[i]`.
+  - In exec: use `v[i]` with `usize`.
+- **Length mixing**
+  - Exec: `v.len(): usize`
+  - Spec: `v@.len(): int`
+  - Bridge by casts with bounds: `i as int`, or `j as usize` only when you have `0 <= j < v@.len()`.
+- **If/else branch types must match**
+```verus
+let x: int = if cond { e1 as int } else { e2 as int };
+```
+- **Boolean vs numeric**
+  - Ensure conditionals are booleans, and arithmetic stays numeric; avoid mixing `bool` with `int` accidentally.
+
+### High-frequency pitfall: Linear Types (Tracked)
+If the type mismatch involves `Tracked` (e.g. expected `Tracked<Model>`, found `(Entity, Tracked<Model>)` or vice versa):
+1.  **Check return types**: Does the function signature return `(Entity, Tracked<Model>)`?
+2.  **Generate New Proofs**: Do not try to manually construct or clone `Tracked` using invalid syntax.
+    -   **Helper**: Use `.gen_state()` or `.new()` if they exist in the context.
+    -   **Manual**: Otherwise, use `let tracked m = Model { ... };` to create the proof explicitly.
+3.  **No Clone**: `Tracked` cannot be cloned. Pass it through or generate a new one.
